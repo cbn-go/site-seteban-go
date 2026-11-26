@@ -85,9 +85,18 @@ Timezone no seletor 8.3 custom: `America/Sao_Paulo` (alinhado aos outros projeto
 | `cbngo.com.br` | `public_html` |
 | `painel.cbngo.org.br` | Painel (Laravel-like; `public_html` + app fora do docroot) |
 | `media.cbngo.org.br` | Mídia |
-| `*.hostingersite.com` | Sites staging Hostinger (ex.: `peachpuff-ant-612575` com `public_html` quase vazio) |
+| `faithful-moccasin-bat-88.hostingersite.com` | **Staging SETEBAN-GO** (criado 2026-11-26) |
+| Outros `*.hostingersite.com` | Slots Hostinger legados (`peachpuff-ant`, `honeydew-wolverine`, `indigo-owl`) |
 
-**Não há** pasta/domínio `seteban*` nesta conta ainda.
+### 3.1.1 Staging SETEBAN-GO (ativo)
+
+| Campo | Valor |
+| --- | --- |
+| URL | https://faithful-moccasin-bat-88.hostingersite.com |
+| Path remoto | `/home/u579305537/domains/faithful-moccasin-bat-88.hostingersite.com/` |
+| Document root | `…/public_html/` (hoje só `default.php` “Em breve”) |
+| PHP (web, medido) | **8.3.37** — extensões obrigatórias OK |
+| Domínio definitivo | Ainda a apontar (DNS) quando houver domínio canônico |
 
 ### 3.2 Padrão recomendado para o SETEBAN (igual aos sites CBN-GO)
 
@@ -112,9 +121,10 @@ Requisitos da issue:
 
 | Item | Status |
 | --- | --- |
-| Domínio definitivo (ex.: `setebango.com.br`, subdomínio CBN-GO, etc.) | **A definir / criar no hPanel** |
-| Staging `*.hostingersite.com` | Conta já tem slots; pode reutilizar um vazio para MVP |
-| DNS / SSL | Após criar o site no hPanel (Let's Encrypt — issue #24) |
+| Staging | **Ativo** — `faithful-moccasin-bat-88.hostingersite.com` (PHP 8.3) |
+| Domínio definitivo (ex.: `setebango.com.br`, subdomínio CBN-GO, etc.) | **A definir** e apontar DNS para esta conta |
+| SSL staging | Fornecido pela Hostinger no `*.hostingersite.com` |
+| SSL domínio final | Let's Encrypt no hPanel (issue #24) |
 
 ---
 
@@ -172,16 +182,17 @@ Não versionar chaves privadas neste repositório.
 - [x] Padrão de diretórios documentado (espelhando CBN-GO)
 - [x] SMTP Hostinger especificado (host/portas/vars)
 - [x] Credenciais de acesso descritas **sem** vazar segredos (alias SSH + Secrets)
-- [ ] Selecionar PHP 8.2 ou 8.3 no site SETEBAN (quando o domínio existir)
-- [ ] Criar domínio/site SETEBAN (ou staging) nesta conta
+- [x] Selecionar PHP 8.2 ou 8.3 no site SETEBAN (quando o domínio existir) — staging em **8.3.37**
+- [x] Criar domínio/site SETEBAN (ou staging) nesta conta — staging `faithful-moccasin-bat-88.hostingersite.com`
 - [ ] Criar e-mail institucional e validar SMTP
 - [ ] Emitir/registrar chave de deploy e Secrets no GitHub Actions
+- [ ] Apontar domínio definitivo (DNS) para a conta
 
 ---
 
 ## 7. Próximos passos sugeridos
 
-1. Definir domínio oficial do SETEBAN e criar o website na Hostinger (mesma conta `u579305537`).
-2. No hPanel: PHP **8.2** ou **8.3** + SSL.
+1. Usar o staging `faithful-moccasin-bat-88.hostingersite.com` como alvo de deploy da Fase 4/6.
+2. Definir domínio oficial do SETEBAN e apontar DNS para esta conta Hostinger.
 3. Criar e-mail `secretaria@…` (ou o endereço canônico) e gravar SMTP nos Secrets / `.env` de produção.
-4. Abrir issue/seguir #23 para o workflow SFTP/SSH usando o host `cbn-go`.
+4. Seguir issue #23 para o workflow SFTP/SSH usando o host `cbn-go` → path do staging.
