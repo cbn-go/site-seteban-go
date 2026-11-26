@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SETEBAN-GO — Teologia ao seu alcance · Protótipo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+  <script>var module = { exports: {} };</script>
+  <script src="../../tailwind.config.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/proto.js"></script>
+</head>
+<body data-page="home">
+  <div data-include="header"></div>
+
+  <main id="conteudo">
+    <!-- 1. Hero: marca + slogan + 1 frase + CTAs (sitemap §4: sem agenda no 1º viewport) -->
+    <section class="section-dark border-b-4 border-accent-500" data-section="1 · Hero">
+      <div class="container grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow text-accent-300">Teologia ao seu alcance</p>
+          <h1 class="mt-3 text-white">Formação teológica batista para servir à igreja</h1>
+          <p class="mt-5 max-w-prose text-body-lg text-primary-200">
+            Bacharel Livre em Teologia em Goiânia, Anápolis e Rio Verde: fundamentado nas Escrituras,
+            sólido na doutrina e cheio do Espírito Santo.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="matriculas.html#inscricao" class="btn-primary btn-lg">Quero me inscrever</a>
+            <a href="https://wa.me/5562981631570" class="btn-outline-inverse btn-lg">Falar no WhatsApp</a>
+          </div>
+        </div>
+        <div class="placeholder placeholder-inverse aspect-[4/3]">Foto: alunos em aula na sede<br>(a obter)</div>
+      </div>
+    </section>
+
+    <!-- 2. Diferenciais -->
+    <section class="section" data-section="2 · Diferenciais">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Por que o SETEBAN-GO</p>
+          <h2 class="mt-2">Mais de 40 anos formando obreiros em Goiás</h2>
+        </div>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="feature">
+            <p class="text-display text-accent-500" aria-hidden="true">1982</p>
+            <h3 class="feature-title">Tradição desde 1982</h3>
+            <p class="mt-2 text-small text-neutral-600">Fundado com a Convenção Batista Nacional em Goiás.</p>
+          </li>
+          <li class="feature">
+            <p class="text-display text-accent-500" aria-hidden="true">CBN</p>
+            <h3 class="feature-title">Identidade batista nacional</h3>
+            <p class="mt-2 text-small text-neutral-600">Mantido pela CBN-GO, alinhado à Declaração de Fé da CBN.</p>
+          </li>
+          <li class="feature">
+            <p class="text-display text-accent-500" aria-hidden="true">5</p>
+            <h3 class="feature-title">Unidades perto de você</h3>
+            <p class="mt-2 text-small text-neutral-600">Sede, Renovo e Filadélfia em Goiânia; Anápolis e Rio Verde.</p>
+          </li>
+          <li class="feature">
+            <p class="text-display text-accent-500" aria-hidden="true">36</p>
+            <h3 class="feature-title">Grade completa</h3>
+            <p class="mt-2 text-small text-neutral-600">36 disciplinas e Projeto Final, com aulas à noite ou aos fins de semana.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Vitrine de cursos -->
+    <section class="section-alt" data-section="3 · Vitrine de cursos">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Cursos</p>
+          <h2 class="mt-2">Escolha sua formação</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="card-curso">
+            <div class="card-curso-badges">
+              <span class="badge-presencial">Presencial</span>
+              <span class="badge-aberta">Inscrições abertas</span>
+            </div>
+            <h3 class="card-curso-title">Bacharel Livre em Teologia</h3>
+            <p class="card-curso-meta">36 disciplinas + Projeto Final · 5 unidades</p>
+            <p>Para vocacionados ao pastorado, missões e capelania, e para líderes que querem servir melhor na igreja local.</p>
+            <div class="card-curso-actions">
+              <a href="bacharel-livre.html" class="btn-secondary">Ver grade e horários</a>
+              <a href="matriculas.html#inscricao" class="btn-outline">Inscrever-se</a>
+            </div>
+          </article>
+          <div class="placeholder min-h-[16rem] md:col-span-1 lg:col-span-2">
+            Espaço para cursos futuros<br>(Teologia Básica / Média: fora do MVP até validação)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Unidades -->
+    <section class="section" data-section="4 · Unidades">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Onde estudar</p>
+          <h2 class="mt-2">Uma unidade perto da sua igreja</h2>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <li class="feature"><span class="badge-unidade">Sede</span><h3 class="feature-title">Goiânia — IV IB</h3><p class="mt-1 text-small text-neutral-600">Seg, ter e qui à noite</p></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Renovo — Goiânia</h3><p class="mt-1 text-small text-neutral-600">Sexta à noite e sábado</p></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Filadélfia — Goiânia</h3><p class="mt-1 text-small text-neutral-600">Sexta à noite e sábado</p></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Anápolis</h3><p class="mt-1 text-small text-neutral-600">Horários <span class="tag-confirmar">a confirmar</span></p></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Rio Verde</h3><p class="mt-1 text-small text-neutral-600">Horários <span class="tag-confirmar">a confirmar</span></p></li>
+        </ul>
+        <a href="o-seminario.html#unidades" class="btn-outline mt-8">Ver endereços das unidades</a>
+      </div>
+    </section>
+
+    <!-- 5. Depoimentos (prova social) -->
+    <section class="section-alt" data-section="5 · Depoimentos">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Quem passou por aqui</p>
+          <h2 class="mt-2">Pastores e líderes formados no SETEBAN-GO</h2>
+          <p class="mt-3"><span class="tag-confirmar">Depoimentos a obter</span></p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <figure class="feature">
+            <blockquote class="text-body-lg">“Depoimento de egresso: como o seminário marcou seu ministério.”</blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <span class="placeholder h-12 w-12 rounded-full p-0 text-caption">Foto</span>
+              <span><span class="block font-bold">Pr. Nome Sobrenome</span><span class="text-small text-neutral-600">Turma 20XX · Igreja</span></span>
+            </figcaption>
+          </figure>
+          <figure class="feature">
+            <blockquote class="text-body-lg">“Depoimento de aluno atual: conciliar trabalho, família e estudo.”</blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <span class="placeholder h-12 w-12 rounded-full p-0 text-caption">Foto</span>
+              <span><span class="block font-bold">Nome do aluno</span><span class="text-small text-neutral-600">Extensão Renovo</span></span>
+            </figcaption>
+          </figure>
+          <figure class="feature">
+            <blockquote class="text-body-lg">“Depoimento de pastor que indica membros ao seminário.”</blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <span class="placeholder h-12 w-12 rounded-full p-0 text-caption">Foto</span>
+              <span><span class="block font-bold">Pr. Nome Sobrenome</span><span class="text-small text-neutral-600">Igreja parceira</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA final -->
+    <section class="section-dark" data-section="6 · CTA final">
+      <div class="container flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-white">Pronto para começar?</h2>
+          <p class="mt-2 text-primary-200">Faça sua pré-inscrição em 2 minutos. A secretaria entra em contato pelo WhatsApp.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="matriculas.html#inscricao" class="btn-primary btn-lg">Inscreva-se</a>
+          <a href="https://wa.me/5562981631570" class="btn-outline-inverse btn-lg">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="footer"></div>
+</body>
+</html>

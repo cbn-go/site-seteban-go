@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Seminário — SETEBAN-GO · Protótipo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+  <script>var module = { exports: {} };</script>
+  <script src="../../tailwind.config.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/proto.js"></script>
+</head>
+<body data-page="seminario">
+  <div data-include="header"></div>
+
+  <main id="conteudo">
+    <!-- 1. Cabeçalho -->
+    <section class="bg-primary-900 py-12 text-white md:py-16" data-section="1 · Cabeçalho da página">
+      <div class="container">
+        <nav aria-label="Trilha" class="text-small text-primary-200"><a href="index.html" class="text-primary-200">Início</a> / <span aria-current="page">O Seminário</span></nav>
+        <h1 class="mt-3 text-white">O Seminário</h1>
+        <p class="mt-3 max-w-prose text-body-lg text-primary-200">Seminário Teológico Batista Nacional de Goiás: desde 1982 formando obreiros para as igrejas batistas nacionais.</p>
+        <nav aria-label="Nesta página" class="mt-6 flex flex-wrap gap-2">
+          <a href="#missao" class="btn-outline-inverse btn-sm">Missão</a>
+          <a href="#historia" class="btn-outline-inverse btn-sm">História</a>
+          <a href="#fe" class="btn-outline-inverse btn-sm">Declaração de Fé</a>
+          <a href="#diretoria" class="btn-outline-inverse btn-sm">Diretoria</a>
+          <a href="#unidades" class="btn-outline-inverse btn-sm">Unidades</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. Missão, visão e valores -->
+    <section class="section" id="missao" data-section="2 · Missão, visão e valores">
+      <div class="container grid gap-10 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <p class="eyebrow">Missão</p>
+          <p class="mt-3 text-h3 font-bold text-primary-900">
+            Formar líderes e obreiros cristãos fundamentados nas Escrituras, sólidos na doutrina e cheios do Espírito Santo,
+            para servir às igrejas batistas nacionais e ao Reino de Deus em Goiás, no Brasil e até aos confins da terra.
+          </p>
+          <p class="eyebrow mt-8">Visão</p>
+          <p class="prose-seteban mt-3">
+            Ser referência em formação teológica batista renovada no Centro-Oeste, reconhecida pela fidelidade à Palavra,
+            pela vida no Espírito e por egressos que fortalecem igrejas, famílias e comunidades.
+          </p>
+        </div>
+        <div class="feature self-start">
+          <h2 class="text-h4">Valores</h2>
+          <ul class="mt-3 space-y-1 text-small">
+            <li>Fidelidade às Escrituras</li><li>Dependência do Espírito Santo</li><li>Identidade batista nacional</li>
+            <li>Excelência acadêmica</li><li>Caráter e santidade</li><li>Serviço à igreja local</li>
+            <li>Missão integral</li><li>Unidade na diversidade</li><li>Integridade e transparência</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. História resumida → /o-seminario/historia -->
+    <section class="section-alt" id="historia" data-section="3 · História (resumo)">
+      <div class="container grid gap-10 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow">História</p>
+          <h2 class="mt-2">Nascido com a CBN em Goiás</h2>
+          <p class="prose-seteban mt-4">
+            Até 1982, os vocacionados goianos precisavam estudar teologia em outros estados. Naquele ano, com a organização
+            da Convenção Batista Nacional em Goiás, o SETEBAN nasceu para preparar aqui os obreiros do trabalho batista nacional.
+          </p>
+          <a href="historia.html" class="btn-secondary mt-6">Conheça nossa história</a>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item"><p class="timeline-date">Agosto de 1982</p><p class="timeline-title">Fundação em Goiânia</p></li>
+          <li class="timeline-item"><p class="timeline-date">1997</p><p class="timeline-title">Extensão em Anápolis</p></li>
+          <li class="timeline-item"><p class="timeline-date">2011</p><p class="timeline-title">Criação do CONAD</p></li>
+          <li class="timeline-item"><p class="timeline-date">2026</p><p class="timeline-title">Nova grade do Bacharel Livre</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Declaração de Fé (5 ênfases) → /o-seminario/declaracao-de-fe -->
+    <section class="section" id="fe" data-section="4 · Declaração de Fé (ênfases)">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Declaração de Fé</p>
+          <h2 class="mt-2">O que cremos</h2>
+          <p class="mt-3 text-neutral-600">O SETEBAN-GO adota integralmente a confissão de fé dos Batistas Nacionais.</p>
+        </div>
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <li class="feature"><h3 class="feature-title mt-0">Sola Scriptura</h3><p class="mt-2 text-small text-neutral-600">Autoridade suprema e inerrância da Bíblia Sagrada.</p></li>
+          <li class="feature"><h3 class="feature-title mt-0">Trindade e cristocentrismo</h3><p class="mt-2 text-small text-neutral-600">Salvação pela graça mediante a fé em Jesus Cristo.</p></li>
+          <li class="feature"><h3 class="feature-title mt-0">Vida no Espírito</h3><p class="mt-2 text-small text-neutral-600">Atualidade dos dons, batismo no Espírito Santo e poder para testemunhar.</p></li>
+          <li class="feature"><h3 class="feature-title mt-0">Ordenanças</h3><p class="mt-2 text-small text-neutral-600">Batismo por imersão e Ceia do Senhor.</p></li>
+          <li class="feature"><h3 class="feature-title mt-0">Igreja e Grande Comissão</h3><p class="mt-2 text-small text-neutral-600">Autonomia da igreja local, cooperação batista e urgência missionária.</p></li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#" class="btn-secondary">Ler a Declaração de Fé</a>
+          <a href="https://cbn.org.br/downloads/" class="btn-outline">Documentos da CBN</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Diretoria → /o-seminario/diretoria -->
+    <section class="section-alt" id="diretoria" data-section="5 · Diretoria (resumo)">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Diretoria</p>
+          <h2 class="mt-2">Quem conduz o seminário</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="feature flex gap-4">
+            <span class="placeholder h-24 w-24 shrink-0 rounded-full p-0 text-caption">Retrato</span>
+            <div>
+              <h3 class="text-h4">Pr. Lucas Meireles de Assis</h3>
+              <p class="text-small font-semibold text-accent-600">Diretor da sede · 2026–2028</p>
+              <p class="mt-2 text-small text-neutral-600">Pastor da Igreja Batista do Deus Triúno e professor do seminário.</p>
+            </div>
+          </article>
+          <article class="feature flex gap-4">
+            <span class="placeholder h-24 w-24 shrink-0 rounded-full p-0 text-caption">Retrato</span>
+            <div>
+              <h3 class="text-h4">Pr. Delano de Jesus Silva Santos</h3>
+              <p class="text-small font-semibold text-accent-600">Coordenador pedagógico</p>
+              <p class="mt-2 text-small text-neutral-600">Doutor e Mestre em Ciência da Religião (UFJF).</p>
+            </div>
+          </article>
+        </div>
+        <p class="mt-6 text-small text-neutral-600">O seminário é governado pelo CONAD, eleito pela CBN-GO. <a href="#">Ver diretoria completa e CONAD</a></p>
+      </div>
+    </section>
+
+    <!-- 6. Unidades → /o-seminario/unidades -->
+    <section class="section" id="unidades" data-section="6 · Unidades">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Unidades</p>
+          <h2 class="mt-2">Onde estamos</h2>
+        </div>
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <li class="feature"><span class="badge-unidade">Sede</span><h3 class="feature-title">Goiânia — IV Igreja Batista</h3><p class="mt-2 text-small text-neutral-600">Av. Independência, 4565, Setor Central · CEP 74.045-010</p><a href="matriculas.html?unidade=sede#inscricao" class="btn-outline btn-sm mt-4">Inscreva-se neste polo</a></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Renovo — Goiânia</h3><p class="mt-2 text-small text-neutral-600">Av. Presidente Bernardes, Qd. 11, Lt. 16, nº 148, Jardim Presidente · CEP 74353-050</p><a href="matriculas.html?unidade=renovo#inscricao" class="btn-outline btn-sm mt-4">Inscreva-se neste polo</a></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Filadélfia — Goiânia</h3><p class="mt-2 text-small text-neutral-600">Rua Inhanduí, 87, Jardim Califórnia · CEP 74735-100</p><a href="matriculas.html?unidade=filadelfia#inscricao" class="btn-outline btn-sm mt-4">Inscreva-se neste polo</a></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Anápolis</h3><p class="mt-2 text-small text-neutral-600">Av. Presidente Kennedy, 39, Maracanã · CEP 75.040-040</p><p class="mt-2"><span class="tag-confirmar">contato a confirmar</span></p><a href="matriculas.html?unidade=anapolis#inscricao" class="btn-outline btn-sm mt-4">Inscreva-se neste polo</a></li>
+          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Rio Verde</h3><p class="mt-2 text-small text-neutral-600">Rua Sebastião Freitas da Silva, 36, Vila Amália · CEP 75.906-252</p><p class="mt-2"><span class="tag-confirmar">contato a confirmar</span></p><a href="matriculas.html?unidade=rio-verde#inscricao" class="btn-outline btn-sm mt-4">Inscreva-se neste polo</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. CTA final -->
+    <section class="section-dark" data-section="7 · CTA final">
+      <div class="container flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        <h2 class="text-white">Venha estudar teologia conosco</h2>
+        <div class="flex flex-wrap gap-3">
+          <a href="cursos.html" class="btn-primary btn-lg">Ver cursos</a>
+          <a href="https://wa.me/5562981631570" class="btn-outline-inverse btn-lg">Falar com a secretaria</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="footer"></div>
+</body>
+</html>

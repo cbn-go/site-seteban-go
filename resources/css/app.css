@@ -29,6 +29,11 @@
     @apply scroll-smooth;
   }
 
+  /* Componentes com display próprio (.alert, .btn…) não podem vencer o atributo hidden */
+  [hidden] {
+    display: none !important;
+  }
+
   /* Manual §05: Azul Profundo dominante em fundos e textos; branco para respiro */
   body {
     @apply bg-white font-sans text-body text-primary-900 antialiased;
@@ -176,6 +181,83 @@
 
   .card-curso-actions {
     @apply mt-auto flex flex-wrap gap-3 pt-2;
+  }
+
+  /* --- Layout de página (issue #7) -------------------------------- */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]
+      focus:rounded-btn focus:bg-primary-900 focus:px-4 focus:py-2 focus:text-white;
+  }
+
+  .nav-link {
+    @apply block rounded-btn px-3 py-2 font-semibold text-primary-900 no-underline hover:bg-primary-50;
+  }
+
+  .nav-link[aria-current='page'] {
+    @apply text-accent-600 underline decoration-2 underline-offset-8;
+  }
+
+  .section {
+    @apply py-14 md:py-20;
+  }
+
+  .section-alt {
+    @apply section bg-neutral-50;
+  }
+
+  .section-dark {
+    @apply section bg-primary-900 text-white;
+  }
+
+  .section-header {
+    @apply mb-8 max-w-2xl md:mb-10;
+  }
+
+  /* Bloco "diferencial" / destaque numérico */
+  .feature {
+    @apply rounded-card border border-neutral-200 bg-white p-6;
+  }
+
+  .feature-title {
+    @apply mt-3 text-h4 text-primary-900;
+  }
+
+  /* --- Linha do tempo (História) ---------------------------------- */
+  .timeline {
+    @apply relative ml-3 space-y-8 border-l-2 border-accent-500 pl-8;
+  }
+
+  .timeline-item {
+    @apply relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    @apply absolute -left-[41px] top-1.5 h-4 w-4 rounded-full border-4 border-white bg-accent-500 ring-2 ring-accent-500;
+  }
+
+  .timeline-date {
+    @apply text-small font-bold uppercase tracking-wider text-accent-600;
+  }
+
+  .timeline-title {
+    @apply mt-1 text-h4 text-primary-900;
+  }
+
+  /* --- Conteúdo pendente ------------------------------------------ */
+  /* Espaço reservado para logo, foto ou dado ainda não entregue */
+  .placeholder {
+    @apply flex items-center justify-center rounded-card border-2 border-dashed border-neutral-400 bg-neutral-100
+      p-4 text-center text-small font-semibold uppercase text-neutral-600;
+  }
+
+  .placeholder-inverse {
+    @apply border-primary-400 bg-primary-800 text-primary-200;
+  }
+
+  /* Marca um dado que a secretaria/diretoria ainda precisa confirmar */
+  .tag-confirmar {
+    @apply badge bg-warning-100 text-warning-800;
   }
 
   /* --- Formulários (base para a issue #17) ------------------------ */

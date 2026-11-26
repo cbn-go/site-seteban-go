@@ -1,0 +1,29 @@
+<!-- ≈ resources/views/partials/header.blade.php -->
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+<header class="sticky top-0 z-40 border-b border-neutral-200 bg-white" data-section="Header">
+  <div class="container flex items-center justify-between gap-4 py-3">
+    <a href="index.html" class="no-underline" aria-label="SETEBAN-GO — página inicial">
+      <span class="placeholder h-12 w-44 p-2 text-caption">Logo horizontal</span>
+    </a>
+
+    <button type="button" class="btn btn-sm border-2 border-primary-900 text-primary-900 md:hidden"
+            data-menu-button aria-controls="menu-principal" aria-expanded="false">
+      <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      Menu
+    </button>
+
+    <nav aria-label="Principal"
+         id="menu-principal"
+         class="absolute inset-x-0 top-full hidden border-b border-neutral-200 bg-white px-4 pb-4 shadow-card md:static md:flex md:border-0 md:p-0 md:shadow-none">
+      <ul class="flex flex-col gap-1 md:flex-row md:items-center md:gap-1">
+        <li><a href="index.html" class="nav-link" data-nav="home">Início</a></li>
+        <li><a href="o-seminario.html" class="nav-link" data-nav="seminario">O Seminário</a></li>
+        <li><a href="cursos.html" class="nav-link" data-nav="cursos">Cursos</a></li>
+        <li><a href="matriculas.html" class="nav-link" data-nav="matriculas">Matrículas</a></li>
+        <li><a href="#" class="nav-link" data-nav="noticias">Notícias</a></li>
+        <li><a href="contato.html" class="nav-link" data-nav="contato">Contato</a></li>
+        <li class="mt-2 md:ml-2 md:mt-0"><a href="matriculas.html#inscricao" class="btn-primary btn-sm w-full md:w-auto">Inscreva-se</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

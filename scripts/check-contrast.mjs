@@ -54,6 +54,12 @@ const PAIRS = [
   ['warning.800', 'warning.50', 'text', 'Alerta de atenção'],
   ['danger.800', 'danger.50', 'text', 'Alerta de erro'],
   ['danger.700', 'neutral.0', 'text', 'Mensagem de erro de campo'],
+  // Layout de página (issue #7)
+  ['neutral.600', 'neutral.100', 'text', 'Placeholder de conteúdo pendente'],
+  ['primary.200', 'primary.800', 'text', 'Placeholder sobre fundo azul (rodapé/hero)'],
+  ['warning.800', 'warning.100', 'text', 'Tag “A confirmar”'],
+  ['accent.600', 'neutral.0', 'text', 'Item de menu ativo / data da linha do tempo'],
+  ['primary.900', 'primary.50', 'text', 'Item de menu em hover'],
   // Componentes / foco (1.4.11)
   ['neutral.0', 'whatsapp.dark', 'ui', 'Ícone branco no botão flutuante do WhatsApp'],
   ['primary.600', 'neutral.0', 'ui', 'Anel de foco sobre fundo claro'],

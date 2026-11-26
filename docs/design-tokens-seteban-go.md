@@ -215,7 +215,7 @@ python -m http.server 8080               # na raiz do repositório
 # abrir http://localhost:8080/design/preview.html
 ```
 
-`design/preview.html` lê `tailwind.config.js` e `app.css` reais via Tailwind Play CDN. Não é parte do site em produção; serve para revisão visual pela diretoria.
+`design/preview.html` lê `tailwind.config.js` e `app.css` reais via Tailwind Play CDN. O protótipo navegável das páginas (issue #7) está em `design/prototipo/`; veja [`wireframes-seteban-go.md`](./wireframes-seteban-go.md). Não é parte do site em produção; serve para revisão visual pela diretoria.
 
 ---
 

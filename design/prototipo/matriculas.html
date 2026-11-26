@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrículas — SETEBAN-GO · Protótipo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+  <script>var module = { exports: {} };</script>
+  <script src="../../tailwind.config.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/proto.js"></script>
+</head>
+<body data-page="matriculas">
+  <div data-include="header"></div>
+
+  <main id="conteudo">
+    <!-- 1. Cabeçalho -->
+    <section class="bg-primary-900 py-12 text-white md:py-16" data-section="1 · Cabeçalho da página">
+      <div class="container">
+        <nav aria-label="Trilha" class="text-small text-primary-200"><a href="index.html" class="text-primary-200">Início</a> / <span aria-current="page">Matrículas</span></nav>
+        <h1 class="mt-3 text-white">Matrículas</h1>
+        <p class="mt-3 max-w-prose text-body-lg text-primary-200">Faça sua pré-inscrição e a secretaria acadêmica entra em contato para concluir sua matrícula.</p>
+        <p class="mt-4"><span class="badge-aberta">Inscrições abertas</span> <span class="tag-confirmar">prazo a confirmar</span></p>
+      </div>
+    </section>
+
+    <!-- 2. Formulário (prioridade: aparece antes do passo a passo no mobile) + 3. Como funciona -->
+    <section class="section" data-section="2 · Pré-inscrição + passo a passo">
+      <div class="container grid gap-12 lg:grid-cols-5">
+        <div class="lg:order-2 lg:col-span-3" id="inscricao" data-section="Formulário">
+          <div class="rounded-card border border-neutral-200 bg-white p-6 shadow-card md:p-8">
+            <h2 class="text-h3">Pré-inscrição</h2>
+            <p class="mt-1 text-small text-neutral-600">Leva 2 minutos. Campos com * são obrigatórios.</p>
+
+            <form class="mt-6 grid gap-5" data-proto-form action="#" method="post">
+              <div>
+                <label class="form-label" for="nome">Nome completo *</label>
+                <input class="form-input" id="nome" name="nome" autocomplete="name" data-rule="required"
+                       data-msg-required="Informe seu nome completo." aria-describedby="nome-erro">
+                <p class="form-error" id="nome-erro" hidden></p>
+              </div>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label class="form-label" for="whatsapp">WhatsApp *</label>
+                  <input class="form-input" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel"
+                         placeholder="(62) 90000-0000" data-rule="required phone"
+                         data-msg-required="Informe seu WhatsApp com DDD." aria-describedby="whatsapp-erro">
+                  <p class="form-error" id="whatsapp-erro" hidden></p>
+                </div>
+                <div>
+                  <label class="form-label" for="email">E-mail</label>
+                  <input class="form-input" id="email" name="email" type="email" autocomplete="email"
+                         data-rule="email" aria-describedby="email-ajuda email-erro">
+                  <p class="form-help" id="email-ajuda">Opcional.</p>
+                  <p class="form-error" id="email-erro" hidden></p>
+                </div>
+              </div>
+              <div>
+                <label class="form-label" for="unidade">Unidade onde quer estudar *</label>
+                <select class="form-input" id="unidade" name="unidade" data-rule="required"
+                        data-msg-required="Escolha uma unidade." aria-describedby="unidade-erro">
+                  <option value="">Selecione…</option>
+                  <option value="sede">Sede — Goiânia (seg, ter e qui à noite)</option>
+                  <option value="renovo">Extensão Renovo — Goiânia (sex e sáb)</option>
+                  <option value="filadelfia">Extensão Filadélfia — Goiânia (sex e sáb)</option>
+                  <option value="anapolis">Extensão Anápolis</option>
+                  <option value="rio-verde">Extensão Rio Verde</option>
+                </select>
+                <p class="form-error" id="unidade-erro" hidden></p>
+              </div>
+              <div>
+                <label class="form-label" for="mensagem">Igreja e dúvidas</label>
+                <textarea class="form-input min-h-[6rem]" id="mensagem" name="mensagem" rows="3" aria-describedby="mensagem-ajuda"></textarea>
+                <p class="form-help" id="mensagem-ajuda">Opcional: igreja onde congrega e o que quer saber.</p>
+              </div>
+              <div>
+                <div class="flex items-start gap-3">
+                  <input class="mt-1 h-5 w-5 shrink-0 accent-primary-900" type="checkbox" id="lgpd" name="lgpd"
+                         data-rule="required" data-msg-required="É preciso autorizar o contato para enviar."
+                         aria-describedby="lgpd-erro">
+                  <label for="lgpd" class="text-small">Autorizo o SETEBAN-GO a usar estes dados para entrar em contato sobre minha matrícula, conforme a <a href="#">Política de Privacidade</a>. *</label>
+                </div>
+                <p class="form-error" id="lgpd-erro" hidden></p>
+              </div>
+              <button type="submit" class="btn-primary btn-lg w-full sm:w-auto">Enviar pré-inscrição</button>
+
+              <div class="alert-success" role="status" tabindex="-1" data-proto-success hidden>
+                <div><p class="alert-title">Pré-inscrição enviada!</p><p>A secretaria vai chamar você no WhatsApp em até 2 dias úteis.</p></div>
+              </div>
+            </form>
+
+            <div class="mt-6 border-t border-neutral-200 pt-6">
+              <p class="text-small text-neutral-600">Prefere conversar antes?</p>
+              <a href="https://wa.me/5562981631570" class="btn-whatsapp mt-2">Falar no WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:order-1 lg:col-span-2" data-section="Como funciona">
+          <p class="eyebrow">Como funciona</p>
+          <h2 class="mt-2 text-h3 md:text-h2">Do formulário à primeira aula</h2>
+          <ol class="mt-6 space-y-6">
+            <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 font-bold text-white">1</span><div><h3 class="text-h4">Pré-inscrição</h3><p class="text-small text-neutral-600">Preencha o formulário ou chame no WhatsApp.</p></div></li>
+            <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 font-bold text-white">2</span><div><h3 class="text-h4">Contato da secretaria</h3><p class="text-small text-neutral-600">Orientação sobre unidade, horários e investimento.</p></div></li>
+            <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 font-bold text-white">3</span><div><h3 class="text-h4">Documentos e pagamento</h3><p class="text-small text-neutral-600">Envio dos documentos e taxa via PIX (CNPJ 86.919.412/0001-45).</p></div></li>
+            <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 font-bold text-white">4</span><div><h3 class="text-h4">Matrícula confirmada</h3><p class="text-small text-neutral-600">Você recebe o calendário e começa na aula inaugural.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Documentos e investimento -->
+    <section class="section-alt" data-section="3 · Documentos e investimento">
+      <div class="container grid gap-6 md:grid-cols-2">
+        <div class="feature">
+          <h2 class="text-h3">Documentos</h2>
+          <p class="mt-2"><span class="tag-confirmar">lista a confirmar com a secretaria</span></p>
+          <ul class="mt-4 list-disc space-y-1 pl-5 text-small text-neutral-600">
+            <li>Documento de identidade e CPF</li>
+            <li>Comprovante de residência</li>
+            <li>Certificado de conclusão do ensino médio</li>
+            <li>Carta de recomendação pastoral</li>
+            <li>Foto 3×4</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h2 class="text-h3">Investimento</h2>
+          <p class="mt-2"><span class="tag-confirmar">valores a confirmar</span></p>
+          <div class="placeholder mt-4 min-h-[8rem]">Taxa de matrícula · mensalidade · formas de pagamento</div>
+          <p class="mt-4 text-small text-neutral-600">PIX para taxas e inscrições: CNPJ <strong class="text-primary-900">86.919.412/0001-45</strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <script>
+    // ?unidade=renovo (vindo de O Seminário › Unidades) pré-seleciona a unidade
+    const u = new URLSearchParams(location.search).get('unidade');
+    if (u) document.getElementById('unidade').value = u;
+  </script>
+</body>
+</html>
