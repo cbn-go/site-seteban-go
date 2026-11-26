@@ -1,12 +1,24 @@
 <!-- ≈ resources/views/partials/header.blade.php -->
 <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+<!-- Barra utilitária: acesso ao portal acadêmico externo (Edumax) -->
+<div class="bg-primary-900 text-small" data-section="Barra utilitária">
+  <div class="container flex items-center justify-end gap-4 py-1.5">
+    <a href="https://setebango.edumax.net.br/adm/" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-1.5 font-semibold text-white no-underline hover:underline">
+      <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Portal do aluno e professor
+      <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg>
+      <span class="sr-only">(abre em nova aba)</span>
+    </a>
+  </div>
+</div>
 <header class="sticky top-0 z-40 border-b border-neutral-200 bg-white" data-section="Header">
   <div class="container flex items-center justify-between gap-4 py-3">
     <a href="index.html" class="no-underline" aria-label="SETEBAN-GO — página inicial">
       <span class="placeholder h-12 w-44 p-2 text-caption">Logo horizontal</span>
     </a>
 
-    <button type="button" class="btn btn-sm border-2 border-primary-900 text-primary-900 md:hidden"
+    <button type="button" class="btn btn-sm border-2 border-primary-900 text-primary-900 lg:hidden"
             data-menu-button aria-controls="menu-principal" aria-expanded="false">
       <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       Menu
@@ -14,15 +26,15 @@
 
     <nav aria-label="Principal"
          id="menu-principal"
-         class="absolute inset-x-0 top-full hidden border-b border-neutral-200 bg-white px-4 pb-4 shadow-card md:static md:flex md:border-0 md:p-0 md:shadow-none">
-      <ul class="flex flex-col gap-1 md:flex-row md:items-center md:gap-1">
+         class="absolute inset-x-0 top-full hidden border-b border-neutral-200 bg-white px-4 pb-4 shadow-card lg:static lg:flex lg:border-0 lg:p-0 lg:shadow-none">
+      <ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-1">
         <li><a href="index.html" class="nav-link" data-nav="home">Início</a></li>
         <li><a href="o-seminario.html" class="nav-link" data-nav="seminario">O Seminário</a></li>
         <li><a href="cursos.html" class="nav-link" data-nav="cursos">Cursos</a></li>
         <li><a href="matriculas.html" class="nav-link" data-nav="matriculas">Matrículas</a></li>
         <li><a href="#" class="nav-link" data-nav="noticias">Notícias</a></li>
         <li><a href="contato.html" class="nav-link" data-nav="contato">Contato</a></li>
-        <li class="mt-2 md:ml-2 md:mt-0"><a href="matriculas.html#inscricao" class="btn-primary btn-sm w-full md:w-auto">Inscreva-se</a></li>
+        <li class="mt-2 lg:ml-2 lg:mt-0"><a href="matriculas.html#inscricao" class="btn-primary btn-sm w-full lg:w-auto">Inscreva-se</a></li>
       </ul>
     </nav>
   </div>

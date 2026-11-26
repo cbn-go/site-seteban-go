@@ -84,9 +84,11 @@ flowchart TB
 
 ### 1.3 Navegação sugerida
 
+**Barra utilitária (acima do header):** Portal do aluno e professor ↗ (externo: [Edumax](https://setebango.edumax.net.br/adm/), abre em nova aba)
+
 **Header (primário):** Início · O Seminário · Cursos · Matrículas · Notícias · Contato · **[Inscreva-se]**
 
-**Footer:** Unidades (resumo) · WhatsApp · Instagram · Facebook · CNPJ · Mantenedora CBN-GO · PIX (taxas)
+**Footer:** Portal do aluno e professor ↗ · Unidades (resumo) · WhatsApp · Instagram · Facebook · CNPJ · Mantenedora CBN-GO · PIX (taxas)
 
 ---
 

@@ -36,6 +36,8 @@ Declaração de Fé, Diretoria e Unidades seguem o modelo de **História**: cabe
 
 ```
 ┌──────────────────────────────────────┐
+│          Portal do aluno e professor ↗│  barra utilitária azul (link externo)
+├──────────────────────────────────────┤
 │ [Logo horizontal]            [Menu ☰]│  header branco, fixo no topo
 ├──────────────────────────────────────┤
 │              … página …              │
@@ -50,9 +52,10 @@ Declaração de Fé, Diretoria e Unidades seguem o modelo de **História**: cabe
 | Bloco | Conteúdo | Componente | Partial Blade sugerido |
 | --- | --- | --- | --- |
 | Skip link | “Pular para o conteúdo” → `#conteudo` | `.skip-link` | `partials/header.blade.php` |
+| Barra utilitária | **Portal do aluno e professor ↗**: sistema externo Edumax (`https://setebango.edumax.net.br/adm/`), `target="_blank"` + aviso “abre em nova aba” para leitor de tela. Fica fora do menu principal, que é voltado ao candidato | faixa `bg-primary-900` | `partials/header.blade.php` |
 | Header | Logo horizontal (arquivo da marca), menu: Início · O Seminário · Cursos · Matrículas · Notícias · Contato, CTA **Inscreva-se** | `.nav-link`, `.btn-primary btn-sm` | `partials/header.blade.php` |
 | Menu mobile | Botão “Menu” (`aria-expanded`, Esc fecha e devolve o foco) | — | idem |
-| Rodapé | Logo branca, lema 2 Tm 2.2, 5 unidades, WhatsApp/e-mail/horário, Instagram/Facebook, PIX CNPJ, mantenedora, Política de Privacidade | `.section-dark` | `partials/footer.blade.php` |
+| Rodapé | Logo branca, lema 2 Tm 2.2, 5 unidades, WhatsApp/e-mail/horário, Portal do aluno e professor ↗, Instagram/Facebook, PIX CNPJ, mantenedora, Política de Privacidade | `.section-dark` | `partials/footer.blade.php` |
 | WhatsApp flutuante | `wa.me/5562981631570` com `aria-label` | `.btn-whatsapp-float` | `components/whatsapp-float.blade.php` |
 
 Item ativo do menu: `aria-current="page"`, que fica em vermelho e sublinhado. No Blade, comparar a rota atual.

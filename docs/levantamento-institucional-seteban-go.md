@@ -258,6 +258,7 @@ Disponíveis no histórico / estatuto; **sem bloco completo de telefone, e-mail 
 | Instagram | https://www.instagram.com/seteban_go |
 | Facebook | facebook.com/setebango |
 | YouTube | Ainda não há canal oficial |
+| Portal acadêmico (alunos e professores) | https://setebango.edumax.net.br/adm/ — sistema externo Edumax; o site só aponta para ele |
 | PIX (taxas / inscrições) | CNPJ 86.919.412/0001-45 |
 
 ---
