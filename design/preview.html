@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SETEBAN-GO — Preview do Design System (issue #6)</title>
+
+  <!--
+    Página de revisão visual. NÃO é parte do site em produção.
+    Lê os tokens reais de ../tailwind.config.js e os componentes de ../resources/css/app.css
+    via Tailwind Play CDN. Precisa ser servida por HTTP a partir da raiz do repositório:
+
+      python -m http.server 8080      →  http://localhost:8080/design/preview.html
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+
+  <script>var module = { exports: {} };</script>
+  <script src="../tailwind.config.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = module.exports;
+    fetch('../resources/css/app.css')
+      .then((r) => r.text())
+      .then((css) => {
+        const style = document.createElement('style');
+        style.type = 'text/tailwindcss';
+        // Play CDN já injeta base/components/utilities; @font-face aponta para /fonts (issue #14), aqui usamos Google Fonts.
+        style.textContent = css.replace(/@tailwind\s+\w+;/g, '').replace(/@font-face\s*{[^}]*}/g, '');
+        document.head.appendChild(style);
+      });
+  </script>
+</head>
+<body>
+  <header class="bg-primary-900 text-white">
+    <div class="container flex flex-wrap items-center justify-between gap-4 py-4">
+      <span class="text-h3 font-extrabold tracking-wide text-white">SETEBAN<span class="font-medium text-accent-300">GO</span></span>
+      <nav aria-label="Principal" class="flex flex-wrap items-center gap-4 text-small">
+        <a href="#paleta" class="text-white no-underline hover:text-accent-300">Paleta</a>
+        <a href="#tipografia" class="text-white no-underline hover:text-accent-300">Tipografia</a>
+        <a href="#componentes" class="text-white no-underline hover:text-accent-300">Componentes</a>
+        <a href="#" class="btn-primary btn-sm">Inscreva-se</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="border-b-4 border-accent-500 bg-primary-900 pb-16 pt-8 text-white">
+    <div class="container">
+      <p class="eyebrow text-accent-300">Teologia ao seu alcance</p>
+      <h1 class="mt-2 max-w-3xl text-white">Formação teológica batista desde 1982</h1>
+      <p class="mt-4 max-w-prose text-body-lg text-primary-200">
+        Preview dos tokens da issue #6 aplicados num hero sobre azul-marinho.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#" class="btn-primary btn-lg">Quero me inscrever</a>
+        <a href="#" class="btn-outline-inverse btn-lg">Conheça o Seminário</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container space-y-16 py-12">
+    <section id="paleta" aria-labelledby="t-paleta">
+      <p class="eyebrow">Tokens</p>
+      <h2 id="t-paleta">Paleta de cores</h2>
+      <p class="mt-2 text-neutral-600">Gerada a partir de <code>tailwind.config.js</code>. <code>brand.*</code> = cores oficiais do Manual de Identidade Visual §05.</p>
+      <div id="swatches" class="mt-6 space-y-6"></div>
+    </section>
+
+    <section id="tipografia" aria-labelledby="t-tipo">
+      <p class="eyebrow">Tokens</p>
+      <h2 id="t-tipo">Tipografia</h2>
+      <div class="mt-6 space-y-4 rounded-card border border-neutral-200 bg-white p-6">
+        <p class="text-display text-primary-900">Display — Montserrat ExtraBold</p>
+        <p class="text-h1 text-primary-900">H1 — História desde 1982</p>
+        <p class="text-h2 text-primary-900">H2 — Declaração de Fé</p>
+        <p class="text-h3 text-primary-900">H3 — Bacharel Livre em Teologia (Bold)</p>
+        <p class="text-h4 text-primary-900">H4 — Horários por unidade (Bold)</p>
+        <p class="font-semibold">SemiBold — chamadas e subtítulo da marca</p>
+        <p class="prose-seteban">
+          Body-lg (Regular 18px / 1.75) — texto corrido para ementas e descrições longas. A disciplina apresenta os
+          fundamentos da hermenêutica bíblica, com ênfase na leitura contextual das Escrituras e na aplicação
+          pastoral do texto sagrado à vida da igreja local.
+        </p>
+        <p class="text-body">Body (Regular 16px / 1.7) — parágrafos gerais. <a href="#">Link de exemplo</a>.</p>
+        <p class="text-small font-medium text-neutral-600">Small (Medium 14px) — textos de apoio e legendas.</p>
+        <p class="text-caption font-bold uppercase text-neutral-600">Caption (12px) — badges</p>
+      </div>
+    </section>
+
+    <section id="componentes" aria-labelledby="t-comp" class="space-y-10">
+      <div>
+        <p class="eyebrow">Componentes</p>
+        <h2 id="t-comp">Botões</h2>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button class="btn-primary">Primário</button>
+          <button class="btn-secondary">Secundário</button>
+          <button class="btn-outline">Outline</button>
+          <a href="#" class="btn-whatsapp">
+            <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+            Falar no WhatsApp
+          </a>
+          <button class="btn-primary" disabled>Desabilitado</button>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button class="btn-primary btn-sm">Pequeno</button>
+          <button class="btn-primary btn-lg">Grande</button>
+        </div>
+      </div>
+
+      <div>
+        <h2>Badges</h2>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="badge-presencial">Presencial</span>
+          <span class="badge-semipresencial">Semipresencial</span>
+          <span class="badge-unidade">Sede · Goiânia</span>
+          <span class="badge-aberta">Inscrições abertas</span>
+          <span class="badge-encerrada">Encerrado</span>
+        </div>
+      </div>
+
+      <div>
+        <h2>Alertas</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="alert-success" role="status"><div><p class="alert-title">Inscrição enviada</p><p>A secretaria entrará em contato pelo WhatsApp.</p></div></div>
+          <div class="alert-info" role="status"><div><p class="alert-title">Aula inaugural</p><p>As aulas começam na primeira semana de fevereiro.</p></div></div>
+          <div class="alert-warning" role="status"><div><p class="alert-title">Últimas vagas</p><p>Prazo de matrícula termina sexta-feira.</p></div></div>
+          <div class="alert-danger" role="alert"><div><p class="alert-title">Erro no envio</p><p>Verifique o telefone informado e tente novamente.</p></div></div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Card de curso</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="card-curso">
+            <div class="card-curso-badges">
+              <span class="badge-presencial">Presencial</span>
+              <span class="badge-aberta">Inscrições abertas</span>
+            </div>
+            <h3 class="card-curso-title">Bacharel Livre em Teologia</h3>
+            <p class="card-curso-meta">36 disciplinas + Projeto Final · 5 unidades em Goiás</p>
+            <p>Formação sólida na Palavra para pastorado, missões, capelania e liderança na igreja local.</p>
+            <div class="card-curso-actions">
+              <a href="#" class="btn-primary">Ver grade</a>
+              <a href="#" class="btn-outline">Inscrever-se</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <h2>Formulário</h2>
+        <form class="mt-6 grid max-w-md gap-4" onsubmit="return false">
+          <div>
+            <label class="form-label" for="nome">Nome completo</label>
+            <input class="form-input" id="nome" placeholder="Seu nome">
+          </div>
+          <div>
+            <label class="form-label" for="tel">WhatsApp</label>
+            <input class="form-input form-input-error" id="tel" aria-invalid="true" aria-describedby="tel-err" value="(62) 9">
+            <p class="form-error" id="tel-err">Informe um número com DDD.</p>
+          </div>
+          <button class="btn-primary justify-self-start">Enviar inscrição</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 bg-primary-900 py-10 text-primary-200">
+    <div class="container text-small">
+      SETEBAN-GO · Mantenedora CBN-GO · <a href="#" class="text-white decoration-accent-300">Instagram @seteban_go</a>
+    </div>
+  </footer>
+
+  <a href="#" class="btn-whatsapp-float" aria-label="Falar com a secretaria no WhatsApp">
+    <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+  </a>
+
+  <script>
+    // Swatches gerados dos tokens reais
+    {
+    const palette = module.exports.theme.extend.colors;
+    const root = document.getElementById('swatches');
+    for (const [group, shades] of Object.entries(palette)) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `<h3 class="text-h4 font-sans">${group}</h3>`;
+      const row = document.createElement('div');
+      row.className = 'mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-12';
+      for (const [shade, hex] of Object.entries(shades)) {
+        if (shade === 'DEFAULT' && group !== 'whatsapp') continue;
+        const c = document.createElement('div');
+        c.className = 'overflow-hidden rounded-btn border border-neutral-200 bg-white text-caption';
+        c.innerHTML = `<div style="background:${hex}" class="h-12"></div><div class="p-1.5"><strong>${shade}</strong><br>${hex}</div>`;
+        row.appendChild(c);
+      }
+      wrap.appendChild(row);
+      root.appendChild(wrap);
+    }
+    }
+  </script>
+</body>
+</html>

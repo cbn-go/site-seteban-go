@@ -1,0 +1,203 @@
+/*
+ * SETEBAN-GO — Camada de estilos base e componentes (Tailwind CSS v3)
+ * Referência: https://github.com/cbn-go/site-seteban-go/issues/6
+ * Marca:        SETEBAN-GO — Manual de Identidade Visual v1.0 (nov/2026)
+ * Especificação: docs/design-tokens-seteban-go.md
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Fonte oficial (manual §06): Montserrat — SIL Open Font License 1.1  */
+/* woff2 variável self-hosted em public/fonts/ (baixada na issue #14)  */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/montserrat-latin-variable.woff2') format('woff2');
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  /* Manual §05: Azul Profundo dominante em fundos e textos; branco para respiro */
+  body {
+    @apply bg-white font-sans text-body text-primary-900 antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-sans text-primary-900;
+  }
+
+  h1 { @apply text-h1 md:text-display; }
+  h2 { @apply text-h2 md:text-h1; }
+  h3 { @apply text-h3; }
+  h4 { @apply text-h4; }
+
+  a {
+    @apply text-primary-700 underline decoration-primary-300 underline-offset-2 hover:decoration-primary-700;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-600 ring-offset-2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Componentes                                                         */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Texto longo (ementas, declaração de fé, história) */
+  .prose-seteban {
+    @apply max-w-prose text-body-lg text-primary-900;
+  }
+
+  /* Sobretítulo vermelho, como "01 CONCEITO" no manual.
+     accent-600 (não o 500) para manter 4.5:1 também sobre neutral-50. */
+  .eyebrow {
+    @apply font-sans text-small font-bold uppercase tracking-wider text-accent-600;
+  }
+
+  /* Cabeçalho de seção com fio vermelho (padrão das páginas do manual) */
+  .section-rule {
+    @apply border-b-2 border-accent-500 pb-3;
+  }
+
+  /* --- Botões ------------------------------------------------------ */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-btn px-5 py-2.5
+      font-sans text-body font-bold no-underline transition-colors duration-150
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* CTA principal — Vermelho Chama ("chamadas", manual §05) */
+  .btn-primary {
+    @apply btn bg-accent-500 text-white hover:bg-accent-600 focus-visible:ring-primary-600;
+  }
+
+  /* Ação secundária — Azul Profundo */
+  .btn-secondary {
+    @apply btn bg-primary-900 text-white hover:bg-primary-700 focus-visible:ring-primary-600;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-primary-900 bg-transparent text-primary-900
+      hover:bg-primary-900 hover:text-white focus-visible:ring-primary-600;
+  }
+
+  /* Variante para fundos Azul Profundo (header, hero, rodapé) */
+  .btn-outline-inverse {
+    @apply btn border-2 border-white bg-transparent text-white
+      hover:bg-white hover:text-primary-900
+      focus-visible:ring-white focus-visible:ring-offset-primary-900;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-whatsapp-darker text-white hover:bg-[#064C44] focus-visible:ring-primary-600;
+  }
+
+  .btn-sm {
+    @apply min-h-[36px] px-3.5 py-1.5 text-small;
+  }
+
+  .btn-lg {
+    @apply min-h-[52px] px-7 py-3 text-body-lg;
+  }
+
+  /* Botão flutuante do WhatsApp (ícone + aria-label obrigatório) */
+  .btn-whatsapp-float {
+    @apply fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full
+      bg-whatsapp-dark text-white no-underline shadow-float transition-transform duration-150
+      hover:scale-105 hover:bg-whatsapp-darker
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2
+      md:bottom-8 md:right-8;
+  }
+
+  /* --- Badges ------------------------------------------------------ */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-badge px-2.5 py-0.5 font-sans text-caption font-bold uppercase;
+  }
+
+  .badge-presencial     { @apply badge bg-primary-100 text-primary-800; }
+  .badge-semipresencial { @apply badge bg-accent-50 text-accent-800; }
+  .badge-unidade        { @apply badge bg-neutral-200 text-neutral-700; }
+  .badge-aberta         { @apply badge bg-success-100 text-success-800; }
+  .badge-encerrada      { @apply badge bg-neutral-200 text-neutral-700; }
+
+  /* --- Alertas ----------------------------------------------------- */
+  .alert {
+    @apply flex gap-3 rounded-card border-l-4 p-4 text-body;
+  }
+
+  .alert-title {
+    @apply font-bold;
+  }
+
+  .alert-success { @apply alert border-success-600 bg-success-50 text-success-800; }
+  .alert-info    { @apply alert border-info-600 bg-info-50 text-info-800; }
+  .alert-warning { @apply alert border-warning-600 bg-warning-50 text-warning-800; }
+  .alert-danger  { @apply alert border-danger-600 bg-danger-50 text-danger-800; }
+
+  /* --- Card de curso ---------------------------------------------- */
+  .card-curso {
+    @apply flex flex-col gap-4 rounded-card border border-neutral-200 border-t-4 border-t-accent-500 bg-white p-6
+      shadow-card transition-shadow duration-150 hover:shadow-card-hover;
+  }
+
+  .card-curso-badges {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .card-curso-title {
+    @apply font-sans text-h3 text-primary-900;
+  }
+
+  .card-curso-meta {
+    @apply text-small font-medium text-neutral-600;
+  }
+
+  .card-curso-actions {
+    @apply mt-auto flex flex-wrap gap-3 pt-2;
+  }
+
+  /* --- Formulários (base para a issue #17) ------------------------ */
+  .form-label {
+    @apply mb-1 block text-small font-semibold text-primary-900;
+  }
+
+  .form-input {
+    @apply block w-full min-h-[44px] rounded-btn border border-neutral-500 bg-white px-3 py-2 text-body text-primary-900
+      placeholder:text-neutral-600
+      focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600/40;
+  }
+
+  .form-input-error {
+    @apply border-danger-600 focus:border-danger-600 focus:ring-danger-600/40;
+  }
+
+  .form-help {
+    @apply mt-1 text-small text-neutral-600;
+  }
+
+  .form-error {
+    @apply mt-1 text-small font-semibold text-danger-700;
+  }
+}
