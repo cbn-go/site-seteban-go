@@ -1,0 +1,43 @@
+﻿ordem;disciplina;semestre;carga_horaria;ementa
+1;Língua Portuguesa Aplicada I;;;
+2;Aconselhamento Familiar;;;
+3;Exegese Bíblica;;;
+4;Liderança Cristã;;;
+5;Introdução ao Antigo Testamento;;;
+6;Ética Cristã;;;
+7;Língua Portuguesa Aplicada II;;;
+8;Plantação, Revitalização e Crescimento de Igrejas;;;
+9;Teologia Bíblica do Antigo Testamento;;;
+10;Capelania;;;
+11;Introdução ao Novo Testamento;;;
+12;Teologia Sistemática I e II – Teontologia e Bibliologia;;;
+13;Apologética;;;
+14;Didática;;;
+15;Evangelização e Discipulado;;;
+16;Formação Espiritual;;;
+17;História do Cristianismo I (Antiga e Medieval);;;
+18;Teologia Sistemática III e IV – Antropologia Bíblica e Hamartiologia;;;
+19;Administração e Direito Eclesiástico;;;
+20;Evangelho e Cultura;;;
+21;Teologia Bíblica do Novo Testamento;;;
+22;Teologia Prática dos Batistas Nacionais;;;
+23;História do Cristianismo II (Moderna e Contemporânea);;;
+24;Teologia Sistemática V e VI – Cristologia e Soteriologia;;;
+25;Filosofia e Fé Cristã;;;
+26;Teologia Bíblica de Missões;;;
+27;Homilética I;;;
+28;Hermenêutica I;;;
+29;História do Cristianismo III (Brasil, Batistas Nacionais e Avivamentos);;;
+30;Teologia Sistemática VII e VIII – Pneumatologia e Eclesiologia;;;
+31;Seitas e Heresias;;;
+32;Missão Urbana;;;
+33;Homilética II;;;
+34;Hermenêutica II;;;
+35;Teologia, Vocação e Práticas Pastorais;;;
+36;Teologia Sistemática IX – Escatologia;;;
+37;Projeto Final;;;
+
+campo;valor
+duracao_total;
+carga_horaria_total;
+requisitos_admissao;

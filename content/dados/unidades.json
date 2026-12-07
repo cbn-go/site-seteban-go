@@ -1,0 +1,153 @@
+{
+  "$schema_doc": "content/cursos/README.md",
+  "atualizado": "2026-12-07",
+  "unidades": [
+    {
+      "slug": "sede",
+      "nome": "Sede — Goiânia",
+      "tipo": "sede",
+      "igreja": "IV Igreja Batista em Goiânia",
+      "endereco": "Av. Independência, nº 4565",
+      "bairro": "Setor Central",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "cep": "74045-010",
+      "direcao": "Pr. Lucas Meireles de Assis",
+      "vinculada_a": null,
+      "contatos": {
+        "whatsapp": "(62) 98163-1570",
+        "telefone": null,
+        "email": "secretaria@setebango.com.br",
+        "atendimento": "Segunda, terça e quinta, 19h–22h"
+      },
+      "aulas": [
+        {
+          "dias": [
+            "seg",
+            "ter",
+            "qui"
+          ],
+          "inicio": "19:30",
+          "fim": "20:50"
+        },
+        {
+          "dias": [
+            "seg",
+            "ter",
+            "qui"
+          ],
+          "inicio": "21:00",
+          "fim": "22:20"
+        }
+      ],
+      "fonte": "docs/levantamento-institucional-seteban-go.md §4.1, §5.1"
+    },
+    {
+      "slug": "renovo",
+      "nome": "Extensão Renovo — Goiânia",
+      "tipo": "extensao",
+      "igreja": "Igreja Batista Nacional Renovo",
+      "endereco": "Av. Presidente Bernardes, Qd. 11, Lt. 16, nº 148",
+      "bairro": "Jardim Presidente",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "cep": "74353-050",
+      "direcao": null,
+      "vinculada_a": "sede",
+      "contatos": {
+        "whatsapp": "(62) 99370-3446",
+        "telefone": null,
+        "email": "setebangoiasextensaorenovo@gmail.com",
+        "atendimento": null
+      },
+      "aulas": [
+        {
+          "dias": [
+            "sex"
+          ],
+          "inicio": "19:30",
+          "fim": "21:45"
+        },
+        {
+          "dias": [
+            "sab"
+          ],
+          "inicio": "14:00",
+          "fim": "20:00"
+        }
+      ],
+      "fonte": "docs/levantamento-institucional-seteban-go.md §2.2, §5.2"
+    },
+    {
+      "slug": "filadelfia",
+      "nome": "Extensão Filadélfia — Goiânia",
+      "tipo": "extensao",
+      "igreja": "Igreja Batista Nacional Filadélfia",
+      "endereco": "Rua Inhanduí, nº 87",
+      "bairro": "Jardim Califórnia",
+      "cidade": "Goiânia",
+      "uf": "GO",
+      "cep": "74735-100",
+      "direcao": null,
+      "vinculada_a": "sede",
+      "contatos": {
+        "whatsapp": null,
+        "telefone": "(62) 3284-2899",
+        "email": "sec.ext01@setebango.com.br",
+        "atendimento": null
+      },
+      "aulas": [
+        {
+          "dias": [
+            "sex"
+          ],
+          "inicio": "19:30",
+          "fim": "21:45"
+        },
+        {
+          "dias": [
+            "sab"
+          ],
+          "inicio": "14:00",
+          "fim": "20:00"
+        }
+      ],
+      "fonte": "docs/levantamento-institucional-seteban-go.md §2.2, §5.3"
+    },
+    {
+      "slug": "anapolis",
+      "nome": "Extensão Anápolis",
+      "tipo": "extensao",
+      "igreja": null,
+      "endereco": "Av. Presidente Kennedy, nº 39",
+      "bairro": "Maracanã",
+      "cidade": "Anápolis",
+      "uf": "GO",
+      "cep": "75040-040",
+      "direcao": "Pr. Jesus Aparecido dos Santos Silva",
+      "vinculada_a": null,
+      "inicio": "1997-03-02",
+      "contatos": null,
+      "aulas": null,
+      "pendente": "Telefone, e-mail e horários de aula a confirmar com a direção da extensão",
+      "fonte": "docs/levantamento-institucional-seteban-go.md §2.2, §5.4"
+    },
+    {
+      "slug": "rio-verde",
+      "nome": "Extensão Rio Verde",
+      "tipo": "extensao",
+      "igreja": null,
+      "endereco": "Rua Sebastião Freitas da Silva, nº 36",
+      "bairro": "Vila Amália",
+      "cidade": "Rio Verde",
+      "uf": "GO",
+      "cep": "75906-252",
+      "direcao": "Pr. Antônio Ulisses Azeredo",
+      "vinculada_a": null,
+      "contatos": null,
+      "aulas": null,
+      "pendente": "Telefone, e-mail e horários de aula a confirmar com a direção da extensão",
+      "fonte": "docs/levantamento-institucional-seteban-go.md §2.2, §5.4"
+    }
+  ]
+}
