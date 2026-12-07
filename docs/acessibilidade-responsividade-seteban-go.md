@@ -209,5 +209,5 @@ Repetir em cada página nova e antes de cada lançamento.
 - [x] Área de toque mínima de 48 × 48 px para botões e links de navegação mobile (§2, "Toque"; §4.2)
 - [x] Contraste mínimo de 4,5:1 para textos regulares e 3:1 para títulos grandes (§2, "Cores e contraste")
 - [x] Suporte a redimensionamento de fonte sem quebra de layout (§2, "Texto e zoom"; §4.2 e §4.3)
-- [ ] Checklist de acessibilidade **aprovado** para guiar a implementação frontend (aprovação humana)
+- [x] Checklist de acessibilidade **aprovado** para guiar a implementação frontend (aprovado em 2026-12-07)
 - [x] Layout mobile testado em simulações de tela pequena, de 360 a 428 px (§4.2)
