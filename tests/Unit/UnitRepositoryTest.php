@@ -54,4 +54,30 @@ final class UnitRepositoryTest extends TestCase
             self::assertSame('extensao', $ext['tipo']);
         }
     }
+
+    public function testFormatsScheduleForUnitsWithAndWithoutClasses(): void
+    {
+        $sede = $this->repo->headquarters();
+        $renovo = $this->repo->bySlug('renovo');
+        $anapolis = $this->repo->bySlug('anapolis');
+
+        self::assertNotNull($sede);
+        self::assertNotNull($renovo);
+        self::assertNotNull($anapolis);
+
+        $sedeSchedule = UnitRepository::formatSchedule($sede);
+        self::assertNotNull($sedeSchedule);
+        self::assertStringContainsString('Segunda, terça e quinta', $sedeSchedule);
+        self::assertStringContainsString('19h30–20h50', $sedeSchedule);
+        self::assertStringContainsString('21h00–22h20', $sedeSchedule);
+
+        $renovoSchedule = UnitRepository::formatSchedule($renovo);
+        self::assertNotNull($renovoSchedule);
+        self::assertStringContainsString('Sexta', $renovoSchedule);
+        self::assertStringContainsString('19h30–21h45', $renovoSchedule);
+        self::assertStringContainsString('Sábado', $renovoSchedule);
+        self::assertStringContainsString('14h00–20h00', $renovoSchedule);
+
+        self::assertNull(UnitRepository::formatSchedule($anapolis));
+    }
 }

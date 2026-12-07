@@ -9,14 +9,14 @@ return static function (Router $router): void {
     // Rotas canônicas do sitemap (#3) e SEO (#12)
     $router->get('/', [PageController::class, 'home']);
 
-    $router->get('/o-seminario', [PageController::class, 'placeholder']);
-    $router->get('/o-seminario/historia', [PageController::class, 'placeholder']);
-    $router->get('/o-seminario/declaracao-de-fe', [PageController::class, 'placeholder']);
-    $router->get('/o-seminario/diretoria', [PageController::class, 'placeholder']);
-    $router->get('/o-seminario/unidades', [PageController::class, 'placeholder']);
+    $router->get('/o-seminario', [PageController::class, 'seminario']);
+    $router->get('/o-seminario/historia', [PageController::class, 'historia']);
+    $router->get('/o-seminario/declaracao-de-fe', [PageController::class, 'declaracaoFe']);
+    $router->get('/o-seminario/diretoria', [PageController::class, 'diretoria']);
+    $router->get('/o-seminario/unidades', [PageController::class, 'unidades']);
 
-    $router->get('/cursos', [PageController::class, 'placeholder']);
-    $router->get('/cursos/bacharel-livre-em-teologia', [PageController::class, 'placeholder']);
+    $router->get('/cursos', [PageController::class, 'coursesIndex']);
+    $router->get('/cursos/{slug}', [PageController::class, 'courseShow']);
 
     $router->get('/matriculas', [PageController::class, 'placeholder']);
 

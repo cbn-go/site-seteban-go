@@ -91,8 +91,10 @@ final class LayoutMasterTest extends TestCase
         $html = $response->body;
 
         self::assertSame(200, $response->statusCode);
-        self::assertMatchesRegularExpression('/href="\/cursos"[^>]*aria-current="page"/', $html);
-        self::assertSame(1, substr_count($html, 'aria-current="page"'));
+        preg_match('/<nav[^>]*id="menu-principal"[^>]*>.*?<\/nav>/s', $html, $navMatch);
+        self::assertNotEmpty($navMatch[0] ?? '', 'Menu principal não encontrado.');
+        self::assertMatchesRegularExpression('/href="\/cursos"[^>]*aria-current="page"/', $navMatch[0]);
+        self::assertSame(1, substr_count($navMatch[0], 'aria-current="page"'));
 
         $blocks = $this->extractJsonLdBlocks($html);
         self::assertSame(['BreadcrumbList', 'Course'], array_column($blocks, '@type'));

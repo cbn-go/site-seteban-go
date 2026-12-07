@@ -7,6 +7,8 @@ namespace Seteban;
 use Dotenv\Dotenv;
 use RuntimeException;
 use Seteban\Config\Config;
+use Seteban\Content\CourseRepository;
+use Seteban\Content\MarkdownDocumentRepository;
 use Seteban\Content\SeoRepository;
 use Seteban\Content\UnitRepository;
 use Seteban\Controllers\PageController;
@@ -24,6 +26,8 @@ final class Application
     private ViewRendererInterface $view;
     private SeoRepository $seo;
     private UnitRepository $units;
+    private CourseRepository $courses;
+    private MarkdownDocumentRepository $docs;
     private Router $router;
 
     public function __construct(
@@ -40,6 +44,8 @@ final class Application
         );
         $this->seo = new SeoRepository($this->basePath);
         $this->units = new UnitRepository($this->basePath);
+        $this->courses = new CourseRepository($this->basePath);
+        $this->docs = new MarkdownDocumentRepository($this->basePath);
         $this->router = new Router();
 
         $this->registerRoutes();
@@ -130,7 +136,7 @@ final class Application
     private function makeController(string $class): object
     {
         if ($class === PageController::class) {
-            return new PageController($this->view, $this->seo, $this->units, $this->config);
+            return new PageController($this->view, $this->seo, $this->units, $this->courses, $this->docs, $this->config);
         }
 
         throw new RuntimeException("Controller não registrado: {$class}");

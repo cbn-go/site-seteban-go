@@ -1,6 +1,6 @@
 /**
- * SETEBAN-GO — Interações de layout (sem dependências externas).
- * Referência: Issue #15 (Sub-issue 4.2) e diretrizes WCAG 2.1 AA (Issue #8).
+ * SETEBAN-GO — Interações de layout e componentes (sem dependências externas).
+ * Referência: Issues #15 e #16, diretrizes WCAG 2.1 AA (Issue #8).
  */
 (function () {
   'use strict';
@@ -64,9 +64,84 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupMobileMenu);
-  } else {
+  function setupCarousels() {
+    document.querySelectorAll('[data-carousel]').forEach((root) => {
+      const slides = Array.from(root.querySelectorAll('.carousel-slide'));
+      const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
+      const track = root.querySelector('.carousel-track');
+      const pauseBtn = root.querySelector('[data-carousel-pause]');
+      const prevBtn = root.querySelector('[data-carousel-prev]');
+      const nextBtn = root.querySelector('[data-carousel-next]');
+      if (slides.length < 2) return;
+
+      let index = 0;
+      let timer = null;
+      const autoplay = root.dataset.autoplay !== 'false';
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let paused = !autoplay || reducedMotion;
+      let hovering = false;
+
+      const go = (nextIndex) => {
+        index = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+          slide.inert = !active;
+        });
+        dots.forEach((dot, i) => {
+          dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+      };
+
+      const schedule = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        const auto = autoplay && !paused && !hovering;
+        if (track) {
+          track.setAttribute('aria-live', auto ? 'off' : 'polite');
+        }
+        if (auto) {
+          timer = setInterval(() => go(index + 1), 7000);
+        }
+      };
+
+      const renderPause = () => {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute('aria-label', paused ? 'Retomar troca automática' : 'Pausar troca automática');
+        const pauseIcon = pauseBtn.querySelector('[data-icon-pause]');
+        const playIcon = pauseBtn.querySelector('[data-icon-play]');
+        if (pauseIcon) pauseIcon.hidden = paused;
+        if (playIcon) playIcon.hidden = !paused;
+      };
+
+      prevBtn?.addEventListener('click', () => { go(index - 1); schedule(); });
+      nextBtn?.addEventListener('click', () => { go(index + 1); schedule(); });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { go(i); schedule(); }));
+      pauseBtn?.addEventListener('click', () => { paused = !paused; renderPause(); schedule(); });
+      root.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+      root.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+      root.addEventListener('focusin', () => { hovering = true; schedule(); });
+      root.addEventListener('focusout', (e) => {
+        if (!root.contains(e.relatedTarget)) { hovering = false; schedule(); }
+      });
+
+      go(0);
+      renderPause();
+      schedule();
+    });
+  }
+
+  function init() {
     setupMobileMenu();
+    setupCarousels();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
