@@ -60,5 +60,23 @@ final class SeoRepositoryTest extends TestCase
         $repo = new SeoRepository($this->projectRoot);
 
         self::assertNull($repo->pageForRoute('/rota-desconhecida'));
+        self::assertSame([], $repo->jsonLdForRoute('/rota-desconhecida'));
+    }
+
+    public function testLoadsJsonLdBlocksPerRoute(): void
+    {
+        $repo = new SeoRepository($this->projectRoot);
+
+        $homeBlocks = $repo->jsonLdForRoute('/');
+        self::assertSame(['WebSite', 'EducationalOrganization'], array_column($homeBlocks, '@type'));
+
+        $courseBlocks = $repo->jsonLdForRoute('/cursos/bacharel-livre-em-teologia');
+        self::assertSame(['BreadcrumbList', 'Course'], array_column($courseBlocks, '@type'));
+
+        $unitsBlocks = $repo->jsonLdForRoute('/o-seminario/unidades');
+        self::assertSame(['BreadcrumbList', 'EducationalOrganization'], array_column($unitsBlocks, '@type'));
+
+        $seminarioBlocks = $repo->jsonLdForRoute('/o-seminario');
+        self::assertSame(['BreadcrumbList'], array_column($seminarioBlocks, '@type'));
     }
 }

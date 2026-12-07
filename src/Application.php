@@ -8,11 +8,13 @@ use Dotenv\Dotenv;
 use RuntimeException;
 use Seteban\Config\Config;
 use Seteban\Content\SeoRepository;
+use Seteban\Content\UnitRepository;
 use Seteban\Controllers\PageController;
 use Seteban\Http\Request;
 use Seteban\Http\Response;
 use Seteban\Http\Router;
 use Seteban\View\BladeRenderer;
+use Seteban\View\Navigation;
 use Seteban\View\ViewRendererInterface;
 use Throwable;
 
@@ -21,6 +23,7 @@ final class Application
     private Config $config;
     private ViewRendererInterface $view;
     private SeoRepository $seo;
+    private UnitRepository $units;
     private Router $router;
 
     public function __construct(
@@ -36,6 +39,7 @@ final class Application
             $debug,
         );
         $this->seo = new SeoRepository($this->basePath);
+        $this->units = new UnitRepository($this->basePath);
         $this->router = new Router();
 
         $this->registerRoutes();
@@ -80,11 +84,20 @@ final class Application
                 : null;
 
             try {
+                $site = $this->safeLoadSiteConfig();
                 $html = $this->view->render('errors.500', [
                     'meta' => [
                         'full_title' => 'Erro interno | SETEBAN-GO',
                         'description' => 'Ocorreu um erro inesperado ao processar a página.',
+                        'robots' => 'noindex, follow',
                     ],
+                    'jsonLdBlocks' => [],
+                    'site' => $site,
+                    'app' => $this->config->get('app', []),
+                    'navItems' => Navigation::primaryItemsForPath(''),
+                    'headquarters' => $this->safeLoadUnit('sede'),
+                    'anapolis' => $this->safeLoadUnit('anapolis'),
+                    'currentPath' => $request->path,
                     'error_detail' => $detail,
                 ]);
             } catch (Throwable) {
@@ -117,10 +130,30 @@ final class Application
     private function makeController(string $class): object
     {
         if ($class === PageController::class) {
-            return new PageController($this->view, $this->seo, $this->config);
+            return new PageController($this->view, $this->seo, $this->units, $this->config);
         }
 
         throw new RuntimeException("Controller não registrado: {$class}");
+    }
+
+    /** @return array<string, mixed> */
+    private function safeLoadSiteConfig(): array
+    {
+        try {
+            return $this->seo->siteConfig();
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /** @return array<string, mixed>|null */
+    private function safeLoadUnit(string $slug): ?array
+    {
+        try {
+            return $this->units->bySlug($slug);
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     private function path(string $relative): string

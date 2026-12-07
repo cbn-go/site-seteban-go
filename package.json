@@ -1,12 +1,12 @@
 {
   "name": "seteban-go-site",
   "private": true,
-  "description": "Build leve de assets (Tailwind CSS v3 e ativos de marca) do site SETEBAN-GO.",
+  "description": "Build leve de assets (Tailwind CSS v3, JS leve e ativos de marca) do site SETEBAN-GO.",
   "scripts": {
     "build:css": "tailwindcss -i resources/css/app.css -o public/assets/app.css --minify",
     "watch:css": "tailwindcss -i resources/css/app.css -o public/assets/app.css --watch",
-    "build:brand": "node scripts/sync-brand.mjs",
-    "build": "npm run build:css && npm run build:brand",
+    "build:assets": "node scripts/sync-assets.mjs",
+    "build": "npm run build:css && npm run build:assets",
     "check:contrast": "node scripts/check-contrast.mjs"
   },
   "devDependencies": {

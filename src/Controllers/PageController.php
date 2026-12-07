@@ -6,8 +6,10 @@ namespace Seteban\Controllers;
 
 use Seteban\Config\Config;
 use Seteban\Content\SeoRepository;
+use Seteban\Content\UnitRepository;
 use Seteban\Http\Request;
 use Seteban\Http\Response;
+use Seteban\View\Navigation;
 use Seteban\View\ViewRendererInterface;
 
 final class PageController
@@ -15,36 +17,25 @@ final class PageController
     public function __construct(
         private readonly ViewRendererInterface $view,
         private readonly SeoRepository $seo,
+        private readonly UnitRepository $units,
         private readonly Config $config,
     ) {
     }
 
     public function home(Request $request): Response
     {
-        $site = $this->seo->siteConfig();
         $meta = $this->seo->pageForRoute('/') ?? $this->fallbackMeta('/', 'Início');
 
-        $html = $this->view->render('pages.home', [
-            'meta' => $meta,
-            'site' => $site,
-            'app' => $this->config->get('app', []),
-            'currentPath' => $request->path,
-        ]);
+        $html = $this->view->render('pages.home', $this->sharedViewData($request->path, $meta));
 
         return Response::html($html);
     }
 
     public function placeholder(Request $request): Response
     {
-        $site = $this->seo->siteConfig();
         $meta = $this->seo->pageForRoute($request->path) ?? $this->fallbackMeta($request->path, 'Página');
 
-        $html = $this->view->render('pages.placeholder', [
-            'meta' => $meta,
-            'site' => $site,
-            'app' => $this->config->get('app', []),
-            'currentPath' => $request->path,
-        ]);
+        $html = $this->view->render('pages.placeholder', $this->sharedViewData($request->path, $meta));
 
         return Response::html($html);
     }
@@ -56,36 +47,48 @@ final class PageController
             return $this->notFound($request);
         }
 
-        $site = $this->seo->siteConfig();
         $meta = $this->seo->pageForNewsSlug($slug);
+        $data = $this->sharedViewData($request->path, $meta);
+        $data['slug'] = $slug;
 
-        $html = $this->view->render('pages.placeholder', [
-            'meta' => $meta,
-            'site' => $site,
-            'app' => $this->config->get('app', []),
-            'currentPath' => $request->path,
-            'slug' => $slug,
-        ]);
+        $html = $this->view->render('pages.placeholder', $data);
 
         return Response::html($html);
     }
 
     public function notFound(Request $request): Response
     {
-        $site = $this->seo->siteConfig();
-        $meta = $this->fallbackMeta($request->path, 'Página não encontrada');
+        $meta = $this->fallbackMeta($request->path, 'Página não encontrada', 'noindex, follow');
+        $data = $this->sharedViewData('', $meta, includeJsonLd: false);
+        $data['currentPath'] = $request->path;
 
-        $html = $this->view->render('errors.404', [
-            'meta' => $meta,
-            'site' => $site,
-            'currentPath' => $request->path,
-        ]);
+        $html = $this->view->render('errors.404', $data);
 
         return Response::notFound($html);
     }
 
+    /**
+     * @param array<string, mixed> $meta
+     * @return array<string, mixed>
+     */
+    private function sharedViewData(string $navPath, array $meta, bool $includeJsonLd = true): array
+    {
+        $site = $this->seo->siteConfig();
+
+        return [
+            'meta' => array_merge(['robots' => 'index, follow'], $meta),
+            'jsonLdBlocks' => $includeJsonLd ? $this->seo->encodedJsonLdForRoute($navPath) : [],
+            'site' => $site,
+            'app' => $this->config->get('app', []),
+            'navItems' => Navigation::primaryItemsForPath($navPath),
+            'headquarters' => $this->units->headquarters(),
+            'anapolis' => $this->units->bySlug('anapolis'),
+            'currentPath' => $navPath,
+        ];
+    }
+
     /** @return array<string, mixed> */
-    private function fallbackMeta(string $route, string $title): array
+    private function fallbackMeta(string $route, string $title, string $robots = 'index, follow'): array
     {
         $site = $this->seo->siteConfig();
         $siteName = (string) ($site['site_name'] ?? 'SETEBAN-GO');
@@ -99,6 +102,7 @@ final class PageController
             'full_title' => "{$title} | {$siteName}",
             'description' => (string) ($site['slogan'] ?? 'SETEBAN-GO'),
             'canonical' => $baseUrl . $route,
+            'robots' => $robots,
             'og_type' => 'website',
             'og_image' => $baseUrl . (string) ($img['url'] ?? '/brand/share/seteban-go-share.png'),
             'og_image_alt' => (string) ($img['alt'] ?? $siteName),

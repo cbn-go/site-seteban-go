@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit;
+
+use PHPUnit\Framework\TestCase;
+use Seteban\Content\UnitRepository;
+
+final class UnitRepositoryTest extends TestCase
+{
+    private UnitRepository $repo;
+
+    protected function setUp(): void
+    {
+        $this->repo = new UnitRepository(dirname(__DIR__, 2));
+    }
+
+    public function testLoadsAllUnitsFromDataFile(): void
+    {
+        $units = $this->repo->all();
+
+        self::assertCount(5, $units);
+        self::assertSame('sede', $units[0]['slug']);
+    }
+
+    public function testReturnsHeadquartersWithAddressAndHours(): void
+    {
+        $sede = $this->repo->headquarters();
+
+        self::assertNotNull($sede);
+        self::assertSame('sede', $sede['slug']);
+        self::assertSame('Goiânia', $sede['cidade']);
+        self::assertSame('Av. Independência, nº 4565', $sede['endereco']);
+        self::assertSame('Segunda, terça e quinta, 19h–22h', $sede['contatos']['atendimento']);
+    }
+
+    public function testFindsUnitBySlugAndReturnsNullWhenUnknown(): void
+    {
+        $anapolis = $this->repo->bySlug('anapolis');
+
+        self::assertNotNull($anapolis);
+        self::assertSame('Anápolis', $anapolis['cidade']);
+        self::assertSame('Av. Presidente Kennedy, nº 39', $anapolis['endereco']);
+        self::assertNull($this->repo->bySlug('unidade-inexistente'));
+    }
+
+    public function testReturnsOnlyExtensions(): void
+    {
+        $extensions = $this->repo->extensions();
+
+        self::assertCount(4, $extensions);
+        foreach ($extensions as $ext) {
+            self::assertSame('extensao', $ext['tipo']);
+        }
+    }
+}

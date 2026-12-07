@@ -14,6 +14,9 @@ final class SeoRepository
     /** @var list<array<string, mixed>>|null */
     private ?array $pagesCache = null;
 
+    /** @var array<string, array<string, mixed>> */
+    private array $jsonLdFileCache = [];
+
     public function __construct(
         private readonly string $projectRoot,
     ) {
@@ -41,6 +44,77 @@ final class SeoRepository
         }
 
         return null;
+    }
+
+    /**
+     * Retorna os blocos JSON-LD estruturados para a rota, conforme `content/seo/paginas.json`
+     * e os arquivos validados em `content/seo/jsonld/`.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function jsonLdForRoute(string $route): array
+    {
+        $pageEntry = null;
+        foreach ($this->loadPages() as $page) {
+            if (($page['rota'] ?? null) === $route) {
+                $pageEntry = $page;
+                break;
+            }
+        }
+
+        if ($pageEntry === null) {
+            return [];
+        }
+
+        $types = $pageEntry['jsonld'] ?? [];
+        if (!is_array($types)) {
+            return [];
+        }
+
+        $blocks = [];
+        foreach ($types as $type) {
+            if ($type === 'WebSite') {
+                $block = $this->readJsonLdFile('site.json');
+                if ($block !== null) {
+                    $blocks[] = $block;
+                }
+            } elseif ($type === 'EducationalOrganization') {
+                $block = $this->readJsonLdFile('organizacao.json');
+                if ($block !== null) {
+                    $blocks[] = $block;
+                }
+            } elseif ($type === 'BreadcrumbList') {
+                $trails = $this->readJsonLdFile('trilhas.json');
+                if (is_array($trails) && isset($trails[$route]) && is_array($trails[$route])) {
+                    $blocks[] = $trails[$route];
+                }
+            } elseif ($type === 'Course') {
+                $slug = basename($route);
+                $block = $this->readJsonLdFile("curso-{$slug}.json");
+                if ($block !== null) {
+                    $blocks[] = $block;
+                }
+            }
+        }
+
+        return $blocks;
+    }
+
+    /** @return list<string> */
+    public function encodedJsonLdForRoute(string $route): array
+    {
+        $encoded = [];
+        foreach ($this->jsonLdForRoute($route) as $block) {
+            $json = json_encode(
+                $block,
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
+            );
+            if (is_string($json)) {
+                $encoded[] = $json;
+            }
+        }
+
+        return $encoded;
     }
 
     /** @return array<string, mixed> */
@@ -159,6 +233,24 @@ final class SeoRepository
             . DIRECTORY_SEPARATOR . 'content'
             . DIRECTORY_SEPARATOR . 'seo'
             . DIRECTORY_SEPARATOR . $filename;
+    }
+
+    /** @return array<string, mixed>|null */
+    private function readJsonLdFile(string $filename): ?array
+    {
+        if (array_key_exists($filename, $this->jsonLdFileCache)) {
+            return $this->jsonLdFileCache[$filename];
+        }
+
+        $path = $this->seoPath('jsonld' . DIRECTORY_SEPARATOR . $filename);
+        if (!is_file($path)) {
+            return null;
+        }
+
+        $data = $this->readJson($path);
+        $this->jsonLdFileCache[$filename] = $data;
+
+        return $data;
     }
 
     /** @return array<string, mixed> */

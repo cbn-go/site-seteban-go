@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', $meta['full_title'] ?? 'SETEBAN-GO')</title>
+    @if(!empty($meta['description']) || isset($__env))
+    <meta name="description" content="@yield('description', $meta['description'] ?? '')">
+    @endif
+    @if(!empty($meta['canonical']))
+    <link rel="canonical" href="{{ $meta['canonical'] }}">
+    @endif
+    <meta name="robots" content="@yield('robots', $meta['robots'] ?? 'index, follow')">
+
+    <meta property="og:locale" content="{{ $meta['locale'] ?? 'pt_BR' }}">
+    <meta property="og:type" content="{{ $meta['og_type'] ?? 'website' }}">
+    <meta property="og:site_name" content="{{ $meta['site_name'] ?? 'SETEBAN-GO' }}">
+    <meta property="og:title" content="@yield('title', $meta['full_title'] ?? 'SETEBAN-GO')">
+    @if(!empty($meta['description']))
+    <meta property="og:description" content="@yield('description', $meta['description'])">
+    @endif
+    @if(!empty($meta['canonical']))
+    <meta property="og:url" content="{{ $meta['canonical'] }}">
+    @endif
+    @if(!empty($meta['og_image']))
+    <meta property="og:image" content="{{ $meta['og_image'] }}">
+    <meta property="og:image:width" content="{{ $meta['og_image_width'] ?? 1200 }}">
+    <meta property="og:image:height" content="{{ $meta['og_image_height'] ?? 630 }}">
+    <meta property="og:image:alt" content="{{ $meta['og_image_alt'] ?? 'SETEBAN-GO' }}">
+    @endif
+
+    <meta name="twitter:card" content="{{ $meta['twitter_card'] ?? 'summary_large_image' }}">
+    <meta name="twitter:title" content="@yield('title', $meta['full_title'] ?? 'SETEBAN-GO')">
+    @if(!empty($meta['description']))
+    <meta name="twitter:description" content="@yield('description', $meta['description'])">
+    @endif
+    @if(!empty($meta['og_image']))
+    <meta name="twitter:image" content="{{ $meta['og_image'] }}">
+    <meta name="twitter:image:alt" content="{{ $meta['og_image_alt'] ?? 'SETEBAN-GO' }}">
+    @endif
+
+    @foreach($jsonLdBlocks ?? [] as $jsonLd)
+    <script type="application/ld+json">{!! $jsonLd !!}</script>
+    @endforeach
+
+    <link rel="preload" href="/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="/brand/simbolo.svg">
+    <link rel="stylesheet" href="/assets/app.css">
+    <script src="/assets/app.js" defer></script>
+    @yield('head')
+</head>
+<body class="flex min-h-screen flex-col bg-white text-primary-900">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+    @include('partials.header')
+
+    <main id="conteudo" class="flex-1">
+        @yield('content')
+    </main>
+
+    @include('partials.footer')
+    @include('partials.whatsapp-float')
+    @yield('scripts')
+</body>
+</html>
