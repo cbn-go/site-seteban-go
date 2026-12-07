@@ -1,0 +1,40 @@
+{
+  "$doc": "docs/seo-seteban-go.md",
+  "base_url": "https://seteban.cbngo.org.br",
+  "base_url_status": "provisório — subdomínio da CBN-GO a confirmar na infraestrutura (#4/#24)",
+  "site_name": "SETEBAN-GO",
+  "nome_completo": "Seminário Teológico Batista Nacional do Estado de Goiás",
+  "nomes_alternativos": ["SETEBAN-GO", "STBN-GO", "Seminário Teológico Batista Nacional de Goiás"],
+  "locale": "pt_BR",
+  "idioma": "pt-BR",
+  "padrao_title": "{titulo} | SETEBAN-GO",
+  "fundacao": "1982-08",
+  "cnpj": "86.919.412/0001-45",
+  "slogan": "Teologia ao seu alcance",
+  "imagem_compartilhamento": {
+    "url": "/brand/share/seteban-go-share.png",
+    "arquivo": "resources/brand/share/seteban-go-share.png",
+    "largura": 1200,
+    "altura": 630,
+    "alt": "SETEBAN-GO — Teologia ao seu alcance. Bacharel Livre em Teologia em Goiânia, Anápolis e Rio Verde."
+  },
+  "logo": {
+    "url": "/brand/simbolo.svg",
+    "arquivo": "resources/brand/simbolo.svg"
+  },
+  "twitter_card": "summary_large_image",
+  "redes": [
+    "https://www.instagram.com/seteban_go",
+    "https://www.facebook.com/setebango"
+  ],
+  "mantenedora": {
+    "nome": "Convenção Batista Nacional do Estado de Goiás",
+    "sigla": "CBN-GO",
+    "url": "https://cbngo.org.br"
+  },
+  "contato": {
+    "whatsapp_e164": "+5562981631570",
+    "telefone_exibicao": "(62) 98163-1570",
+    "email": "secretaria@setebango.com.br"
+  }
+}

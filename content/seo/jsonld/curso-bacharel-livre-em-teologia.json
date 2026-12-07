@@ -1,0 +1,172 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": "https://seteban.cbngo.org.br/cursos/bacharel-livre-em-teologia#curso",
+  "name": "Bacharel Livre em Teologia",
+  "description": "Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais em Goiânia, Anápolis e Rio Verde.",
+  "url": "https://seteban.cbngo.org.br/cursos/bacharel-livre-em-teologia",
+  "inLanguage": "pt-BR",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "@id": "https://seteban.cbngo.org.br/#organizacao",
+    "name": "Seminário Teológico Batista Nacional do Estado de Goiás",
+    "sameAs": "https://seteban.cbngo.org.br/"
+  },
+  "educationalLevel": "Formação teológica livre",
+  "hasCourseInstance": [
+    {
+      "@type": "CourseInstance",
+      "name": "Bacharel Livre em Teologia — Sede — Goiânia",
+      "courseMode": "Onsite",
+      "inLanguage": "pt-BR",
+      "location": {
+        "@type": "Place",
+        "name": "Sede — Goiânia",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Independência, nº 4565, Setor Central",
+          "addressLocality": "Goiânia",
+          "addressRegion": "GO",
+          "postalCode": "74045-010",
+          "addressCountry": "BR"
+        }
+      },
+      "courseSchedule": [
+        {
+          "@type": "Schedule",
+          "byDay": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Thursday"
+          ],
+          "startTime": "19:30",
+          "endTime": "20:50",
+          "repeatFrequency": "P1W"
+        },
+        {
+          "@type": "Schedule",
+          "byDay": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Thursday"
+          ],
+          "startTime": "21:00",
+          "endTime": "22:20",
+          "repeatFrequency": "P1W"
+        }
+      ]
+    },
+    {
+      "@type": "CourseInstance",
+      "name": "Bacharel Livre em Teologia — Extensão Renovo — Goiânia",
+      "courseMode": "Onsite",
+      "inLanguage": "pt-BR",
+      "location": {
+        "@type": "Place",
+        "name": "Extensão Renovo — Goiânia",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Presidente Bernardes, Qd. 11, Lt. 16, nº 148, Jardim Presidente",
+          "addressLocality": "Goiânia",
+          "addressRegion": "GO",
+          "postalCode": "74353-050",
+          "addressCountry": "BR"
+        }
+      },
+      "courseSchedule": [
+        {
+          "@type": "Schedule",
+          "byDay": [
+            "https://schema.org/Friday"
+          ],
+          "startTime": "19:30",
+          "endTime": "21:45",
+          "repeatFrequency": "P1W"
+        },
+        {
+          "@type": "Schedule",
+          "byDay": [
+            "https://schema.org/Saturday"
+          ],
+          "startTime": "14:00",
+          "endTime": "20:00",
+          "repeatFrequency": "P1W"
+        }
+      ]
+    },
+    {
+      "@type": "CourseInstance",
+      "name": "Bacharel Livre em Teologia — Extensão Filadélfia — Goiânia",
+      "courseMode": "Onsite",
+      "inLanguage": "pt-BR",
+      "location": {
+        "@type": "Place",
+        "name": "Extensão Filadélfia — Goiânia",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Inhanduí, nº 87, Jardim Califórnia",
+          "addressLocality": "Goiânia",
+          "addressRegion": "GO",
+          "postalCode": "74735-100",
+          "addressCountry": "BR"
+        }
+      },
+      "courseSchedule": [
+        {
+          "@type": "Schedule",
+          "byDay": [
+            "https://schema.org/Friday"
+          ],
+          "startTime": "19:30",
+          "endTime": "21:45",
+          "repeatFrequency": "P1W"
+        },
+        {
+          "@type": "Schedule",
+          "byDay": [
+            "https://schema.org/Saturday"
+          ],
+          "startTime": "14:00",
+          "endTime": "20:00",
+          "repeatFrequency": "P1W"
+        }
+      ]
+    },
+    {
+      "@type": "CourseInstance",
+      "name": "Bacharel Livre em Teologia — Extensão Anápolis",
+      "courseMode": "Onsite",
+      "inLanguage": "pt-BR",
+      "location": {
+        "@type": "Place",
+        "name": "Extensão Anápolis",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Presidente Kennedy, nº 39, Maracanã",
+          "addressLocality": "Anápolis",
+          "addressRegion": "GO",
+          "postalCode": "75040-040",
+          "addressCountry": "BR"
+        }
+      }
+    },
+    {
+      "@type": "CourseInstance",
+      "name": "Bacharel Livre em Teologia — Extensão Rio Verde",
+      "courseMode": "Onsite",
+      "inLanguage": "pt-BR",
+      "location": {
+        "@type": "Place",
+        "name": "Extensão Rio Verde",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Sebastião Freitas da Silva, nº 36, Vila Amália",
+          "addressLocality": "Rio Verde",
+          "addressRegion": "GO",
+          "postalCode": "75906-252",
+          "addressCountry": "BR"
+        }
+      }
+    }
+  ]
+}

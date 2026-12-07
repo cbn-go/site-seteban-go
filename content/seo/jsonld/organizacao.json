@@ -1,0 +1,102 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "@id": "https://seteban.cbngo.org.br/#organizacao",
+  "name": "Seminário Teológico Batista Nacional do Estado de Goiás",
+  "alternateName": [
+    "SETEBAN-GO",
+    "STBN-GO",
+    "Seminário Teológico Batista Nacional de Goiás"
+  ],
+  "url": "https://seteban.cbngo.org.br/",
+  "logo": "https://seteban.cbngo.org.br/brand/simbolo.svg",
+  "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
+  "description": "SETEBAN-GO: seminário da CBN-GO desde 1982. Bacharel Livre em Teologia com aulas presenciais em Goiânia, Anápolis e Rio Verde. Teologia ao seu alcance.",
+  "slogan": "Teologia ao seu alcance",
+  "foundingDate": "1982-08",
+  "taxID": "86.919.412/0001-45",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Independência, nº 4565, Setor Central",
+    "addressLocality": "Goiânia",
+    "addressRegion": "GO",
+    "postalCode": "74045-010",
+    "addressCountry": "BR"
+  },
+  "email": "secretaria@setebango.com.br",
+  "telephone": "+5562981631570",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "admissions",
+    "telephone": "+5562981631570",
+    "email": "secretaria@setebango.com.br",
+    "availableLanguage": "pt-BR",
+    "areaServed": "BR-GO"
+  },
+  "sameAs": [
+    "https://www.instagram.com/seteban_go",
+    "https://www.facebook.com/setebango"
+  ],
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Convenção Batista Nacional do Estado de Goiás",
+    "alternateName": "CBN-GO",
+    "url": "https://cbngo.org.br"
+  },
+  "department": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "SETEBAN-GO — Extensão Renovo — Goiânia",
+      "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Presidente Bernardes, Qd. 11, Lt. 16, nº 148, Jardim Presidente",
+        "addressLocality": "Goiânia",
+        "addressRegion": "GO",
+        "postalCode": "74353-050",
+        "addressCountry": "BR"
+      },
+      "telephone": "+5562993703446"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "SETEBAN-GO — Extensão Filadélfia — Goiânia",
+      "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Inhanduí, nº 87, Jardim Califórnia",
+        "addressLocality": "Goiânia",
+        "addressRegion": "GO",
+        "postalCode": "74735-100",
+        "addressCountry": "BR"
+      },
+      "telephone": "+556232842899"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "SETEBAN-GO — Extensão Anápolis",
+      "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Presidente Kennedy, nº 39, Maracanã",
+        "addressLocality": "Anápolis",
+        "addressRegion": "GO",
+        "postalCode": "75040-040",
+        "addressCountry": "BR"
+      }
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "SETEBAN-GO — Extensão Rio Verde",
+      "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Sebastião Freitas da Silva, nº 36, Vila Amália",
+        "addressLocality": "Rio Verde",
+        "addressRegion": "GO",
+        "postalCode": "75906-252",
+        "addressCountry": "BR"
+      }
+    }
+  ]
+}

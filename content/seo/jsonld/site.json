@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://seteban.cbngo.org.br/#site",
+  "name": "SETEBAN-GO",
+  "alternateName": "Seminário Teológico Batista Nacional do Estado de Goiás",
+  "url": "https://seteban.cbngo.org.br/",
+  "inLanguage": "pt-BR",
+  "publisher": {
+    "@id": "https://seteban.cbngo.org.br/#organizacao"
+  }
+}

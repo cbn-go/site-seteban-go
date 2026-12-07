@@ -1,0 +1,212 @@
+{
+  "/o-seminario": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "O Seminário",
+        "item": "https://seteban.cbngo.org.br/o-seminario"
+      }
+    ]
+  },
+  "/o-seminario/historia": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "O Seminário",
+        "item": "https://seteban.cbngo.org.br/o-seminario"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Nossa história",
+        "item": "https://seteban.cbngo.org.br/o-seminario/historia"
+      }
+    ]
+  },
+  "/o-seminario/declaracao-de-fe": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "O Seminário",
+        "item": "https://seteban.cbngo.org.br/o-seminario"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Declaração de Fé",
+        "item": "https://seteban.cbngo.org.br/o-seminario/declaracao-de-fe"
+      }
+    ]
+  },
+  "/o-seminario/diretoria": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "O Seminário",
+        "item": "https://seteban.cbngo.org.br/o-seminario"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Diretoria e liderança",
+        "item": "https://seteban.cbngo.org.br/o-seminario/diretoria"
+      }
+    ]
+  },
+  "/o-seminario/unidades": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "O Seminário",
+        "item": "https://seteban.cbngo.org.br/o-seminario"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Unidades",
+        "item": "https://seteban.cbngo.org.br/o-seminario/unidades"
+      }
+    ]
+  },
+  "/cursos": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cursos",
+        "item": "https://seteban.cbngo.org.br/cursos"
+      }
+    ]
+  },
+  "/cursos/bacharel-livre-em-teologia": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cursos",
+        "item": "https://seteban.cbngo.org.br/cursos"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Bacharel Livre em Teologia",
+        "item": "https://seteban.cbngo.org.br/cursos/bacharel-livre-em-teologia"
+      }
+    ]
+  },
+  "/matriculas": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Matrículas",
+        "item": "https://seteban.cbngo.org.br/matriculas"
+      }
+    ]
+  },
+  "/noticias": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Notícias",
+        "item": "https://seteban.cbngo.org.br/noticias"
+      }
+    ]
+  },
+  "/contato": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Início",
+        "item": "https://seteban.cbngo.org.br/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contato",
+        "item": "https://seteban.cbngo.org.br/contato"
+      }
+    ]
+  }
+}

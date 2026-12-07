@@ -1,0 +1,155 @@
+{
+  "$doc": "docs/seo-seteban-go.md — title e description das rotas com campo 'texto' vêm do front matter desse arquivo",
+  "paginas": [
+    {
+      "rota": "/",
+      "nome": "Início",
+      "title": "Seminário Teológico Batista Nacional em Goiás",
+      "description": "SETEBAN-GO: seminário da CBN-GO desde 1982. Bacharel Livre em Teologia com aulas presenciais em Goiânia, Anápolis e Rio Verde. Teologia ao seu alcance.",
+      "palavra_chave": "seminário teológico goiás",
+      "secundarias": ["seteban go", "seminário batista goiânia", "curso de teologia goiânia"],
+      "intencao": "navegacional / informacional",
+      "og_type": "website",
+      "jsonld": ["WebSite", "EducationalOrganization"],
+      "trilha": []
+    },
+    {
+      "rota": "/o-seminario",
+      "nome": "O Seminário",
+      "texto": "content/institucional/apresentacao.md",
+      "palavra_chave": "seminário batista nacional goiás",
+      "secundarias": ["cbn goiás teologia", "seteban go"],
+      "intencao": "informacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/"]
+    },
+    {
+      "rota": "/o-seminario/historia",
+      "nome": "Nossa história",
+      "texto": "content/institucional/historia.md",
+      "palavra_chave": "história do seteban go",
+      "secundarias": ["seminário batista goiânia 1982", "batistas nacionais em goiás"],
+      "intencao": "informacional",
+      "og_type": "article",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/", "/o-seminario"]
+    },
+    {
+      "rota": "/o-seminario/declaracao-de-fe",
+      "nome": "Declaração de Fé",
+      "texto": "content/institucional/declaracao-de-fe.md",
+      "palavra_chave": "declaração de fé batista nacional",
+      "secundarias": ["confissão de fé cbn", "o que cremos batistas nacionais"],
+      "intencao": "informacional",
+      "og_type": "article",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/", "/o-seminario"]
+    },
+    {
+      "rota": "/o-seminario/diretoria",
+      "nome": "Diretoria e liderança",
+      "texto": "content/institucional/diretoria.md",
+      "palavra_chave": "diretoria seteban go",
+      "secundarias": ["conad seminários batistas goiás"],
+      "intencao": "navegacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/", "/o-seminario"]
+    },
+    {
+      "rota": "/o-seminario/unidades",
+      "nome": "Unidades",
+      "title": "Unidades em Goiânia, Anápolis e Rio Verde",
+      "description": "Unidades do SETEBAN-GO: sede e extensões Renovo e Filadélfia em Goiânia, além de Anápolis e Rio Verde. Endereços, dias de aula e contatos.",
+      "palavra_chave": "seminário teológico anápolis",
+      "secundarias": ["curso de teologia rio verde", "seminário teológico goiânia", "teologia perto de mim goiás"],
+      "intencao": "local / transacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList", "EducationalOrganization"],
+      "trilha": ["/", "/o-seminario"]
+    },
+    {
+      "rota": "/cursos",
+      "nome": "Cursos",
+      "title": "Cursos de Teologia",
+      "description": "Cursos do SETEBAN-GO: Bacharel Livre em Teologia, com 36 disciplinas e Projeto Final e aulas presenciais em Goiânia, Anápolis e Rio Verde.",
+      "palavra_chave": "curso de teologia em goiás",
+      "secundarias": ["curso de teologia batista", "seminário teológico cursos"],
+      "intencao": "comercial / informacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/"]
+    },
+    {
+      "rota": "/cursos/bacharel-livre-em-teologia",
+      "nome": "Bacharel Livre em Teologia",
+      "texto": "content/cursos/bacharel-livre-em-teologia.md",
+      "palavra_chave": "curso de teologia batista nacional goiânia",
+      "secundarias": ["bacharel livre em teologia", "curso de teologia à noite goiânia", "grade curso de teologia"],
+      "intencao": "comercial / transacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList", "Course"],
+      "trilha": ["/", "/cursos"]
+    },
+    {
+      "rota": "/matriculas",
+      "nome": "Matrículas",
+      "title": "Matrículas e pré-inscrição",
+      "description": "Faça a pré-inscrição no Bacharel Livre em Teologia do SETEBAN-GO. A secretaria orienta sobre documentos, investimento e a unidade mais perto de você.",
+      "palavra_chave": "matrícula curso de teologia goiânia",
+      "secundarias": ["inscrição seminário teológico", "como estudar teologia em goiás"],
+      "intencao": "transacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/"]
+    },
+    {
+      "rota": "/noticias",
+      "nome": "Notícias",
+      "title": "Notícias e agenda",
+      "description": "Notícias e agenda do SETEBAN-GO: aulas inaugurais, formaturas e comunicados do Seminário Teológico Batista Nacional de Goiás.",
+      "palavra_chave": "seteban go notícias",
+      "secundarias": ["formatura seminário teológico goiânia", "aula inaugural seteban"],
+      "intencao": "informacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/"]
+    },
+    {
+      "rota": "/noticias/[slug]",
+      "nome": "Notícia (modelo)",
+      "modelo": true,
+      "title": "{título da notícia}",
+      "description": "{resumo da notícia, até 155 caracteres}",
+      "palavra_chave": "{definida por notícia}",
+      "secundarias": [],
+      "intencao": "informacional",
+      "og_type": "article",
+      "jsonld": ["BreadcrumbList", "NewsArticle"],
+      "trilha": ["/", "/noticias"]
+    },
+    {
+      "rota": "/contato",
+      "nome": "Contato",
+      "title": "Contato e localização",
+      "description": "Fale com o SETEBAN-GO: WhatsApp (62) 98163-1570, e-mail da secretaria e endereço da sede na Av. Independência, 4565, Setor Central, Goiânia.",
+      "palavra_chave": "seteban go contato",
+      "secundarias": ["seminário teológico goiânia telefone", "seteban go endereço"],
+      "intencao": "navegacional / local",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList", "EducationalOrganization"],
+      "trilha": ["/"]
+    }
+  ],
+  "termos_monitorados": [
+    {
+      "termo": "faculdade teológica batista anápolis",
+      "regra": "Monitorar no Search Console, mas nunca usar 'faculdade' em title, description ou texto: o curso é Bacharel Livre, e o termo sugere reconhecimento do MEC."
+    },
+    {
+      "termo": "faculdade de teologia goiânia",
+      "regra": "Mesma regra: só monitorar."
+    }
+  ]
+}
