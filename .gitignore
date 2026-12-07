@@ -1,0 +1,20 @@
+# Dependências
+/vendor/
+/node_modules/
+
+# Ambiente local e segredos
+.env
+.env.*
+!.env.example
+
+# Cache compilado de views Blade
+/storage/cache/views/*.php
+/storage/cache/views/*.bladec
+
+# Testes e ferramentas locais
+.phpunit.result.cache
+/.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
