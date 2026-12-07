@@ -154,7 +154,7 @@ A base aplica h1 → `text-h1 md:text-display` e h2 → `text-h2 md:text-h1`. Te
 | `.btn-whatsapp-float` | Círculo 56px fixo no canto inferior direito | Atalho global da secretaria; **exige `aria-label`** |
 | `.btn-sm` / `.btn-lg` | Modificadores de tamanho | — |
 
-Todos têm alvo de toque ≥ 44px (`btn-sm` = 36px, só para header em desktop), anel de foco visível (`focus-visible`) e estado `disabled`.
+Todos têm **alvo de toque ≥ 48 px abaixo de 1024 px** (a partir de `lg`: 44 px, e `btn-sm` 36 px), anel de foco visível (`focus-visible`) e estado `disabled`. Alvos pequenos isolados usam `.tap-target` (área de 48 px invisível) e links de ação soltos usam `.link-action`. Regras completas em [`acessibilidade-responsividade-seteban-go.md`](./acessibilidade-responsividade-seteban-go.md).
 
 ```html
 <a href="/matriculas" class="btn-primary btn-lg">Quero me inscrever</a>

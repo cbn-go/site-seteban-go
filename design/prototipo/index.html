@@ -21,6 +21,7 @@
   <div data-include="header"></div>
 
   <main id="conteudo">
+    <h1 class="sr-only">SETEBAN-GO — Seminário Teológico Batista Nacional de Goiás</h1>
     <!-- 1. Banner com foto de fundo + carrossel de avisos -->
     <section class="carousel" data-carousel aria-roledescription="carrossel" aria-label="Avisos do SETEBAN-GO" data-section="1 · Banner / carrossel de avisos">
       <div class="carousel-track" aria-live="off">
@@ -75,18 +76,18 @@
       </div>
 
       <div class="carousel-controls">
-        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Aviso anterior">
+        <button type="button" class="carousel-btn max-[359px]:hidden" data-carousel-prev aria-label="Aviso anterior">
           <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <div class="flex items-center gap-2" role="group" aria-label="Escolher aviso">
+        <div class="flex items-center" role="group" aria-label="Escolher aviso">
           <button type="button" class="carousel-dot" data-carousel-dot aria-label="Aviso 1: Inscrições abertas"></button>
           <button type="button" class="carousel-dot" data-carousel-dot aria-label="Aviso 2: Aula inaugural"></button>
           <button type="button" class="carousel-dot" data-carousel-dot aria-label="Aviso 3: Formatura"></button>
         </div>
-        <button type="button" class="carousel-btn" data-carousel-next aria-label="Próximo aviso">
+        <button type="button" class="carousel-btn max-[359px]:hidden" data-carousel-next aria-label="Próximo aviso">
           <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
         </button>
-        <button type="button" class="carousel-btn h-9 w-9" data-carousel-pause>
+        <button type="button" class="carousel-btn" data-carousel-pause>
           <svg data-icon-pause aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
           <svg data-icon-play aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M8 5v14l11-7z"/></svg>
         </button>
@@ -113,13 +114,13 @@
           <h2 class="mt-2">Mais de 40 anos formando obreiros em Goiás</h2>
           <p class="mt-4 text-body-lg text-neutral-600">Fundado em 1982 junto com a Convenção Batista Nacional em Goiás, para preparar aqui os obreiros do trabalho batista nacional.</p>
         </div>
-        <div class="relative grid items-center lg:grid-cols-12">
+        <div class="relative grid grid-cols-1 items-center lg:grid-cols-12">
           <div class="photo aspect-[4/3] lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:aspect-[16/11]">
             <img class="photo-img" src="https://images.unsplash.com/photo-1763996668109-f540f3346cc2?auto=format&fit=crop&w=1400&q=70" alt="Pessoas sentadas com a Bíblia aberta durante um estudo" loading="lazy">
           </div>
-          <div class="layer-card -mt-16 mx-4 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0 lg:bg-primary-50">
+          <div class="layer-card -mt-16 mx-2 sm:mx-4 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0 lg:bg-primary-50">
             <p class="eyebrow">Nossa missão</p>
-            <h3 class="mt-2 text-h2">Fundamentados na Palavra, cheios do Espírito</h3>
+            <h3 class="mt-2 text-h3 sm:text-h2">Fundamentados na Palavra, cheios do Espírito</h3>
             <p class="mt-4 text-neutral-600">Formar líderes e obreiros cristãos sólidos na doutrina, para servir às igrejas batistas nacionais e ao Reino de Deus em Goiás, no Brasil e até aos confins da terra.</p>
             <ul class="mt-5 grid gap-2 sm:grid-cols-2">
               <li class="flex gap-2"><span class="font-bold text-accent-600" aria-hidden="true">✓</span> Mantido pela CBN-GO</li>
@@ -142,11 +143,11 @@
           <ul class="mt-8 space-y-6">
             <li class="flex gap-4">
               <span class="quick-icon"><svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
-              <div><h3 class="text-h4">Base bíblica e teológica</h3><p class="mt-1 text-small text-neutral-600">Antigo e Novo Testamento, teologia sistemática e história do cristianismo.</p></div>
+              <div class="min-w-0"><h3 class="text-h4">Base bíblica e teológica</h3><p class="mt-1 text-small text-neutral-600">Antigo e Novo Testamento, teologia sistemática e história do cristianismo.</p></div>
             </li>
             <li class="flex gap-4">
               <span class="quick-icon"><svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
-              <div><h3 class="text-h4">Prática ministerial</h3><p class="mt-1 text-small text-neutral-600">Homilética, aconselhamento, liderança, capelania e plantação de igrejas.</p></div>
+              <div class="min-w-0"><h3 class="text-h4">Prática ministerial</h3><p class="mt-1 text-small text-neutral-600">Homilética, aconselhamento, liderança, capelania e plantação de igrejas.</p></div>
             </li>
           </ul>
           <a href="bacharel-livre.html#grade" class="btn-primary mt-8">Ver grade curricular</a>
@@ -158,28 +159,28 @@
               <img class="photo-img" src="https://images.unsplash.com/photo-1600019246742-3b66977db044?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
               <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">01</span>
             </div>
-            <div class="p-4 md:p-5"><h3 class="text-h4">Palavra</h3><a href="bacharel-livre.html#grade" class="text-small font-semibold">Saiba mais →</a></div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Palavra</h3><a href="bacharel-livre.html#grade" class="link-action text-small">Saiba mais<span class="sr-only"> sobre a formação na Palavra</span>&nbsp;→</a></div>
           </li>
           <li class="overflow-hidden rounded-card bg-white shadow-card-hover lg:translate-y-10">
             <div class="photo relative aspect-[4/3] rounded-none">
               <img class="photo-img" src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
               <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">02</span>
             </div>
-            <div class="p-4 md:p-5"><h3 class="text-h4">Vida no Espírito</h3><a href="o-seminario.html#fe" class="text-small font-semibold">Saiba mais →</a></div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Vida no Espírito</h3><a href="o-seminario.html#fe" class="link-action text-small">Saiba mais<span class="sr-only"> sobre a vida no Espírito</span>&nbsp;→</a></div>
           </li>
           <li class="overflow-hidden rounded-card bg-white shadow-card-hover">
             <div class="photo relative aspect-[4/3] rounded-none">
               <img class="photo-img" src="https://images.unsplash.com/photo-1532190795157-3f983fb7fa3b?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
               <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">03</span>
             </div>
-            <div class="p-4 md:p-5"><h3 class="text-h4">Pregação e ensino</h3><a href="bacharel-livre.html#grade" class="text-small font-semibold">Saiba mais →</a></div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Pregação e ensino</h3><a href="bacharel-livre.html#grade" class="link-action text-small">Saiba mais<span class="sr-only"> sobre pregação e ensino</span>&nbsp;→</a></div>
           </li>
           <li class="overflow-hidden rounded-card bg-white shadow-card-hover lg:translate-y-10">
             <div class="photo relative aspect-[4/3] rounded-none">
               <img class="photo-img" src="https://images.unsplash.com/photo-1580537659466-0a9bfa916a54?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
               <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">04</span>
             </div>
-            <div class="p-4 md:p-5"><h3 class="text-h4">Missão</h3><a href="o-seminario.html#missao" class="text-small font-semibold">Saiba mais →</a></div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Missão</h3><a href="o-seminario.html#missao" class="link-action text-small">Saiba mais<span class="sr-only"> sobre a missão</span>&nbsp;→</a></div>
           </li>
         </ul>
       </div>
@@ -215,7 +216,7 @@
                 <p class="news-meta">03 ago 2026 · Acadêmico</p>
                 <h3 class="mt-2 text-h2"><a href="#" class="text-primary-900 no-underline hover:underline">Aula inaugural abre o 2º semestre de 2026</a></h3>
                 <p class="mt-3 text-neutral-600">Resumo da notícia. <span class="tag-confirmar">texto a redigir</span></p>
-                <a href="#" class="mt-4 inline-block font-semibold">Continuar lendo →</a>
+                <a href="#" class="link-action mt-2">Continuar lendo<span class="sr-only">: Aula inaugural abre o 2º semestre de 2026</span>&nbsp;→</a>
               </div>
             </article>
 
@@ -251,15 +252,15 @@
               <ul class="mt-2 divide-y divide-primary-700">
                 <li class="flex items-start gap-4 py-4">
                   <span class="event-date"><span class="event-day">JAN</span><span class="event-month">2027</span></span>
-                  <div><p class="font-bold">Formatura da turma concluinte</p><p class="text-small text-primary-200">Local e dia a confirmar</p></div>
+                  <div class="min-w-0"><p class="font-bold">Formatura da turma concluinte</p><p class="text-small text-primary-200">Local e dia a confirmar</p></div>
                 </li>
                 <li class="flex items-start gap-4 py-4">
                   <span class="event-date"><span class="event-day">FEV</span><span class="event-month">2027</span></span>
-                  <div><p class="font-bold">Aula inaugural 2027.1</p><p class="text-small text-primary-200">Todas as unidades · a confirmar</p></div>
+                  <div class="min-w-0"><p class="font-bold">Aula inaugural 2027.1</p><p class="text-small text-primary-200">Todas as unidades · a confirmar</p></div>
                 </li>
                 <li class="flex items-start gap-4 py-4">
                   <span class="event-date"><span class="event-day">—</span><span class="event-month">Prazo</span></span>
-                  <div><p class="font-bold">Fim das inscrições 2027.1</p><p class="text-small text-primary-200">Data a confirmar</p></div>
+                  <div class="min-w-0"><p class="font-bold">Fim das inscrições 2027.1</p><p class="text-small text-primary-200">Data a confirmar</p></div>
                 </li>
               </ul>
             </aside>
@@ -269,11 +270,11 @@
               <ul class="mt-4 space-y-4">
                 <li class="flex gap-3">
                   <span class="photo h-16 w-20 shrink-0"><img class="photo-img" src="https://images.unsplash.com/photo-1758270704787-615782711641?auto=format&fit=crop&w=240&q=60" alt="" loading="lazy"></span>
-                  <div><p class="news-meta">Vida acadêmica</p><a href="#" class="text-small font-bold text-primary-900 no-underline hover:underline">Como conciliar trabalho, família e seminário</a></div>
+                  <div><p class="news-meta">Vida acadêmica</p><a href="#" class="link-action text-small font-bold text-primary-900 no-underline hover:underline">Como conciliar trabalho, família e seminário</a></div>
                 </li>
                 <li class="flex gap-3">
                   <span class="photo h-16 w-20 shrink-0"><img class="photo-img" src="https://images.unsplash.com/photo-1600019246742-3b66977db044?auto=format&fit=crop&w=240&q=60" alt="" loading="lazy"></span>
-                  <div><p class="news-meta">Fé</p><a href="#" class="text-small font-bold text-primary-900 no-underline hover:underline">As cinco ênfases da Declaração de Fé batista nacional</a></div>
+                  <div><p class="news-meta">Fé</p><a href="#" class="link-action text-small font-bold text-primary-900 no-underline hover:underline">As cinco ênfases da Declaração de Fé batista nacional</a></div>
                 </li>
               </ul>
             </div>
@@ -304,7 +305,7 @@
 
     <!-- 7. Depoimentos em destaque -->
     <section class="section-alt" data-section="7 · Depoimentos em destaque">
-      <div class="container grid items-center gap-12 lg:grid-cols-12" data-carousel data-autoplay="false" aria-roledescription="carrossel" aria-label="Depoimentos">
+      <div class="container grid items-center gap-12 lg:grid-cols-12" data-carousel data-autoplay="false" role="region" aria-roledescription="carrossel" aria-label="Depoimentos">
         <div class="lg:col-span-5">
           <p class="eyebrow">Depoimentos</p>
           <h2 class="mt-2">Quem passou por aqui</h2>
