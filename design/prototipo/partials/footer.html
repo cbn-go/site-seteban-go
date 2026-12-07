@@ -1,51 +1,78 @@
 <!-- ≈ resources/views/partials/footer.blade.php -->
-<footer class="border-t-4 border-accent-500 bg-primary-900 text-primary-200" data-section="Rodapé">
-  <div class="container grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
-    <div class="space-y-4">
-      <span class="placeholder placeholder-inverse h-14 w-48 p-2 text-caption">Logo branca</span>
+<!-- Faixa de foto acima do rodapé (foto ilustrativa até chegarem as fotos reais) -->
+<div class="relative h-48 overflow-hidden md:h-64" aria-hidden="true" data-section="Faixa de foto">
+  <img class="photo-img object-[50%_35%]" src="https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=1920&q=70" alt="" loading="lazy">
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent to-primary-900"></div>
+</div>
+
+<footer class="relative bg-primary-900 text-primary-200" data-section="Rodapé">
+  <div class="container grid gap-10 pb-16 pt-12 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="space-y-4 lg:col-span-1">
+      <span class="placeholder placeholder-inverse h-16 w-44 p-2 text-caption">Logo branca</span>
       <p class="text-small">
         “E o que de minha parte ouviste… transmite a homens fiéis e também idôneos para instruir a outros.”
         <span class="block font-semibold text-white">2 Timóteo 2.2</span>
       </p>
     </div>
 
-    <div>
-      <h2 class="text-h4 text-white">Unidades</h2>
-      <ul class="mt-3 space-y-1 text-small">
-        <li>Sede — Goiânia (IV Igreja Batista)</li>
-        <li>Extensão Renovo — Goiânia</li>
-        <li>Extensão Filadélfia — Goiânia</li>
-        <li>Extensão Anápolis</li>
-        <li>Extensão Rio Verde</li>
+    <nav aria-labelledby="f-inst">
+      <h2 id="f-inst" class="text-h4 text-white">Institucional</h2>
+      <ul class="mt-4 space-y-2 text-small">
+        <li><a href="o-seminario.html" class="footer-link">O Seminário</a></li>
+        <li><a href="historia.html" class="footer-link">História</a></li>
+        <li><a href="o-seminario.html#fe" class="footer-link">Declaração de Fé</a></li>
+        <li><a href="o-seminario.html#diretoria" class="footer-link">Diretoria e CONAD</a></li>
+        <li><a href="o-seminario.html#unidades" class="footer-link">Unidades</a></li>
       </ul>
-      <a href="o-seminario.html#unidades" class="mt-3 inline-block text-small text-white decoration-accent-300">Ver endereços</a>
-    </div>
+    </nav>
+
+    <nav aria-labelledby="f-acad">
+      <h2 id="f-acad" class="text-h4 text-white">Acadêmico</h2>
+      <ul class="mt-4 space-y-2 text-small">
+        <li><a href="bacharel-livre.html" class="footer-link">Bacharel Livre em Teologia</a></li>
+        <li><a href="bacharel-livre.html#grade" class="footer-link">Grade curricular</a></li>
+        <li><a href="#" class="footer-link">Calendário acadêmico</a></li>
+        <li><a href="https://setebango.edumax.net.br/adm/" target="_blank" rel="noopener" class="footer-link">Portal do aluno e professor ↗<span class="sr-only"> (abre em nova aba)</span></a></li>
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="f-mat">
+      <h2 id="f-mat" class="text-h4 text-white">Matrículas</h2>
+      <ul class="mt-4 space-y-2 text-small">
+        <li><a href="matriculas.html" class="footer-link">Como funciona</a></li>
+        <li><a href="matriculas.html#inscricao" class="footer-link">Pré-inscrição</a></li>
+        <li><a href="matriculas.html" class="footer-link">Documentos</a></li>
+        <li><a href="matriculas.html" class="footer-link">Investimento</a></li>
+      </ul>
+    </nav>
 
     <div>
-      <h2 class="text-h4 text-white">Secretaria</h2>
-      <ul class="mt-3 space-y-1 text-small">
-        <li><a href="https://wa.me/5562981631570" class="text-white decoration-accent-300">WhatsApp (62) 98163-1570</a></li>
-        <li><a href="mailto:secretaria@setebango.com.br" class="text-white decoration-accent-300">secretaria@setebango.com.br</a></li>
+      <h2 class="text-h4 text-white">Atendimento</h2>
+      <ul class="mt-4 space-y-2 text-small">
+        <li><a href="https://wa.me/5562981631570" class="footer-link">WhatsApp (62) 98163-1570</a></li>
+        <li><a href="mailto:secretaria@setebango.com.br" class="footer-link [overflow-wrap:anywhere]">secretaria@setebango.com.br</a></li>
         <li>Seg, ter e qui · 19h–22h</li>
-        <li class="pt-2"><a href="https://setebango.edumax.net.br/adm/" target="_blank" rel="noopener" class="font-semibold text-white decoration-accent-300">Portal do aluno e professor ↗<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li>PIX (taxas): CNPJ 86.919.412/0001-45</li>
       </ul>
-    </div>
-
-    <div>
-      <h2 class="text-h4 text-white">Redes</h2>
-      <ul class="mt-3 space-y-1 text-small">
-        <li><a href="https://www.instagram.com/seteban_go" class="text-white decoration-accent-300">Instagram @seteban_go</a></li>
-        <li><a href="https://facebook.com/setebango" class="text-white decoration-accent-300">Facebook /setebango</a></li>
-      </ul>
-      <p class="mt-4 text-small">PIX (taxas e inscrições): CNPJ 86.919.412/0001-45</p>
     </div>
   </div>
 
-  <div class="border-t border-primary-700">
-    <div class="container flex flex-col gap-2 py-4 text-caption md:flex-row md:items-center md:justify-between">
-      <p>© SETEBAN-GO · Seminário Teológico Batista Nacional de Goiás · CNPJ 86.919.412/0001-45</p>
-      <p>Mantenedora: CBN-GO · <a href="#" class="text-white decoration-accent-300">Política de Privacidade</a></p>
+  <!-- Barra inferior com selo central -->
+  <div class="relative border-t-4 border-accent-500 bg-primary-950">
+    <span class="absolute left-1/2 top-0 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-accent-500 bg-white text-[0.55rem] font-bold uppercase leading-tight text-primary-900 text-center" aria-hidden="true">Selo<br>marca</span>
+    <div class="container flex flex-col items-center gap-3 pb-5 pt-12 text-caption md:flex-row md:justify-between">
+      <p>© SETEBAN-GO · Seminário Teológico Batista Nacional de Goiás · Mantenedora: CBN-GO</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="footer-link">Política de Privacidade</a>
+        <a href="https://www.instagram.com/seteban_go" class="footer-link" aria-label="Instagram do SETEBAN-GO">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://facebook.com/setebango" class="footer-link" aria-label="Facebook do SETEBAN-GO">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></svg>
+        </a>
+      </div>
     </div>
+    <p class="container pb-4 text-center text-caption text-primary-300">Protótipo · fotos ilustrativas do Unsplash, a substituir pelas fotos do SETEBAN-GO.</p>
   </div>
 </footer>
 

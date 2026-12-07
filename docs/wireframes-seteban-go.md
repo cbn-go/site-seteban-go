@@ -3,7 +3,7 @@
 > **Referência:** [GitHub Issue #7](https://github.com/cbn-go/site-seteban-go/issues/7) (Sub-issue 2.2 · Épico [#5](https://github.com/cbn-go/site-seteban-go/issues/5))  
 > **Base:** [`sitemap-jornada-personas.md`](./sitemap-jornada-personas.md) (URLs, personas, CTAs) · [`levantamento-institucional-seteban-go.md`](./levantamento-institucional-seteban-go.md) (conteúdo) · [`design-tokens-seteban-go.md`](./design-tokens-seteban-go.md) (tokens e componentes)  
 > **Protótipo navegável:** [`design/prototipo/`](../design/prototipo/)  
-> **Consolidado em:** 2026-11-26
+> **Consolidado em:** 2026-11-26 · **Home revisada** (referências Canyon e International School) e **protótipo aprovado pelo diretor em 2026-12-07**
 
 Este documento é o **wireframe de baixa fidelidade**: a ordem das seções de cada página, o conteúdo de cada uma, o componente usado e o CTA. O **protótipo de alta fidelidade** em `design/prototipo/` implementa exatamente essas seções com os tokens e componentes da issue #6.
 
@@ -35,53 +35,65 @@ Declaração de Fé, Diretoria e Unidades seguem o modelo de **História**: cabe
 ## 1. Layout comum (`layouts/app.blade.php`)
 
 ```
-┌──────────────────────────────────────┐
-│          Portal do aluno e professor ↗│  barra utilitária azul (link externo)
-├──────────────────────────────────────┤
-│ [Logo horizontal]            [Menu ☰]│  header branco, fixo no topo
-├──────────────────────────────────────┤
-│              … página …              │
-├──────────────────────────────────────┤  fio Vermelho Chama
-│ Logo branca + 2 Tm 2.2               │  rodapé Azul Profundo
-│ Unidades · Secretaria · Redes · PIX  │
-│ © CNPJ · Mantenedora CBN-GO · LGPD   │
-└──────────────────────────────────────┘
-                                  (WA)    botão flutuante WhatsApp
+┌──────────────────────────────────────────────┐
+│ WhatsApp · e-mail · horário  ig fb [● Inscr.]│  barra institucional (azul 950)
+├──────────────────────────────────────────────┤
+│ [Logo]  Início … Contato  [Inscreva-se][Portal↗]│ header branco, fixo no topo
+├──────────────────────────────────────────────┤
+│                 … página …                   │
+├──────────────────────────────────────────────┤
+│ ░░░░░░░░ faixa de foto (alunos) ░░░░░░░░░░░░ │
+│ Logo · Institucional · Acadêmico ·           │  rodapé Azul Profundo, 4 colunas
+│ Matrículas · Atendimento                     │
+├───────────────────( selo )───────────────────┤  fio Vermelho Chama + selo central
+│ © · Mantenedora CBN-GO · Privacidade · redes │
+└──────────────────────────────────────────────┘
+                                          (WA)    botão flutuante WhatsApp
 ```
 
 | Bloco | Conteúdo | Componente | Partial Blade sugerido |
 | --- | --- | --- | --- |
 | Skip link | “Pular para o conteúdo” → `#conteudo` | `.skip-link` | `partials/header.blade.php` |
-| Barra utilitária | **Portal do aluno e professor ↗**: sistema externo Edumax (`https://setebango.edumax.net.br/adm/`), `target="_blank"` + aviso “abre em nova aba” para leitor de tela. Fica fora do menu principal, que é voltado ao candidato | faixa `bg-primary-900` | `partials/header.blade.php` |
-| Header | Logo horizontal (arquivo da marca), menu: Início · O Seminário · Cursos · Matrículas · Notícias · Contato, CTA **Inscreva-se** | `.nav-link`, `.btn-primary btn-sm` | `partials/header.blade.php` |
-| Menu mobile | Botão “Menu” (`aria-expanded`, Esc fecha e devolve o foco) | — | idem |
-| Rodapé | Logo branca, lema 2 Tm 2.2, 5 unidades, WhatsApp/e-mail/horário, Portal do aluno e professor ↗, Instagram/Facebook, PIX CNPJ, mantenedora, Política de Privacidade | `.section-dark` | `partials/footer.blade.php` |
+| Barra institucional | WhatsApp, e-mail e horário da secretaria (some no mobile, fica o WhatsApp), Instagram, Facebook e a **pílula de status** “● Inscrições abertas · 2027.1” → pré-inscrição. O texto e o semestre da pílula devem vir de configuração (painel) na Fase 4 | `.utility-bar`, `.status-pill`, `.status-dot` | `partials/header.blade.php` |
+| Header | Logo horizontal, menu Início · O Seminário · Cursos · Matrículas · Notícias · Contato, **Inscreva-se** (vermelho) e **Portal ↗** (botão escuro em pílula → Edumax `https://setebango.edumax.net.br/adm/`, nova aba, aviso para leitor de tela) | `.nav-link`, `.btn-primary`, `.portal-btn` | `partials/header.blade.php` |
+| Menu mobile | Até 1023 px: botão “Menu” (`aria-expanded`, Esc fecha e devolve o foco); a partir de 1024 px, menu completo | — | idem |
+| Faixa de foto | Foto larga de alunos com degradê até o azul do rodapé | `.photo-img` | `partials/footer.blade.php` |
+| Rodapé | Logo branca + 2 Tm 2.2; colunas **Institucional** (O Seminário, História, Declaração de Fé, Diretoria e CONAD, Unidades), **Acadêmico** (Bacharel Livre, Grade, Calendário, Portal ↗), **Matrículas** (Como funciona, Pré-inscrição, Documentos, Investimento), **Atendimento** (WhatsApp, e-mail, horário, PIX) | `.footer-link` | `partials/footer.blade.php` |
+| Barra inferior | Fio vermelho com **selo central** (símbolo da marca), copyright, mantenedora, Política de Privacidade, redes | — | idem |
 | WhatsApp flutuante | `wa.me/5562981631570` com `aria-label` | `.btn-whatsapp-float` | `components/whatsapp-float.blade.php` |
 
 Item ativo do menu: `aria-current="page"`, que fica em vermelho e sublinhado. No Blade, comparar a rota atual.
 
 ---
 
-## 2. Home — `/`
+## 2. Home — `/` (versão aprovada)
 
 **Objetivo:** entender a proposta em menos de 10 s e chegar à inscrição (etapa 1 da jornada). **Personas:** as três.
+**Referências de layout:** Canyon (banner com foto, cartões sobre fotos, notícias estilo revista, rodapé completo) e International School (KPIs presos ao banner, depoimentos em destaque, FAQ, status e Portal no topo). Só a estrutura foi aproveitada; cores e fonte seguem o manual da marca, e o código foi escrito do zero.
 
 | # | Seção | Conteúdo | Componente | CTA |
 | --- | --- | --- | --- | --- |
-| 1 | Hero (azul) | Sobretítulo “Teologia ao seu alcance”, H1, 1 frase com as cidades, foto | `.section-dark`, `.eyebrow`, placeholder da foto | **Quero me inscrever** / Falar no WhatsApp |
-| 2 | Diferenciais | 1982 · CBN · 5 unidades · 36 disciplinas | `.feature` × 4 | — |
-| 3 | Vitrine de cursos | Card do Bacharel Livre + espaço para cursos futuros | `.card-curso` | Ver grade e horários / Inscrever-se |
-| 4 | Unidades | 5 cards com dias de aula | `.feature`, `.badge-unidade` | Ver endereços das unidades |
-| 5 | Depoimentos | 3 depoimentos (egresso, aluno, pastor) | `figure.feature` | — |
-| 6 | CTA final (azul) | “Pronto para começar?” | `.section-dark` | **Inscreva-se** / WhatsApp |
+| 1 | Banner / carrossel de avisos | 3 slides com foto de fundo e véu azul, título centralizado: **Inscrições abertas 2027.1**, **Aula inaugural**, **Formatura** | `.carousel` (troca a cada 7 s, pausa com mouse/foco/botão, não gira com “reduzir movimento”) | **Quero me inscrever** / WhatsApp (varia por slide) |
+| 2 | KPIs | Painel azul preso à base do banner: 1982 · 5 unidades · 36 disciplinas + Projeto Final · CBN-GO | `.kpi-bar`, `.kpi` | — |
+| 3 | Sobre (cartão sobre foto) | Título centralizado + foto de estudo bíblico com o cartão da missão sobreposto e 4 diferenciais | `.photo`, `.layer-card` | Conheça o seminário |
+| 4 | Formação (cartões numerados) | Texto + 2 eixos (base bíblica, prática ministerial); 4 cartões 01 Palavra · 02 Vida no Espírito · 03 Pregação e ensino · 04 Missão, avançando sobre foto larga de biblioteca com botão de **vídeo institucional (a produzir)** | `.num-outline`, `.play-btn` | Ver grade curricular |
+| 5 | Notícias e agenda (revista) | Notícia de destaque grande, 2 notícias na horizontal, “Próximos eventos” (bloco azul) e “Recentes” | `.news-card`, `.news-meta`, `.event-date` | Continuar lendo / Todas as notícias |
+| 6 | Unidades | Lista das 5 unidades com dias de aula + mapa (a produzir) | lista com links | → O Seminário › Unidades |
+| 7 | Depoimentos em destaque | Um depoimento grande por vez, selo de aspas, setas e nomes em pílulas (sem troca automática) | `.quote-card`, `.person-chip`, `.carousel` com `data-autoplay="false"` | — |
+| 8 | Perguntas frequentes | 6 perguntas: precisa ser pastor? · dias e horários · onde ficam as unidades · reconhecimento do MEC (**texto a validar com a coordenação**) · quanto custa (**a confirmar**) · como se inscrever | `details.faq-item` nativo | Falar com a secretaria (WhatsApp) |
+| 9 | Chamada final | “Pronto para começar?” | faixa azul com grafismo | **Inscreva-se** / WhatsApp |
 
 ```
-mobile:  [Hero: H1 · frase · CTA vermelho · CTA contorno · foto]
-         [Diferenciais 1 col] [Card curso] [Unidades 1 col]
-         [Depoimentos 1 col] [CTA final]
+mobile:  [Barra: WhatsApp · ● Inscrições abertas]  [Header: logo · Menu]
+         [Banner: tag · título · frase · 2 CTAs · controles]
+         [KPIs 2×2] [Sobre: foto → cartão] [Formação: texto → cartões 2×2 → foto/vídeo]
+         [Notícias 1 col → eventos → recentes] [Unidades] [Depoimento + nomes]
+         [FAQ] [Chamada final] [Faixa de foto] [Rodapé em colunas empilhadas]
 ```
 
-Regra do sitemap respeitada: no 1º viewport só há marca, slogan, uma frase e 2 CTAs, sem agenda nem badges flutuantes.
+Os 4 cartões de acesso rápido (Cursos, Matrículas, Unidades, Portal) foram **removidos** a pedido: os mesmos destinos estão no menu, no botão Portal e no rodapé.
+
+**Fotos:** ilustrativas do Unsplash (licença Unsplash), a substituir pelas fotos do SETEBAN-GO antes do lançamento. No protótipo são carregadas por link; o rodapé avisa que são temporárias.
 
 ---
 
@@ -182,6 +194,9 @@ Eventos operacionais do levantamento (eleições do CONAD, aulas inaugurais) fic
 | Distribuição oficial da grade por semestre e duração do curso | Bacharel Livre §2 e §6 | Coordenação pedagógica | #11 |
 | Investimento (matrícula, mensalidade) e prazo de inscrições | Bacharel Livre §2, Matrículas | Secretaria | #10 |
 | Lista oficial de documentos para matrícula | Matrículas §3 | Secretaria | #10 |
+| Vídeo institucional | Home §4 (botão de vídeo) | Comunicação | — |
+| Validação das respostas do FAQ (reconhecimento MEC, valores) | Home §8 | Coordenação pedagógica / secretaria | #10 |
+| Textos das notícias e datas da agenda 2027 | Home §1 e §5 | Secretaria / comunicação | #10 |
 | Contatos e horários de Anápolis e Rio Verde | Home §4, O Seminário §6, Contato §3 | Diretores das extensões | #2 / #10 |
 | Texto completo da Declaração de Fé e da Diretoria/CONAD | Subpáginas | Já no levantamento; falta a redação | #10 |
 
@@ -220,4 +235,4 @@ Os dados repetidos (unidades, horários, grade, marcos) devem vir de um arquivo 
 - [x] Wireframes de baixa fidelidade com a ordem das seções (este documento e o modo wireframe do protótipo)
 - [x] Protótipo de alta fidelidade com os componentes estilizados (`design/prototipo/`)
 - [x] Estrutura pronta para codificação nas views Blade (§10)
-- [ ] Wireframes **revisados** pela diretoria / secretaria (aprovação humana)
+- [x] Wireframes **revisados**: protótipo aprovado pelo diretor em 2026-12-07

@@ -15,7 +15,7 @@
   tailwind.config = module.exports;
 
   // Componentes reais do design system (sem @tailwind e @font-face; a fonte vem do Google Fonts aqui)
-  fetch('../../resources/css/app.css')
+  fetch('../../resources/css/app.css', { cache: 'no-store' })
     .then((r) => r.text())
     .then((css) => {
       const style = document.createElement('style');
@@ -128,11 +128,66 @@
     });
   }
 
+  // Carrossel de avisos (padrão WAI-ARIA APG "Carousel"): troca a cada 7 s,
+  // pausa com mouse/foco ou pelo botão, e não gira sozinho com prefers-reduced-motion.
+  function setupCarousels() {
+    document.querySelectorAll('[data-carousel]').forEach((root) => {
+      const slides = [...root.querySelectorAll('.carousel-slide')];
+      const dots = [...root.querySelectorAll('[data-carousel-dot]')];
+      const track = root.querySelector('.carousel-track');
+      const pauseBtn = root.querySelector('[data-carousel-pause]');
+      let index = 0;
+      let timer = null;
+      // data-autoplay="false" (ex.: depoimentos) desliga a troca automática
+      const autoplay = root.dataset.autoplay !== 'false';
+      let paused = !autoplay || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let hovering = false;
+
+      const go = (n) => {
+        index = (n + slides.length) % slides.length;
+        slides.forEach((s, k) => {
+          const active = k === index;
+          s.classList.toggle('is-active', active);
+          s.setAttribute('aria-hidden', String(!active));
+          s.inert = !active;
+        });
+        dots.forEach((d, k) => d.setAttribute('aria-current', k === index ? 'true' : 'false'));
+      };
+      const schedule = () => {
+        clearInterval(timer);
+        const auto = autoplay && !paused && !hovering;
+        track.setAttribute('aria-live', auto ? 'off' : 'polite');
+        if (auto) timer = setInterval(() => go(index + 1), 7000);
+      };
+      const renderPause = () => {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute('aria-label', paused ? 'Retomar troca automática' : 'Pausar troca automática');
+        pauseBtn.querySelector('[data-icon-pause]').hidden = paused;
+        pauseBtn.querySelector('[data-icon-play]').hidden = !paused;
+      };
+
+      root.querySelector('[data-carousel-prev]').addEventListener('click', () => { go(index - 1); schedule(); });
+      root.querySelector('[data-carousel-next]').addEventListener('click', () => { go(index + 1); schedule(); });
+      dots.forEach((d, k) => d.addEventListener('click', () => { go(k); schedule(); }));
+      pauseBtn?.addEventListener('click', () => { paused = !paused; renderPause(); schedule(); });
+      root.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+      root.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+      root.addEventListener('focusin', () => { hovering = true; schedule(); });
+      root.addEventListener('focusout', (e) => {
+        if (!root.contains(e.relatedTarget)) { hovering = false; schedule(); }
+      });
+
+      go(0);
+      renderPause();
+      schedule();
+    });
+  }
+
   async function includePartials() {
     const slots = [...document.querySelectorAll('[data-include]')];
     await Promise.all(
       slots.map(async (slot) => {
-        const html = await fetch(`partials/${slot.dataset.include}.html`).then((r) => r.text());
+        const html = await fetch(`partials/${slot.dataset.include}.html`, { cache: 'no-store' }).then((r) => r.text());
         slot.outerHTML = html;
       }),
     );
@@ -143,6 +198,7 @@
     markActive();
     setupMenu();
     setupForms();
+    setupCarousels();
     setupWireToggle();
   });
 })();

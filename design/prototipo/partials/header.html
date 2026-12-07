@@ -1,15 +1,42 @@
 <!-- ≈ resources/views/partials/header.blade.php -->
 <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
-<!-- Barra utilitária: acesso ao portal acadêmico externo (Edumax) -->
-<div class="bg-primary-900 text-small" data-section="Barra utilitária">
-  <div class="container flex items-center justify-end gap-4 py-1.5">
-    <a href="https://setebango.edumax.net.br/adm/" target="_blank" rel="noopener"
-       class="inline-flex items-center gap-1.5 font-semibold text-white no-underline hover:underline">
-      <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Portal do aluno e professor
-      <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg>
-      <span class="sr-only">(abre em nova aba)</span>
-    </a>
+<!-- Barra institucional: contatos, redes e portal acadêmico externo (Edumax) -->
+<div class="utility-bar" data-section="Barra institucional">
+  <div class="container flex items-center justify-between gap-4 py-2">
+    <ul class="flex items-center gap-5">
+      <li>
+        <a href="https://wa.me/5562981631570" class="inline-flex items-center gap-1.5">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+          (62) 98163-1570
+        </a>
+      </li>
+      <li class="hidden md:block">
+        <a href="mailto:secretaria@setebango.com.br" class="inline-flex items-center gap-1.5">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          secretaria@setebango.com.br
+        </a>
+      </li>
+      <li class="hidden lg:block">Secretaria: seg, ter e qui · 19h–22h</li>
+    </ul>
+    <ul class="flex items-center gap-4">
+      <li class="hidden sm:block">
+        <a href="https://www.instagram.com/seteban_go" aria-label="Instagram do SETEBAN-GO">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+      </li>
+      <li class="hidden sm:block">
+        <a href="https://facebook.com/setebango" aria-label="Facebook do SETEBAN-GO">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></svg>
+        </a>
+      </li>
+      <li>
+        <!-- Status do processo seletivo: trocar texto/semestre no painel (Fase 4) -->
+        <a href="matriculas.html#inscricao" class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Inscrições abertas<span class="hidden sm:inline"> · 2027.1</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </div>
 <header class="sticky top-0 z-40 border-b border-neutral-200 bg-white" data-section="Header">
@@ -34,7 +61,16 @@
         <li><a href="matriculas.html" class="nav-link" data-nav="matriculas">Matrículas</a></li>
         <li><a href="#" class="nav-link" data-nav="noticias">Notícias</a></li>
         <li><a href="contato.html" class="nav-link" data-nav="contato">Contato</a></li>
-        <li class="mt-2 lg:ml-2 lg:mt-0"><a href="matriculas.html#inscricao" class="btn-primary btn-sm w-full lg:w-auto">Inscreva-se</a></li>
+        <li class="mt-2 lg:ml-2 lg:mt-0"><a href="matriculas.html#inscricao" class="btn-primary btn-sm w-full rounded-badge lg:w-auto">Inscreva-se</a></li>
+        <li class="lg:ml-1">
+          <a href="https://setebango.edumax.net.br/adm/" target="_blank" rel="noopener" class="portal-btn w-full lg:w-auto">
+            Portal
+            <span class="portal-btn-arrow" aria-hidden="true">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="sr-only">do aluno e professor (abre em nova aba)</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </div>

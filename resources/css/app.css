@@ -260,6 +260,258 @@
     @apply badge bg-warning-100 text-warning-800;
   }
 
+  /* --- Visual institucional (revisão de layout da Home) ------------ */
+
+  /* Barra superior: contatos, redes e portal */
+  .utility-bar {
+    @apply bg-primary-950 text-small text-primary-200;
+  }
+
+  .utility-bar a {
+    @apply text-primary-200 no-underline hover:text-white;
+  }
+
+  /* Pílula de status do processo seletivo (barra superior) */
+  .utility-bar .status-pill {
+    @apply inline-flex items-center gap-2 rounded-badge border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20;
+  }
+
+  .status-dot {
+    @apply relative inline-flex h-2 w-2 rounded-full bg-success-300;
+  }
+
+  .status-dot::after {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-success-300 motion-safe:animate-ping;
+  }
+
+  /* Botão escuro do Portal acadêmico (header) */
+  .portal-btn {
+    @apply inline-flex min-h-[36px] items-center justify-center gap-2 rounded-badge bg-primary-900 py-1.5 pl-4 pr-1.5
+      text-small font-bold text-white no-underline hover:bg-primary-700
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2;
+  }
+
+  .portal-btn-arrow {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-primary-900;
+  }
+
+  /* Espaço de foto: degradê da marca até as fotos reais chegarem */
+  .photo {
+    @apply relative overflow-hidden rounded-card bg-gradient-to-br from-primary-700 via-primary-900 to-primary-950;
+  }
+
+  .photo::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 opacity-60;
+    background: radial-gradient(120% 80% at 100% 100%, rgba(229, 36, 33, 0.35), transparent 60%);
+  }
+
+  /* Links do rodapé */
+  .footer-link {
+    @apply text-primary-200 no-underline transition-colors hover:text-white hover:underline;
+  }
+
+  /* Foto real dentro de .photo (o degradê fica como fundo enquanto carrega) */
+  .photo-img {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+
+  /* Véu azul sobre foto para garantir contraste do texto branco */
+  .photo-veil {
+    @apply absolute inset-0 bg-gradient-to-t from-primary-950/90 via-primary-950/60 to-primary-950/40;
+  }
+
+  /* Número grande vazado (01–04) sobre foto */
+  .num-outline {
+    @apply font-extrabold leading-none text-transparent;
+    font-size: 4.5rem;
+    -webkit-text-stroke: 2px #fff;
+  }
+
+  /* Cartão de texto sobreposto a uma foto */
+  .layer-card {
+    @apply relative z-10 rounded-card bg-white p-8 shadow-card-hover md:p-10;
+  }
+
+  .play-btn {
+    @apply inline-flex h-20 w-20 items-center justify-center rounded-full bg-white text-accent-600 shadow-float
+      transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60;
+  }
+
+  .photo-caption {
+    @apply absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-badge bg-primary-950/70 px-2.5 py-1
+      text-caption font-semibold uppercase text-primary-100;
+  }
+
+  /* Grafismo abstrato inspirado no globo (não substitui nem redesenha o logo) */
+  .brand-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='white' stroke-opacity='.08' stroke-width='2'%3E%3Cellipse cx='320' cy='180' rx='300' ry='150'/%3E%3Cellipse cx='320' cy='180' rx='110' ry='150'/%3E%3Cpath d='M30 130h580M20 180h600M30 230h580'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right -120px center;
+    background-size: 900px auto;
+  }
+
+  /* --- Carrossel de avisos (hero da Home) ------------------------- */
+  .carousel {
+    @apply relative overflow-hidden bg-primary-950 text-white;
+  }
+
+  .carousel-track {
+    @apply grid;
+  }
+
+  .carousel-slide {
+    @apply invisible relative col-start-1 row-start-1 opacity-0 transition-opacity duration-700;
+  }
+
+  .carousel-slide.is-active {
+    @apply visible opacity-100;
+  }
+
+  .carousel-bg {
+    @apply absolute inset-0 -z-0;
+  }
+
+  .carousel-content {
+    @apply container relative z-10 flex min-h-[34rem] flex-col items-center justify-center pb-32 pt-16 text-center md:min-h-[40rem];
+  }
+
+  .carousel-tag {
+    @apply inline-flex items-center gap-2 rounded-badge bg-accent-500 px-3 py-1 text-caption font-bold uppercase text-white;
+  }
+
+  .carousel-title {
+    @apply mx-auto mt-5 max-w-4xl text-h1 text-white md:text-[4rem] md:leading-[1.05];
+  }
+
+  .carousel-controls {
+    @apply container absolute inset-x-0 bottom-16 z-20 flex items-center justify-center gap-3;
+  }
+
+  .carousel-dot {
+    @apply h-2.5 w-8 rounded-badge bg-white/50 transition-all hover:bg-white;
+  }
+
+  .carousel-dot[aria-current='true'] {
+    @apply w-12 bg-accent-500;
+  }
+
+  .carousel-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/70 text-white
+      hover:bg-white hover:text-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
+  }
+
+  /* --- Acesso rápido (cartões sobrepostos ao banner) -------------- */
+  .quick-card {
+    @apply flex h-full items-center gap-4 rounded-card border-t-4 border-transparent bg-white p-5 text-primary-900 no-underline
+      shadow-card-hover transition hover:-translate-y-0.5 hover:border-accent-500;
+  }
+
+  .quick-icon {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-600;
+  }
+
+  /* --- KPIs presos abaixo do banner ------------------------------- */
+  .kpi-bar {
+    @apply grid grid-cols-2 overflow-hidden rounded-card bg-gradient-to-r from-primary-900 to-primary-800 text-white shadow-float lg:grid-cols-4;
+  }
+
+  .kpi {
+    @apply flex flex-col-reverse items-center gap-1 border-white/10 px-4 py-6 text-center
+      [&:nth-child(odd)]:border-r [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0 lg:[&:not(:last-child)]:border-r;
+  }
+
+  .kpi-value {
+    @apply text-h1 font-extrabold text-white md:text-[2.75rem] md:leading-none;
+  }
+
+  .kpi-label {
+    @apply text-caption font-bold uppercase tracking-wider text-primary-200;
+  }
+
+  /* --- Depoimento em destaque ------------------------------------ */
+  .quote-card {
+    @apply relative rounded-card bg-white p-8 pt-12 shadow-card-hover md:p-10 md:pt-14;
+  }
+
+  .quote-mark {
+    @apply absolute -top-6 left-8 flex h-12 w-12 items-center justify-center rounded-full bg-accent-500 text-white shadow-float;
+  }
+
+  .person-chip {
+    @apply inline-flex items-center gap-2 rounded-badge border border-neutral-200 bg-white py-1 pl-1 pr-3 text-small font-semibold
+      text-primary-900 transition hover:border-primary-300;
+  }
+
+  .person-chip[aria-current='true'] {
+    @apply border-primary-900 ring-1 ring-primary-900;
+  }
+
+  .avatar {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary-100 text-caption font-bold text-primary-800;
+  }
+
+  /* --- Perguntas frequentes (details/summary nativo) -------------- */
+  .faq-item {
+    @apply rounded-card border border-neutral-200 bg-white transition-shadow open:shadow-card;
+  }
+
+  .faq-item summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 font-bold text-primary-900
+      hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-900 transition-transform;
+  }
+
+  .faq-item[open] .faq-icon {
+    @apply rotate-180 bg-primary-900 text-white;
+  }
+
+  .faq-answer {
+    @apply px-5 pb-5 text-neutral-600;
+  }
+
+  /* --- Números institucionais ------------------------------------- */
+  .stat-value {
+    @apply block text-display font-extrabold text-white;
+  }
+
+  .stat-label {
+    @apply mt-1 block text-small font-medium text-primary-200;
+  }
+
+  /* --- Notícias e agenda ----------------------------------------- */
+  .news-card {
+    @apply flex flex-col overflow-hidden rounded-card border border-neutral-200 bg-white shadow-card transition-shadow hover:shadow-card-hover;
+  }
+
+  .news-meta {
+    @apply text-caption font-bold uppercase tracking-wider text-accent-600;
+  }
+
+  .event-item {
+    @apply flex items-start gap-4 border-b border-neutral-200 py-4 last:border-0;
+  }
+
+  .event-date {
+    @apply flex w-16 shrink-0 flex-col items-center rounded-btn bg-accent-500 py-2 text-white;
+  }
+
+  .event-day {
+    @apply text-h3 font-extrabold leading-none;
+  }
+
+  .event-month {
+    @apply mt-1 text-caption font-bold uppercase;
+  }
+
   /* --- Formulários (base para a issue #17) ------------------------ */
   .form-label {
     @apply mb-1 block text-small font-semibold text-primary-900;

@@ -60,6 +60,14 @@ const PAIRS = [
   ['warning.800', 'warning.100', 'text', 'Tag “A confirmar”'],
   ['accent.600', 'neutral.0', 'text', 'Item de menu ativo / data da linha do tempo'],
   ['primary.900', 'primary.50', 'text', 'Item de menu em hover'],
+  // Layout institucional da Home (revisão)
+  ['primary.200', 'primary.950', 'text', 'Barra superior: contatos'],
+  ['neutral.0', 'primary.950', 'text', 'Texto branco no carrossel'],
+  ['accent.600', 'accent.50', 'ui', 'Ícone do acesso rápido'],
+  ['primary.100', 'primary.950', 'text', 'Legenda de foto sobre degradê'],
+  ['accent.500', 'primary.950', 'ui', 'Indicador ativo do carrossel'],
+  ['primary.300', 'primary.950', 'text', 'Nota do protótipo no rodapé'],
+  ['primary.200', 'primary.900', 'text', 'Links do rodapé'],
   // Componentes / foco (1.4.11)
   ['neutral.0', 'whatsapp.dark', 'ui', 'Ícone branco no botão flutuante do WhatsApp'],
   ['primary.600', 'neutral.0', 'ui', 'Anel de foco sobre fundo claro'],

@@ -7,152 +7,389 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
   <script>var module = { exports: {} };</script>
   <script src="../../tailwind.config.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="assets/proto.js"></script>
+  <!--
+    Fotos: ilustrativas, do Unsplash (licença Unsplash, uso livre), carregadas por link.
+    Serão substituídas pelas fotos reais do SETEBAN-GO antes do lançamento.
+  -->
 </head>
 <body data-page="home">
   <div data-include="header"></div>
 
   <main id="conteudo">
-    <!-- 1. Hero: marca + slogan + 1 frase + CTAs (sitemap §4: sem agenda no 1º viewport) -->
-    <section class="section-dark border-b-4 border-accent-500" data-section="1 · Hero">
-      <div class="container grid items-center gap-10 lg:grid-cols-2">
-        <div>
-          <p class="eyebrow text-accent-300">Teologia ao seu alcance</p>
-          <h1 class="mt-3 text-white">Formação teológica batista para servir à igreja</h1>
-          <p class="mt-5 max-w-prose text-body-lg text-primary-200">
-            Bacharel Livre em Teologia em Goiânia, Anápolis e Rio Verde: fundamentado nas Escrituras,
-            sólido na doutrina e cheio do Espírito Santo.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="matriculas.html#inscricao" class="btn-primary btn-lg">Quero me inscrever</a>
-            <a href="https://wa.me/5562981631570" class="btn-outline-inverse btn-lg">Falar no WhatsApp</a>
+    <!-- 1. Banner com foto de fundo + carrossel de avisos -->
+    <section class="carousel" data-carousel aria-roledescription="carrossel" aria-label="Avisos do SETEBAN-GO" data-section="1 · Banner / carrossel de avisos">
+      <div class="carousel-track" aria-live="off">
+
+        <div class="carousel-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 3: Inscrições abertas">
+          <div class="carousel-bg">
+            <img class="photo-img" src="https://images.unsplash.com/photo-1758270704262-ecc82b23dc37?auto=format&fit=crop&w=1920&q=70" alt="">
+            <div class="photo-veil"></div>
+          </div>
+          <div class="carousel-content">
+            <span class="carousel-tag">Inscrições abertas · 2027.1</span>
+            <h2 class="carousel-title">Teologia ao seu alcance</h2>
+            <p class="mx-auto mt-5 max-w-2xl text-body-lg text-primary-100">Bacharel Livre em Teologia com aulas à noite ou aos fins de semana em Goiânia, Anápolis e Rio Verde.</p>
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+              <a href="matriculas.html#inscricao" class="btn-primary btn-lg">Quero me inscrever</a>
+              <a href="https://wa.me/5562981631570" class="btn-outline-inverse btn-lg">Falar no WhatsApp</a>
+            </div>
           </div>
         </div>
-        <div class="placeholder placeholder-inverse aspect-[4/3]">Foto: alunos em aula na sede<br>(a obter)</div>
+
+        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 3: Aula inaugural">
+          <div class="carousel-bg">
+            <img class="photo-img" src="https://images.unsplash.com/photo-1758270705067-0d7edee57af0?auto=format&fit=crop&w=1920&q=70" alt="" loading="lazy">
+            <div class="photo-veil"></div>
+          </div>
+          <div class="carousel-content">
+            <span class="carousel-tag">Agenda</span>
+            <h2 class="carousel-title">Aula inaugural do 1º semestre de 2027</h2>
+            <p class="mx-auto mt-5 max-w-2xl text-body-lg text-primary-100">Alunos novos e veteranos das cinco unidades começam juntos o semestre. <span class="tag-confirmar">data a confirmar</span></p>
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+              <a href="#agenda" class="btn-primary btn-lg">Ver agenda</a>
+              <a href="matriculas.html#inscricao" class="btn-outline-inverse btn-lg">Garantir minha vaga</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 3: Formatura">
+          <div class="carousel-bg">
+            <img class="photo-img object-[50%_30%]" src="https://images.unsplash.com/photo-1627556704283-452301a45fd0?auto=format&fit=crop&w=1920&q=70" alt="" loading="lazy">
+            <div class="photo-veil"></div>
+          </div>
+          <div class="carousel-content">
+            <span class="carousel-tag">Formatura</span>
+            <h2 class="carousel-title">Turma concluinte se forma em janeiro de 2027</h2>
+            <p class="mx-auto mt-5 max-w-2xl text-body-lg text-primary-100">Mais uma geração de pastores e líderes preparada para servir às igrejas batistas nacionais.</p>
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+              <a href="#noticias" class="btn-primary btn-lg">Ver notícias</a>
+              <a href="historia.html" class="btn-outline-inverse btn-lg">Nossa história</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Aviso anterior">
+          <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="flex items-center gap-2" role="group" aria-label="Escolher aviso">
+          <button type="button" class="carousel-dot" data-carousel-dot aria-label="Aviso 1: Inscrições abertas"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-label="Aviso 2: Aula inaugural"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-label="Aviso 3: Formatura"></button>
+        </div>
+        <button type="button" class="carousel-btn" data-carousel-next aria-label="Próximo aviso">
+          <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button type="button" class="carousel-btn h-9 w-9" data-carousel-pause>
+          <svg data-icon-pause aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+          <svg data-icon-play aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M8 5v14l11-7z"/></svg>
+        </button>
       </div>
     </section>
 
-    <!-- 2. Diferenciais -->
-    <section class="section" data-section="2 · Diferenciais">
+    <!-- 2. KPIs presos ao banner -->
+    <section class="relative z-20 -mt-14" aria-label="O SETEBAN-GO em números" data-section="2 · KPIs">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Por que o SETEBAN-GO</p>
+        <dl class="kpi-bar">
+          <div class="kpi"><dt class="kpi-label">Fundado em</dt><dd class="kpi-value">1982</dd></div>
+          <div class="kpi"><dt class="kpi-label">Unidades em Goiás</dt><dd class="kpi-value">5</dd></div>
+          <div class="kpi"><dt class="kpi-label">Disciplinas + Projeto Final</dt><dd class="kpi-value">36</dd></div>
+          <div class="kpi"><dt class="kpi-label">Mantenedora</dt><dd class="kpi-value">CBN-GO</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3. Sobre: cartão sobreposto à foto -->
+    <section class="section" data-section="3 · Sobre (cartão sobre foto)">
+      <div class="container">
+        <div class="mx-auto mb-12 max-w-2xl text-center">
+          <p class="eyebrow">Sobre o SETEBAN-GO</p>
           <h2 class="mt-2">Mais de 40 anos formando obreiros em Goiás</h2>
+          <p class="mt-4 text-body-lg text-neutral-600">Fundado em 1982 junto com a Convenção Batista Nacional em Goiás, para preparar aqui os obreiros do trabalho batista nacional.</p>
         </div>
-        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <li class="feature">
-            <p class="text-display text-accent-500" aria-hidden="true">1982</p>
-            <h3 class="feature-title">Tradição desde 1982</h3>
-            <p class="mt-2 text-small text-neutral-600">Fundado com a Convenção Batista Nacional em Goiás.</p>
+        <div class="relative grid items-center lg:grid-cols-12">
+          <div class="photo aspect-[4/3] lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:aspect-[16/11]">
+            <img class="photo-img" src="https://images.unsplash.com/photo-1763996668109-f540f3346cc2?auto=format&fit=crop&w=1400&q=70" alt="Pessoas sentadas com a Bíblia aberta durante um estudo" loading="lazy">
+          </div>
+          <div class="layer-card -mt-16 mx-4 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0 lg:bg-primary-50">
+            <p class="eyebrow">Nossa missão</p>
+            <h3 class="mt-2 text-h2">Fundamentados na Palavra, cheios do Espírito</h3>
+            <p class="mt-4 text-neutral-600">Formar líderes e obreiros cristãos sólidos na doutrina, para servir às igrejas batistas nacionais e ao Reino de Deus em Goiás, no Brasil e até aos confins da terra.</p>
+            <ul class="mt-5 grid gap-2 sm:grid-cols-2">
+              <li class="flex gap-2"><span class="font-bold text-accent-600" aria-hidden="true">✓</span> Mantido pela CBN-GO</li>
+              <li class="flex gap-2"><span class="font-bold text-accent-600" aria-hidden="true">✓</span> Declaração de Fé da CBN</li>
+              <li class="flex gap-2"><span class="font-bold text-accent-600" aria-hidden="true">✓</span> Cinco unidades no estado</li>
+              <li class="flex gap-2"><span class="font-bold text-accent-600" aria-hidden="true">✓</span> Aulas à noite ou no fim de semana</li>
+            </ul>
+            <a href="o-seminario.html" class="btn-secondary mt-7">Conheça o seminário</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Formação: cartões numerados 01–04 sobre foto larga com vídeo -->
+    <section class="bg-primary-50 pt-16 md:pt-20" data-section="4 · Formação (cartões numerados)">
+      <div class="container grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:pb-20">
+          <p class="eyebrow">Formação</p>
+          <h2 class="mt-2">Uma formação que une estudo, fé e ministério</h2>
+          <ul class="mt-8 space-y-6">
+            <li class="flex gap-4">
+              <span class="quick-icon"><svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+              <div><h3 class="text-h4">Base bíblica e teológica</h3><p class="mt-1 text-small text-neutral-600">Antigo e Novo Testamento, teologia sistemática e história do cristianismo.</p></div>
+            </li>
+            <li class="flex gap-4">
+              <span class="quick-icon"><svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <div><h3 class="text-h4">Prática ministerial</h3><p class="mt-1 text-small text-neutral-600">Homilética, aconselhamento, liderança, capelania e plantação de igrejas.</p></div>
+            </li>
+          </ul>
+          <a href="bacharel-livre.html#grade" class="btn-primary mt-8">Ver grade curricular</a>
+        </div>
+
+        <ul class="relative z-10 grid grid-cols-2 gap-4 lg:col-span-7 lg:-mb-40">
+          <li class="overflow-hidden rounded-card bg-white shadow-card-hover">
+            <div class="photo relative aspect-[4/3] rounded-none">
+              <img class="photo-img" src="https://images.unsplash.com/photo-1600019246742-3b66977db044?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
+              <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">01</span>
+            </div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Palavra</h3><a href="bacharel-livre.html#grade" class="text-small font-semibold">Saiba mais →</a></div>
           </li>
-          <li class="feature">
-            <p class="text-display text-accent-500" aria-hidden="true">CBN</p>
-            <h3 class="feature-title">Identidade batista nacional</h3>
-            <p class="mt-2 text-small text-neutral-600">Mantido pela CBN-GO, alinhado à Declaração de Fé da CBN.</p>
+          <li class="overflow-hidden rounded-card bg-white shadow-card-hover lg:translate-y-10">
+            <div class="photo relative aspect-[4/3] rounded-none">
+              <img class="photo-img" src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
+              <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">02</span>
+            </div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Vida no Espírito</h3><a href="o-seminario.html#fe" class="text-small font-semibold">Saiba mais →</a></div>
           </li>
-          <li class="feature">
-            <p class="text-display text-accent-500" aria-hidden="true">5</p>
-            <h3 class="feature-title">Unidades perto de você</h3>
-            <p class="mt-2 text-small text-neutral-600">Sede, Renovo e Filadélfia em Goiânia; Anápolis e Rio Verde.</p>
+          <li class="overflow-hidden rounded-card bg-white shadow-card-hover">
+            <div class="photo relative aspect-[4/3] rounded-none">
+              <img class="photo-img" src="https://images.unsplash.com/photo-1532190795157-3f983fb7fa3b?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
+              <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">03</span>
+            </div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Pregação e ensino</h3><a href="bacharel-livre.html#grade" class="text-small font-semibold">Saiba mais →</a></div>
           </li>
-          <li class="feature">
-            <p class="text-display text-accent-500" aria-hidden="true">36</p>
-            <h3 class="feature-title">Grade completa</h3>
-            <p class="mt-2 text-small text-neutral-600">36 disciplinas e Projeto Final, com aulas à noite ou aos fins de semana.</p>
+          <li class="overflow-hidden rounded-card bg-white shadow-card-hover lg:translate-y-10">
+            <div class="photo relative aspect-[4/3] rounded-none">
+              <img class="photo-img" src="https://images.unsplash.com/photo-1580537659466-0a9bfa916a54?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
+              <span class="num-outline absolute -bottom-3 right-3 z-10" aria-hidden="true">04</span>
+            </div>
+            <div class="p-4 md:p-5"><h3 class="text-h4">Missão</h3><a href="o-seminario.html#missao" class="text-small font-semibold">Saiba mais →</a></div>
           </li>
         </ul>
       </div>
-    </section>
 
-    <!-- 3. Vitrine de cursos -->
-    <section class="section-alt" data-section="3 · Vitrine de cursos">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Cursos</p>
-          <h2 class="mt-2">Escolha sua formação</h2>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <article class="card-curso">
-            <div class="card-curso-badges">
-              <span class="badge-presencial">Presencial</span>
-              <span class="badge-aberta">Inscrições abertas</span>
-            </div>
-            <h3 class="card-curso-title">Bacharel Livre em Teologia</h3>
-            <p class="card-curso-meta">36 disciplinas + Projeto Final · 5 unidades</p>
-            <p>Para vocacionados ao pastorado, missões e capelania, e para líderes que querem servir melhor na igreja local.</p>
-            <div class="card-curso-actions">
-              <a href="bacharel-livre.html" class="btn-secondary">Ver grade e horários</a>
-              <a href="matriculas.html#inscricao" class="btn-outline">Inscrever-se</a>
-            </div>
-          </article>
-          <div class="placeholder min-h-[16rem] md:col-span-1 lg:col-span-2">
-            Espaço para cursos futuros<br>(Teologia Básica / Média: fora do MVP até validação)
-          </div>
+      <!-- Foto larga com vídeo institucional -->
+      <div class="relative mt-12 h-[22rem] overflow-hidden md:h-[30rem] lg:mt-0">
+        <img class="photo-img" src="https://images.unsplash.com/photo-1501503069356-3c6b82a17d89?auto=format&fit=crop&w=1920&q=70" alt="" loading="lazy">
+        <div class="absolute inset-0 bg-primary-950/40"></div>
+        <div class="relative flex h-full items-center justify-center lg:items-end lg:pb-16">
+          <button type="button" class="play-btn" aria-label="Assistir ao vídeo institucional (a produzir)">
+            <svg aria-hidden="true" class="ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 4. Unidades -->
-    <section class="section" data-section="4 · Unidades">
+    <!-- 5. Notícias e agenda (estilo revista) -->
+    <section class="section" id="noticias" data-section="5 · Notícias e agenda (revista)">
       <div class="container">
-        <div class="section-header">
+        <div class="mx-auto mb-12 max-w-2xl text-center">
+          <p class="eyebrow">Acontece no SETEBAN-GO</p>
+          <h2 class="mt-2">Notícias, eventos e vida acadêmica</h2>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-3">
+          <!-- Coluna principal: destaque + 2 horizontais -->
+          <div class="space-y-6 lg:col-span-2">
+            <article class="news-card">
+              <div class="photo aspect-[16/8] rounded-none">
+                <img class="photo-img" src="https://images.unsplash.com/photo-1758270703928-6a8597669abc?auto=format&fit=crop&w=1400&q=70" alt="Professor dando aula para alunos em sala" loading="lazy">
+              </div>
+              <div class="p-6 md:p-8">
+                <p class="news-meta">03 ago 2026 · Acadêmico</p>
+                <h3 class="mt-2 text-h2"><a href="#" class="text-primary-900 no-underline hover:underline">Aula inaugural abre o 2º semestre de 2026</a></h3>
+                <p class="mt-3 text-neutral-600">Resumo da notícia. <span class="tag-confirmar">texto a redigir</span></p>
+                <a href="#" class="mt-4 inline-block font-semibold">Continuar lendo →</a>
+              </div>
+            </article>
+
+            <div class="grid gap-6 rounded-card bg-primary-50 p-5 md:p-6">
+              <article class="grid items-center gap-5 sm:grid-cols-5">
+                <div class="photo aspect-[4/3] sm:col-span-2">
+                  <img class="photo-img" src="https://images.unsplash.com/photo-1535119782-71efca81996b?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
+                </div>
+                <div class="sm:col-span-3">
+                  <p class="news-meta">04 mai 2026 · Institucional</p>
+                  <h3 class="mt-1 text-h4"><a href="#" class="text-primary-900 no-underline hover:underline">CONAD elege diretores da sede e das extensões para 2026–2028</a></h3>
+                  <p class="mt-1 text-small text-neutral-600">Pr. Lucas Meireles de Assis dirige a sede no biênio 2026–2028 (Ata nº 23).</p>
+                </div>
+              </article>
+              <hr class="border-primary-100">
+              <article class="grid items-center gap-5 sm:grid-cols-5">
+                <div class="photo aspect-[4/3] sm:col-span-2">
+                  <img class="photo-img" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy">
+                </div>
+                <div class="sm:col-span-3">
+                  <p class="news-meta">2026 · Acadêmico</p>
+                  <h3 class="mt-1 text-h4"><a href="#" class="text-primary-900 no-underline hover:underline">Nova grade do Bacharel Livre tem 36 disciplinas e Projeto Final</a></h3>
+                  <p class="mt-1 text-small text-neutral-600">Resumo da notícia. <span class="tag-confirmar">texto a redigir</span></p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Coluna lateral: agenda + recentes -->
+          <div class="space-y-6">
+            <aside id="agenda" class="rounded-card bg-primary-900 p-6 text-white" aria-labelledby="t-agenda">
+              <h3 id="t-agenda" class="text-h4 text-white">Próximos eventos</h3>
+              <ul class="mt-2 divide-y divide-primary-700">
+                <li class="flex items-start gap-4 py-4">
+                  <span class="event-date"><span class="event-day">JAN</span><span class="event-month">2027</span></span>
+                  <div><p class="font-bold">Formatura da turma concluinte</p><p class="text-small text-primary-200">Local e dia a confirmar</p></div>
+                </li>
+                <li class="flex items-start gap-4 py-4">
+                  <span class="event-date"><span class="event-day">FEV</span><span class="event-month">2027</span></span>
+                  <div><p class="font-bold">Aula inaugural 2027.1</p><p class="text-small text-primary-200">Todas as unidades · a confirmar</p></div>
+                </li>
+                <li class="flex items-start gap-4 py-4">
+                  <span class="event-date"><span class="event-day">—</span><span class="event-month">Prazo</span></span>
+                  <div><p class="font-bold">Fim das inscrições 2027.1</p><p class="text-small text-primary-200">Data a confirmar</p></div>
+                </li>
+              </ul>
+            </aside>
+
+            <div class="rounded-card border border-neutral-200 p-6">
+              <h3 class="text-h4">Recentes</h3>
+              <ul class="mt-4 space-y-4">
+                <li class="flex gap-3">
+                  <span class="photo h-16 w-20 shrink-0"><img class="photo-img" src="https://images.unsplash.com/photo-1758270704787-615782711641?auto=format&fit=crop&w=240&q=60" alt="" loading="lazy"></span>
+                  <div><p class="news-meta">Vida acadêmica</p><a href="#" class="text-small font-bold text-primary-900 no-underline hover:underline">Como conciliar trabalho, família e seminário</a></div>
+                </li>
+                <li class="flex gap-3">
+                  <span class="photo h-16 w-20 shrink-0"><img class="photo-img" src="https://images.unsplash.com/photo-1600019246742-3b66977db044?auto=format&fit=crop&w=240&q=60" alt="" loading="lazy"></span>
+                  <div><p class="news-meta">Fé</p><a href="#" class="text-small font-bold text-primary-900 no-underline hover:underline">As cinco ênfases da Declaração de Fé batista nacional</a></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-10 text-center text-small text-neutral-600">Formando obreiros desde 1982. <a href="#" class="font-semibold">Todas as notícias →</a></p>
+      </div>
+    </section>
+
+    <!-- 6. Unidades -->
+    <section class="section-alt" data-section="6 · Unidades">
+      <div class="container grid gap-10 lg:grid-cols-2">
+        <div>
           <p class="eyebrow">Onde estudar</p>
           <h2 class="mt-2">Uma unidade perto da sua igreja</h2>
+          <ul class="mt-6 divide-y divide-neutral-200 rounded-card border border-neutral-200 bg-white">
+            <li><a href="o-seminario.html#unidades" class="flex items-center justify-between gap-4 p-4 text-primary-900 no-underline hover:bg-primary-50"><span><span class="block font-bold">Sede — Goiânia</span><span class="text-small text-neutral-600">IV Igreja Batista · seg, ter e qui à noite</span></span><span aria-hidden="true">→</span></a></li>
+            <li><a href="o-seminario.html#unidades" class="flex items-center justify-between gap-4 p-4 text-primary-900 no-underline hover:bg-primary-50"><span><span class="block font-bold">Extensão Renovo — Goiânia</span><span class="text-small text-neutral-600">Sexta à noite e sábado</span></span><span aria-hidden="true">→</span></a></li>
+            <li><a href="o-seminario.html#unidades" class="flex items-center justify-between gap-4 p-4 text-primary-900 no-underline hover:bg-primary-50"><span><span class="block font-bold">Extensão Filadélfia — Goiânia</span><span class="text-small text-neutral-600">Sexta à noite e sábado</span></span><span aria-hidden="true">→</span></a></li>
+            <li><a href="o-seminario.html#unidades" class="flex items-center justify-between gap-4 p-4 text-primary-900 no-underline hover:bg-primary-50"><span><span class="block font-bold">Extensão Anápolis</span><span class="text-small text-neutral-600">Horários a confirmar</span></span><span aria-hidden="true">→</span></a></li>
+            <li><a href="o-seminario.html#unidades" class="flex items-center justify-between gap-4 p-4 text-primary-900 no-underline hover:bg-primary-50"><span><span class="block font-bold">Extensão Rio Verde</span><span class="text-small text-neutral-600">Horários a confirmar</span></span><span aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <li class="feature"><span class="badge-unidade">Sede</span><h3 class="feature-title">Goiânia — IV IB</h3><p class="mt-1 text-small text-neutral-600">Seg, ter e qui à noite</p></li>
-          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Renovo — Goiânia</h3><p class="mt-1 text-small text-neutral-600">Sexta à noite e sábado</p></li>
-          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Filadélfia — Goiânia</h3><p class="mt-1 text-small text-neutral-600">Sexta à noite e sábado</p></li>
-          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Anápolis</h3><p class="mt-1 text-small text-neutral-600">Horários <span class="tag-confirmar">a confirmar</span></p></li>
-          <li class="feature"><span class="badge-unidade">Extensão</span><h3 class="feature-title">Rio Verde</h3><p class="mt-1 text-small text-neutral-600">Horários <span class="tag-confirmar">a confirmar</span></p></li>
-        </ul>
-        <a href="o-seminario.html#unidades" class="btn-outline mt-8">Ver endereços das unidades</a>
+        <div class="photo min-h-[20rem]"><span class="photo-caption">Mapa das unidades em Goiás · a produzir</span></div>
       </div>
     </section>
 
-    <!-- 5. Depoimentos (prova social) -->
-    <section class="section-alt" data-section="5 · Depoimentos">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Quem passou por aqui</p>
-          <h2 class="mt-2">Pastores e líderes formados no SETEBAN-GO</h2>
-          <p class="mt-3"><span class="tag-confirmar">Depoimentos a obter</span></p>
+    <!-- 7. Depoimentos em destaque -->
+    <section class="section-alt" data-section="7 · Depoimentos em destaque">
+      <div class="container grid items-center gap-12 lg:grid-cols-12" data-carousel data-autoplay="false" aria-roledescription="carrossel" aria-label="Depoimentos">
+        <div class="lg:col-span-5">
+          <p class="eyebrow">Depoimentos</p>
+          <h2 class="mt-2">Quem passou por aqui</h2>
+          <p class="mt-4 text-neutral-600">Pastores, líderes e alunos contam o que o SETEBAN-GO representou no ministério e na vida da igreja.</p>
+          <p class="mt-4"><span class="tag-confirmar">depoimentos a obter</span></p>
+          <div class="mt-8 flex gap-3">
+            <button type="button" class="carousel-btn border-primary-900 text-primary-900 hover:bg-primary-900 hover:text-white focus-visible:ring-primary-600" data-carousel-prev aria-label="Depoimento anterior"><svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="carousel-btn border-primary-900 text-primary-900 hover:bg-primary-900 hover:text-white focus-visible:ring-primary-600" data-carousel-next aria-label="Próximo depoimento"><svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
         </div>
-        <div class="grid gap-6 md:grid-cols-3">
-          <figure class="feature">
-            <blockquote class="text-body-lg">“Depoimento de egresso: como o seminário marcou seu ministério.”</blockquote>
-            <figcaption class="mt-4 flex items-center gap-3">
-              <span class="placeholder h-12 w-12 rounded-full p-0 text-caption">Foto</span>
-              <span><span class="block font-bold">Pr. Nome Sobrenome</span><span class="text-small text-neutral-600">Turma 20XX · Igreja</span></span>
-            </figcaption>
-          </figure>
-          <figure class="feature">
-            <blockquote class="text-body-lg">“Depoimento de aluno atual: conciliar trabalho, família e estudo.”</blockquote>
-            <figcaption class="mt-4 flex items-center gap-3">
-              <span class="placeholder h-12 w-12 rounded-full p-0 text-caption">Foto</span>
-              <span><span class="block font-bold">Nome do aluno</span><span class="text-small text-neutral-600">Extensão Renovo</span></span>
-            </figcaption>
-          </figure>
-          <figure class="feature">
-            <blockquote class="text-body-lg">“Depoimento de pastor que indica membros ao seminário.”</blockquote>
-            <figcaption class="mt-4 flex items-center gap-3">
-              <span class="placeholder h-12 w-12 rounded-full p-0 text-caption">Foto</span>
-              <span><span class="block font-bold">Pr. Nome Sobrenome</span><span class="text-small text-neutral-600">Igreja parceira</span></span>
-            </figcaption>
-          </figure>
+        <div class="lg:col-span-7">
+          <div class="carousel-track pt-6" aria-live="polite">
+            <figure class="carousel-slide is-active quote-card" role="group" aria-roledescription="slide" aria-label="1 de 3">
+              <span class="quote-mark"><svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18h6v-6H6c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6v6Zm10 0h6v-6h-4c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6v6Z"/></svg></span>
+              <blockquote class="text-h4 font-medium leading-relaxed text-primary-900 md:text-[1.375rem]">“Espaço para o depoimento de um egresso: como a formação no seminário marcou seu ministério pastoral.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-neutral-200 pt-6"><span class="avatar h-11 w-11 text-small">NS</span><span><span class="block font-bold">Pr. Nome Sobrenome</span><span class="text-small text-neutral-600">Egresso · turma 20XX</span></span></figcaption>
+            </figure>
+            <figure class="carousel-slide quote-card" role="group" aria-roledescription="slide" aria-label="2 de 3">
+              <span class="quote-mark"><svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18h6v-6H6c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6v6Zm10 0h6v-6h-4c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6v6Z"/></svg></span>
+              <blockquote class="text-h4 font-medium leading-relaxed text-primary-900 md:text-[1.375rem]">“Espaço para o depoimento de um aluno: como concilia trabalho, família e estudo nas aulas da extensão.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-neutral-200 pt-6"><span class="avatar h-11 w-11 text-small">Nd</span><span><span class="block font-bold">Nome do Aluno</span><span class="text-small text-neutral-600">Aluno · Extensão Renovo</span></span></figcaption>
+            </figure>
+            <figure class="carousel-slide quote-card" role="group" aria-roledescription="slide" aria-label="3 de 3">
+              <span class="quote-mark"><svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18h6v-6H6c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6v6Zm10 0h6v-6h-4c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6v6Z"/></svg></span>
+              <blockquote class="text-h4 font-medium leading-relaxed text-primary-900 md:text-[1.375rem]">“Espaço para o depoimento de um pastor que indica membros da sua igreja ao seminário.”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-neutral-200 pt-6"><span class="avatar h-11 w-11 text-small">NS</span><span><span class="block font-bold">Pr. Nome Sobrenome</span><span class="text-small text-neutral-600">Pastor de igreja parceira</span></span></figcaption>
+            </figure>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Escolher depoimento">
+            <button type="button" class="person-chip" data-carousel-dot><span class="avatar">NS</span>Egresso</button>
+            <button type="button" class="person-chip" data-carousel-dot><span class="avatar">NA</span>Aluno</button>
+            <button type="button" class="person-chip" data-carousel-dot><span class="avatar">NS</span>Pastor</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. CTA final -->
-    <section class="section-dark" data-section="6 · CTA final">
-      <div class="container flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+    <!-- 8. Perguntas frequentes -->
+    <section class="section" id="faq" data-section="8 · Perguntas frequentes">
+      <div class="container grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="eyebrow">Dúvidas</p>
+          <h2 class="mt-2">Perguntas frequentes</h2>
+          <p class="mt-4 text-neutral-600">Ainda com dúvida? A secretaria acadêmica responde pelo WhatsApp.</p>
+          <a href="https://wa.me/5562981631570" class="btn-whatsapp mt-6">Falar com a secretaria</a>
+          <div class="photo mt-8 hidden aspect-[4/3] lg:block">
+            <img class="photo-img" src="https://images.unsplash.com/photo-1758270704787-615782711641?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="space-y-3 lg:col-span-7">
+            <details class="faq-item" open>
+              <summary>Preciso ser pastor ou vocacionado ao ministério para estudar?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p class="faq-answer">Não. O seminário forma vocacionados ao pastorado, missões e capelania, e também recebe líderes e membros que desejam se preparar para servir a Deus e à igreja local.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Quais são os dias e horários das aulas?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p class="faq-answer">Na sede (Goiânia), segunda, terça e quinta, das 19h30 às 22h20. Nas extensões Renovo e Filadélfia, sexta à noite (19h30–21h45) e sábado (14h–20h). Anápolis e Rio Verde: <span class="tag-confirmar">a confirmar</span></p>
+            </details>
+            <details class="faq-item">
+              <summary>Onde ficam as unidades?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p class="faq-answer">Sede na IV Igreja Batista (Av. Independência, 4565, Setor Central, Goiânia); extensões Renovo e Filadélfia em Goiânia; e extensões em Anápolis e Rio Verde. <a href="o-seminario.html#unidades">Ver endereços</a></p>
+            </details>
+            <details class="faq-item">
+              <summary>O curso tem reconhecimento do MEC?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p class="faq-answer">O Bacharel Livre em Teologia é um curso livre de formação teológica e ministerial, alinhado à Declaração de Fé da Convenção Batista Nacional. <span class="tag-confirmar">texto a validar com a coordenação</span></p>
+            </details>
+            <details class="faq-item">
+              <summary>Quanto custa e como pago?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p class="faq-answer">A secretaria informa os valores de matrícula e mensalidade no atendimento. Taxas e inscrições são pagas por PIX (CNPJ 86.919.412/0001-45). <span class="tag-confirmar">valores a confirmar</span></p>
+            </details>
+            <details class="faq-item">
+              <summary>Como faço minha inscrição?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p class="faq-answer">Preencha a <a href="matriculas.html#inscricao">pré-inscrição online</a> ou chame a secretaria no WhatsApp (62) 98163-1570. A secretaria orienta sobre documentos e pagamento.</p>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Chamada final -->
+    <section class="brand-pattern relative overflow-hidden bg-primary-900 py-16 text-white" data-section="9 · Chamada final">
+      <div class="absolute inset-0" style="background: radial-gradient(50% 120% at 0% 100%, rgba(229,36,33,.35), transparent 70%)" aria-hidden="true"></div>
+      <div class="container relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 class="text-white">Pronto para começar?</h2>
-          <p class="mt-2 text-primary-200">Faça sua pré-inscrição em 2 minutos. A secretaria entra em contato pelo WhatsApp.</p>
+          <p class="mt-2 max-w-xl text-primary-200">Faça sua pré-inscrição em 2 minutos. A secretaria entra em contato pelo WhatsApp.</p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="matriculas.html#inscricao" class="btn-primary btn-lg">Inscreva-se</a>
