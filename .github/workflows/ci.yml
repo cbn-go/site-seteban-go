@@ -67,8 +67,8 @@ jobs:
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     env:
-      REMOTE_ROOT: ${{ vars.HOSTINGER_REMOTE_ROOT || '/home/u579305537/domains/faithful-moccasin-bat-88.hostingersite.com' }}
-      SITE_URL: ${{ vars.SITE_URL || 'https://faithful-moccasin-bat-88.hostingersite.com' }}
+      REMOTE_ROOT: ${{ vars.HOSTINGER_REMOTE_ROOT || '/home/u579305537/domains/seteban.cbngo.org.br' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://seteban.cbngo.org.br' }}
 
     steps:
       - name: Checkout

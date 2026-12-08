@@ -85,18 +85,21 @@ Timezone no seletor 8.3 custom: `America/Sao_Paulo` (alinhado aos outros projeto
 | `cbngo.com.br` | `public_html` |
 | `painel.cbngo.org.br` | Painel (Laravel-like; `public_html` + app fora do docroot) |
 | `media.cbngo.org.br` | Mídia |
-| `faithful-moccasin-bat-88.hostingersite.com` | **Staging SETEBAN-GO** (criado 2026-11-26) |
+| `seteban.cbngo.org.br` | **Site SETEBAN-GO** (addon; issue #24) |
+| `faithful-moccasin-bat-88.hostingersite.com` | Staging legado Hostinger (pré-#24) |
 | Outros `*.hostingersite.com` | Slots Hostinger legados (`peachpuff-ant`, `honeydew-wolverine`, `indigo-owl`) |
 
-### 3.1.1 Staging SETEBAN-GO (ativo)
+### 3.1.1 Domínio oficial SETEBAN-GO (ativo)
 
 | Campo | Valor |
 | --- | --- |
-| URL | https://faithful-moccasin-bat-88.hostingersite.com |
-| Path remoto | `/home/u579305537/domains/faithful-moccasin-bat-88.hostingersite.com/` |
-| Document root | `…/public_html/` (hoje só `default.php` “Em breve”) |
-| PHP (web, medido) | **8.3.37** — extensões obrigatórias OK |
-| Domínio definitivo | Ainda a apontar (DNS) quando houver domínio canônico |
+| URL | https://seteban.cbngo.org.br |
+| Path remoto | `/home/u579305537/domains/seteban.cbngo.org.br/` |
+| Document root | `…/public_html/` (`public/` do repo via CI) |
+| PHP (web, medido) | **8.3.37** |
+| DNS | ALIAS `seteban` → `seteban.cbngo.org.br.cdn.hstgr.net` (zona `cbngo.org.br`) |
+| SSL | HTTPS ativo (Hostinger / Let's Encrypt); HTTP → 301 HTTPS |
+| `.htaccess` | Force HTTPS, HSTS, headers de segurança, bloqueio `.env`/dotfiles/`composer.*` |
 
 ### 3.2 Padrão recomendado para o SETEBAN (igual aos sites CBN-GO)
 
@@ -121,10 +124,10 @@ Requisitos da issue:
 
 | Item | Status |
 | --- | --- |
-| Staging | **Ativo** — `faithful-moccasin-bat-88.hostingersite.com` (PHP 8.3) |
-| Domínio definitivo (ex.: `setebango.com.br`, subdomínio CBN-GO, etc.) | **A definir** e apontar DNS para esta conta |
-| SSL staging | Fornecido pela Hostinger no `*.hostingersite.com` |
-| SSL domínio final | Let's Encrypt no hPanel (issue #24) |
+| Domínio oficial | **Ativo** — `seteban.cbngo.org.br` (PHP 8.3, HTTPS) |
+| Staging legado | `faithful-moccasin-bat-88.hostingersite.com` (mantido; CI não aponta mais aqui) |
+| SSL | HTTPS validado na #24 |
+| Go-live / indexação | Pendente issue #25 (`APP_ENV` ainda `staging` + noindex) |
 
 ---
 
@@ -168,9 +171,10 @@ MAIL_FROM_NAME="SETEBAN-GO"
 | Método | Uso |
 | --- | --- |
 | SSH + `rsync` porta `65002` | Deploy automatizado via [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) (issue #23) |
-| Destino padrão (staging) | `/home/u579305537/domains/faithful-moccasin-bat-88.hostingersite.com/` (`public/` → `public_html/`) |
+| Destino padrão | `/home/u579305537/domains/seteban.cbngo.org.br/` (`public/` → `public_html/`) |
+| URL pós-deploy | `https://seteban.cbngo.org.br` |
 | Secrets GitHub | `HOSTINGER_HOST`, `HOSTINGER_PORT`, `HOSTINGER_USER`, `HOSTINGER_SSH_KEY` (chave dedicada `seteban_hostinger_deploy`) |
-| Variables GitHub (virada de domínio #24) | `HOSTINGER_REMOTE_ROOT`, `SITE_URL` |
+| Variables GitHub | `HOSTINGER_REMOTE_ROOT`, `SITE_URL` |
 
 O workflow executa primeiro o job `quality` (PHPUnit, PSR-4, `check-contrast.mjs`, `check-content.py`) e só publica em `deploy` quando tudo passa. O `rsync` preserva `.env`, `storage/logs/*` e limpa o cache compilado do Blade pós-deploy, seguido de verificação em `/health` e `/`.
 
@@ -185,17 +189,16 @@ Não versionar chaves privadas neste repositório.
 - [x] Padrão de diretórios documentado (espelhando CBN-GO)
 - [x] SMTP Hostinger especificado (host/portas/vars)
 - [x] Credenciais de acesso descritas **sem** vazar segredos (alias SSH + Secrets)
-- [x] Selecionar PHP 8.2 ou 8.3 no site SETEBAN (quando o domínio existir) — staging em **8.3.37**
-- [x] Criar domínio/site SETEBAN (ou staging) nesta conta — staging `faithful-moccasin-bat-88.hostingersite.com`
+- [x] Selecionar PHP 8.2 ou 8.3 no site SETEBAN — **8.3.37** em `seteban.cbngo.org.br`
+- [x] Criar domínio/site SETEBAN nesta conta — `seteban.cbngo.org.br`
 - [ ] Criar e-mail institucional e validar SMTP
 - [x] Emitir/registrar chave de deploy e Secrets no GitHub Actions (issue #23)
-- [ ] Apontar domínio definitivo (DNS) para a conta
+- [x] Apontar domínio definitivo (DNS) para a conta — ALIAS `seteban` (issue #24)
 
 ---
 
 ## 7. Próximos passos sugeridos
 
-1. Usar o staging `faithful-moccasin-bat-88.hostingersite.com` como alvo de deploy da Fase 4/6.
-2. Definir domínio oficial do SETEBAN e apontar DNS para esta conta Hostinger.
-3. Criar e-mail `secretaria@…` (ou o endereço canônico) e gravar SMTP nos Secrets / `.env` de produção.
-4. Seguir issue #23 para o workflow SFTP/SSH usando o host `cbn-go` → path do staging.
+1. Go-live (#25): `APP_ENV=production`, remover noindex, Search Console.
+2. Criar e-mail `secretaria@…` (ou o endereço canônico) e validar SMTP.
+3. Opcional: desativar o staging legado `faithful-moccasin-bat-88.hostingersite.com`.

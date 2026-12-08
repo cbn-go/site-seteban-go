@@ -138,6 +138,11 @@ final class ApplicationHttpTest extends TestCase
         self::assertStringContainsString('RewriteEngine On', $htaccess);
         self::assertStringContainsString('Options -Indexes', $htaccess);
         self::assertStringContainsString('index.php', $htaccess);
+        self::assertStringContainsString('RewriteCond %{HTTPS} !=on', $htaccess);
+        self::assertStringContainsString('Strict-Transport-Security', $htaccess);
+        self::assertStringContainsString('X-XSS-Protection', $htaccess);
+        self::assertStringContainsString('composer\\.(?:json|lock)', $htaccess);
+        self::assertStringContainsString('RewriteRule (^|/)\\. - [F,L]', $htaccess);
 
         // Nenhuma função bloqueada pela Hostinger em runtime web (src/ e public/)
         $forbiddenPattern = '/(?<![\w>$:])(exec|shell_exec|passthru|system|symlink|link)\s*\(/i';

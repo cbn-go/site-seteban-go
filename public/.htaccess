@@ -1,5 +1,5 @@
-# SETEBAN-GO — Front controller e segurança básica (Apache / Hostinger)
-# Regras definitivas de produção (SSL/HSTS/domínio final) serão consolidadas na issue #24.
+# SETEBAN-GO — Front controller e segurança de produção (Apache / Hostinger)
+# Issue #24: HTTPS obrigatório, HSTS, headers e bloqueio de arquivos sensíveis.
 
 Options -Indexes
 
@@ -7,13 +7,23 @@ Options -Indexes
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Bloqueia acesso a arquivos e diretórios ocultos (.env, .git, etc.)
+    # Força HTTPS (Hostinger / proxy: HTTPS ou X-Forwarded-Proto)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Bloqueia arquivos e diretórios ocultos (.env, .git, etc.)
     RewriteRule (^|/)\. - [F,L]
+
+    # Bloqueia artefatos sensíveis caso caiam no document root
+    RewriteRule ^(?:composer\.(?:json|lock)|package(?:-lock)?\.json|\.env(?:\..*)?|\.git(?:/.*)?)$ - [F,L]
 
     # Encaminha rotas limpas que não correspondem a arquivos ou diretórios reais
     RewriteCond %{REQUEST_FILENAME} !-f
