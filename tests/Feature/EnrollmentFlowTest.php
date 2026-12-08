@@ -11,8 +11,11 @@ use Seteban\Http\Request;
 use Seteban\Mail\EmailMessage;
 use Seteban\Mail\MailerException;
 use Seteban\Mail\MailerInterface;
+use Seteban\Repositories\EnrollmentRepositoryInterface;
+use Seteban\Repositories\EnrollmentStoreLogger;
 use Seteban\Security\ArraySessionStore;
 use Seteban\Security\CsrfToken;
+use Tests\Support\RecordingEnrollmentRepository;
 
 final class EnrollmentFlowTest extends TestCase
 {
@@ -26,7 +29,8 @@ final class EnrollmentFlowTest extends TestCase
     public function testGetMatriculasRendersFullFormWithCsrfHoneypotAndPreselectedUnit(): void
     {
         $session = new ArraySessionStore();
-        $app = $this->makeApp($session, $this->makeRecordingMailer($sent));
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
 
         $response = $app->handle(new Request('GET', '/matriculas', ['unidade' => 'anapolis', 'curso' => 'bacharel-livre-em-teologia']));
         $html = $response->body;
@@ -46,13 +50,15 @@ final class EnrollmentFlowTest extends TestCase
         self::assertStringContainsString('name="unidade"', $html);
         self::assertStringContainsString('name="lgpd"', $html);
         self::assertMatchesRegularExpression('/<option[^>]*value="anapolis"[^>]*selected/', $html);
+        self::assertCount(0, $repo->stored);
     }
 
-    public function testPostWithoutValidCsrfReturns403AndDoesNotSendMail(): void
+    public function testPostWithoutValidCsrfReturns403AndDoesNotSendMailOrStore(): void
     {
         $session = new ArraySessionStore();
         $sent = [];
-        $app = $this->makeApp($session, $this->makeRecordingMailer($sent));
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
 
         $response = $app->handle(new Request('POST', '/matriculas', [], [
             '_token' => 'token-invalido',
@@ -61,15 +67,17 @@ final class EnrollmentFlowTest extends TestCase
 
         self::assertSame(403, $response->statusCode);
         self::assertCount(0, $sent);
+        self::assertCount(0, $repo->stored);
         self::assertStringContainsString('class="alert-danger"', $response->body);
     }
 
-    public function testPostWithInvalidDataReturns422WithFieldErrorsAndPreservesOldInput(): void
+    public function testPostWithInvalidDataReturns422WithoutMailOrStore(): void
     {
         $session = new ArraySessionStore();
         $token = (new CsrfToken($session))->token();
         $sent = [];
-        $app = $this->makeApp($session, $this->makeRecordingMailer($sent));
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
 
         $response = $app->handle(new Request('POST', '/matriculas', [], [
             '_token' => $token,
@@ -86,17 +94,19 @@ final class EnrollmentFlowTest extends TestCase
 
         self::assertSame(422, $response->statusCode);
         self::assertCount(0, $sent);
+        self::assertCount(0, $repo->stored);
         self::assertStringContainsString('value="Pedro Alves"', $response->body);
         self::assertStringContainsString('aria-invalid="true"', $response->body);
         self::assertStringContainsString('class="form-error"', $response->body);
     }
 
-    public function testPostWithHoneypotSilentlyDropsSpamWithoutSendingMail(): void
+    public function testPostWithHoneypotSilentlyDropsSpamWithoutMailOrStore(): void
     {
         $session = new ArraySessionStore();
         $token = (new CsrfToken($session))->token();
         $sent = [];
-        $app = $this->makeApp($session, $this->makeRecordingMailer($sent));
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
 
         $response = $app->handle(new Request('POST', '/matriculas', [], [
             '_token' => $token,
@@ -107,15 +117,17 @@ final class EnrollmentFlowTest extends TestCase
         self::assertSame(303, $response->statusCode);
         self::assertSame('/matriculas?enviado=1#confirmacao', $response->headers['Location'] ?? null);
         self::assertCount(0, $sent);
+        self::assertCount(0, $repo->stored);
     }
 
-    public function testValidPostSendsTwoEmailsRotatesCsrfRedirectsAndRendersWhatsAppConfirmation(): void
+    public function testValidPostStoresEnrollmentSendsTwoEmailsAndRedirects(): void
     {
         $session = new ArraySessionStore();
         $csrf = new CsrfToken($session);
         $token = $csrf->token();
         $sent = [];
-        $app = $this->makeApp($session, $this->makeRecordingMailer($sent));
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
 
         $postResponse = $app->handle(new Request('POST', '/matriculas', [], [
             '_token' => $token,
@@ -135,18 +147,62 @@ final class EnrollmentFlowTest extends TestCase
 
         self::assertSame(303, $postResponse->statusCode);
         self::assertSame('/matriculas?enviado=1#confirmacao', $postResponse->headers['Location'] ?? null);
+        self::assertCount(1, $repo->stored);
+        self::assertSame('Lucas Ferreira', $repo->stored[0]['nome']);
+        self::assertSame('lucas@igreja.org.br', $repo->stored[0]['email']);
+        self::assertSame('62981631570', $repo->stored[0]['whatsapp_digits']);
+        self::assertSame('renovo', $repo->stored[0]['unidade']);
         self::assertCount(2, $sent);
         self::assertSame('secretaria@setebango.com.br', $sent[0]->toEmail);
         self::assertSame('lucas@igreja.org.br', $sent[1]->toEmail);
         self::assertFalse($csrf->verify($token), 'CSRF deve ser rotacionado após envio válido');
 
-        // Segue o PRG GET
         $confirmResponse = $app->handle(new Request('GET', '/matriculas', ['enviado' => '1']));
         self::assertSame(200, $confirmResponse->statusCode);
         self::assertStringContainsString('class="alert-success"', $confirmResponse->body);
         self::assertStringContainsString('Lucas Ferreira', $confirmResponse->body);
         self::assertStringContainsString('https://wa.me/5562981631570?text=', $confirmResponse->body);
         self::assertStringContainsString('Bacharel%20Livre%20em%20Teologia', $confirmResponse->body);
+    }
+
+    public function testDatabaseFailureStillSendsMailRedirectsAndLogsWithoutPii(): void
+    {
+        $session = new ArraySessionStore();
+        $token = (new CsrfToken($session))->token();
+        $sent = [];
+        $repo = new RecordingEnrollmentRepository(shouldFail: true, failureMessage: 'SQLSTATE[HY000] candidate lucas@igreja.org.br 62981631570');
+        $logPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'seteban-enroll-flow-' . uniqid('', true) . '.log';
+        $logger = new EnrollmentStoreLogger($logPath);
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo, $logger);
+
+        $postResponse = $app->handle(new Request('POST', '/matriculas', [], [
+            '_token' => $token,
+            'website' => '',
+            'nome' => 'Lucas Ferreira',
+            'email' => 'lucas@igreja.org.br',
+            'whatsapp' => '(62) 98163-1570',
+            'cidade_uf' => 'Goiânia/GO',
+            'igreja' => 'IBN Renovo',
+            'pastor' => 'Pr. João',
+            'curso' => 'bacharel-livre-em-teologia',
+            'modalidade' => 'Presencial',
+            'unidade' => 'renovo',
+            'observacoes' => 'Aulas aos sábados',
+            'lgpd' => '1',
+        ]));
+
+        self::assertSame(303, $postResponse->statusCode);
+        self::assertCount(0, $repo->stored);
+        self::assertCount(2, $sent);
+        self::assertFileExists($logPath);
+        $log = file_get_contents($logPath);
+        self::assertIsString($log);
+        self::assertStringContainsString('enrollment_store_failed', $log);
+        self::assertStringNotContainsString('lucas@igreja.org.br', $log);
+        self::assertStringNotContainsString('62981631570', $log);
+        self::assertStringNotContainsString('Lucas Ferreira', $postResponse->body); // redirect sem corpo de erro
+
+        @unlink($logPath);
     }
 
     public function testSmtpFailureReturns503PreservesInputAndOffersWhatsAppFallback(): void
@@ -159,7 +215,8 @@ final class EnrollmentFlowTest extends TestCase
                 throw new MailerException('SMTP timeout');
             }
         };
-        $app = $this->makeApp($session, $failingMailer);
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $failingMailer, $repo);
 
         $response = $app->handle(new Request('POST', '/matriculas', [], [
             '_token' => $token,
@@ -177,15 +234,28 @@ final class EnrollmentFlowTest extends TestCase
         ]));
 
         self::assertSame(503, $response->statusCode);
+        self::assertCount(1, $repo->stored, 'Mesmo com falha SMTP a pré-inscrição já foi gravada');
         self::assertStringContainsString('class="alert-danger"', $response->body);
         self::assertStringContainsString('value="Rebeca Lima"', $response->body);
         self::assertStringContainsString('https://wa.me/5562981631570?text=', $response->body);
     }
 
-    private function makeApp(ArraySessionStore $session, MailerInterface $mailer): Application
-    {
+    private function makeApp(
+        ArraySessionStore $session,
+        MailerInterface $mailer,
+        ?EnrollmentRepositoryInterface $enrollments = null,
+        ?EnrollmentStoreLogger $enrollmentLogger = null,
+    ): Application {
         $config = Config::fromDirectory($this->projectRoot . '/config');
-        return new Application($this->projectRoot, $config, null, $session, $mailer);
+        return new Application(
+            $this->projectRoot,
+            $config,
+            null,
+            $session,
+            $mailer,
+            $enrollments ?? new RecordingEnrollmentRepository(),
+            $enrollmentLogger,
+        );
     }
 
     /** @param list<EmailMessage>|null $sent */

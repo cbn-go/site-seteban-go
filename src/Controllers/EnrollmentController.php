@@ -14,6 +14,9 @@ use Seteban\Http\Response;
 use Seteban\Mail\EnrollmentEmailBuilder;
 use Seteban\Mail\MailerException;
 use Seteban\Mail\MailerInterface;
+use Seteban\Repositories\EnrollmentRepositoryInterface;
+use Seteban\Repositories\EnrollmentStoreException;
+use Seteban\Repositories\EnrollmentStoreLogger;
 use Seteban\Security\CsrfToken;
 use Seteban\Security\SessionStoreInterface;
 use Seteban\Services\WhatsAppLinkBuilder;
@@ -33,6 +36,8 @@ final class EnrollmentController
         private readonly SessionStoreInterface $session,
         private readonly CsrfToken $csrf,
         private readonly MailerInterface $mailer,
+        private readonly EnrollmentRepositoryInterface $enrollments,
+        private readonly EnrollmentStoreLogger $enrollmentLogger,
     ) {
     }
 
@@ -130,6 +135,14 @@ final class EnrollmentController
         $cnpj = (string) ($site['cnpj'] ?? '86.919.412/0001-45');
 
         $whatsappUrl = WhatsAppLinkBuilder::forEnrollment($secretariaPhone, $result->data, $courseName, $unitName);
+
+        try {
+            $this->enrollments->store($result->data);
+        } catch (EnrollmentStoreException $e) {
+            // Falha de banco não bloqueia e-mail nem WhatsApp (issue #31).
+            $this->enrollmentLogger->logFailure($e);
+        }
+
         $builder = new EnrollmentEmailBuilder();
 
         try {

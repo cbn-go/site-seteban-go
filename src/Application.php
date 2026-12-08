@@ -21,6 +21,10 @@ use Seteban\Http\Router;
 use Seteban\Mail\LogMailerTransport;
 use Seteban\Mail\MailerInterface;
 use Seteban\Mail\PhpMailerTransport;
+use Seteban\Repositories\EnrollmentRepositoryInterface;
+use Seteban\Repositories\EnrollmentStoreLogger;
+use Seteban\Repositories\LazyPdoEnrollmentRepository;
+use Seteban\Repositories\NullEnrollmentRepository;
 use Seteban\Security\CsrfToken;
 use Seteban\Security\NativeSessionStore;
 use Seteban\Security\SessionStoreInterface;
@@ -40,6 +44,8 @@ final class Application
     private SessionStoreInterface $session;
     private CsrfToken $csrf;
     private MailerInterface $mailer;
+    private EnrollmentRepositoryInterface $enrollments;
+    private EnrollmentStoreLogger $enrollmentLogger;
     private Router $router;
 
     public function __construct(
@@ -48,6 +54,8 @@ final class Application
         ?ViewRendererInterface $view = null,
         ?SessionStoreInterface $session = null,
         ?MailerInterface $mailer = null,
+        ?EnrollmentRepositoryInterface $enrollments = null,
+        ?EnrollmentStoreLogger $enrollmentLogger = null,
     ) {
         $this->config = $config ?? Config::fromDirectory($this->path('config'));
         $debug = (bool) $this->config->get('app.debug', false);
@@ -63,6 +71,10 @@ final class Application
         $this->session = $session ?? new NativeSessionStore();
         $this->csrf = new CsrfToken($this->session);
         $this->mailer = $mailer ?? $this->createDefaultMailer();
+        $this->enrollments = $enrollments ?? $this->createDefaultEnrollmentRepository();
+        $this->enrollmentLogger = $enrollmentLogger ?? new EnrollmentStoreLogger(
+            $this->path('storage/logs/enrollment.log')
+        );
         $this->router = new Router();
 
         $this->registerRoutes();
@@ -156,7 +168,18 @@ final class Application
     {
         return match ($class) {
             PageController::class => new PageController($this->view, $this->seo, $this->units, $this->courses, $this->docs, $this->config),
-            EnrollmentController::class => new EnrollmentController($this->view, $this->seo, $this->units, $this->courses, $this->config, $this->session, $this->csrf, $this->mailer),
+            EnrollmentController::class => new EnrollmentController(
+                $this->view,
+                $this->seo,
+                $this->units,
+                $this->courses,
+                $this->config,
+                $this->session,
+                $this->csrf,
+                $this->mailer,
+                $this->enrollments,
+                $this->enrollmentLogger,
+            ),
             ContactController::class => new ContactController($this->view, $this->seo, $this->units, $this->config, $this->session, $this->csrf, $this->mailer),
             SystemController::class => new SystemController($this->config, $this->seo),
             default => throw new RuntimeException("Controller não registrado: {$class}"),
@@ -187,6 +210,25 @@ final class Application
         $mailConfig = $this->config->get('mail', []);
 
         return new PhpMailerTransport($mailConfig);
+    }
+
+    private function createDefaultEnrollmentRepository(): EnrollmentRepositoryInterface
+    {
+        $enabled = (bool) $this->config->get('database.enrollment_store_enabled', false);
+        $database = trim((string) $this->config->get('database.database', ''));
+        $username = trim((string) $this->config->get('database.username', ''));
+
+        if (!$enabled || $database === '' || $username === '') {
+            return new NullEnrollmentRepository();
+        }
+
+        return new LazyPdoEnrollmentRepository([
+            'host' => (string) $this->config->get('database.host', '127.0.0.1'),
+            'port' => (int) $this->config->get('database.port', 3306),
+            'database' => $database,
+            'username' => $username,
+            'password' => (string) $this->config->get('database.password', ''),
+        ]);
     }
 
     /** @return array<string, mixed> */
