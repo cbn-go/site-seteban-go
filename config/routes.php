@@ -5,9 +5,14 @@ declare(strict_types=1);
 use Seteban\Controllers\ContactController;
 use Seteban\Controllers\EnrollmentController;
 use Seteban\Controllers\PageController;
+use Seteban\Controllers\SystemController;
 use Seteban\Http\Router;
 
 return static function (Router $router): void {
+    // Rotas operacionais
+    $router->get('/health', [SystemController::class, 'health']);
+    $router->get('/robots.txt', [SystemController::class, 'robots']);
+
     // Rotas canônicas do sitemap (#3) e SEO (#12)
     $router->get('/', [PageController::class, 'home']);
 

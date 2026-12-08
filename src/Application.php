@@ -14,6 +14,7 @@ use Seteban\Content\UnitRepository;
 use Seteban\Controllers\ContactController;
 use Seteban\Controllers\EnrollmentController;
 use Seteban\Controllers\PageController;
+use Seteban\Controllers\SystemController;
 use Seteban\Http\Request;
 use Seteban\Http\Response;
 use Seteban\Http\Router;
@@ -95,10 +96,10 @@ final class Application
 
             if ($response->statusCode === 404 && $response->body === 'Página não encontrada.') {
                 $notFound = $this->makeController(PageController::class)->notFound($request);
-                return $request->method === 'HEAD' ? $notFound->withoutBody() : $notFound;
+                $response = $request->method === 'HEAD' ? $notFound->withoutBody() : $notFound;
             }
 
-            return $response;
+            return $this->applyEnvironmentHeaders($response);
         } catch (Throwable $e) {
             $debug = (bool) $this->config->get('app.debug', false);
             $detail = $debug
@@ -127,7 +128,9 @@ final class Application
             }
 
             $response = Response::html($html, 500);
-            return $request->method === 'HEAD' ? $response->withoutBody() : $response;
+            $response = $request->method === 'HEAD' ? $response->withoutBody() : $response;
+
+            return $this->applyEnvironmentHeaders($response);
         }
     }
 
@@ -155,8 +158,19 @@ final class Application
             PageController::class => new PageController($this->view, $this->seo, $this->units, $this->courses, $this->docs, $this->config),
             EnrollmentController::class => new EnrollmentController($this->view, $this->seo, $this->units, $this->courses, $this->config, $this->session, $this->csrf, $this->mailer),
             ContactController::class => new ContactController($this->view, $this->seo, $this->units, $this->config, $this->session, $this->csrf, $this->mailer),
+            SystemController::class => new SystemController($this->config, $this->seo),
             default => throw new RuntimeException("Controller não registrado: {$class}"),
         };
+    }
+
+    private function applyEnvironmentHeaders(Response $response): Response
+    {
+        $env = strtolower((string) $this->config->get('app.env', 'production'));
+        if ($env === 'staging') {
+            return $response->withHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
+
+        return $response;
     }
 
     private function createDefaultMailer(): MailerInterface

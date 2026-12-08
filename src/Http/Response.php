@@ -24,6 +24,43 @@ final readonly class Response
         );
     }
 
+    /**
+     * @param array<string, mixed>  $payload
+     * @param array<string, string> $headers
+     */
+    public static function json(array $payload, int $status = 200, array $headers = []): self
+    {
+        $encoded = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '{}';
+
+        return new self(
+            statusCode: $status,
+            body: $encoded,
+            headers: array_merge(['Content-Type' => 'application/json; charset=UTF-8'], $headers),
+        );
+    }
+
+    /** @param array<string, string> $headers */
+    public static function text(string $text, int $status = 200, array $headers = []): self
+    {
+        return new self(
+            statusCode: $status,
+            body: $text,
+            headers: array_merge(['Content-Type' => 'text/plain; charset=UTF-8'], $headers),
+        );
+    }
+
+    public function withHeader(string $name, string $value): self
+    {
+        $headers = $this->headers;
+        $headers[$name] = $value;
+
+        return new self(
+            statusCode: $this->statusCode,
+            body: $this->body,
+            headers: $headers,
+        );
+    }
+
     public static function redirect(string $location, int $status = 301): self
     {
         return new self(

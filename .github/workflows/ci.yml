@@ -1,0 +1,162 @@
+name: CI / Deploy Hostinger
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: seteban-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    name: Qualidade, Testes e Assets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, openssl, ctype, fileinfo, curl, json
+          coverage: none
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Verify PSR-4 autoload
+        run: composer dump-autoload --strict-psr
+
+      - name: Install NPM dependencies
+        run: npm ci
+
+      - name: Build Tailwind CSS and brand/JS assets
+        run: npm run build
+
+      - name: Run PHPUnit test suite
+        run: php vendor/bin/phpunit
+
+      - name: Verify WCAG 2.1 AA color contrast
+        run: node scripts/check-contrast.mjs
+
+      - name: Verify content, SEO and brand integrity
+        run: python3 -I scripts/check-content.py
+
+  deploy:
+    name: Deploy Hostinger (SSH/rsync)
+    needs: quality
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      REMOTE_ROOT: ${{ vars.HOSTINGER_REMOTE_ROOT || '/home/u579305537/domains/faithful-moccasin-bat-88.hostingersite.com' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://faithful-moccasin-bat-88.hostingersite.com' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, openssl, ctype, fileinfo, curl, json
+          coverage: none
+          tools: composer
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install Composer production dependencies
+        run: composer install --no-dev --optimize-autoloader --prefer-dist --no-progress --no-interaction
+
+      - name: Install NPM dependencies
+        run: npm ci
+
+      - name: Build production assets
+        run: npm run build
+
+      - name: Configure SSH key and known_hosts
+        env:
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "$HOSTINGER_PORT" "$HOSTINGER_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync application and public_html via rsync over SSH
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+        run: |
+          RSYNC_SSH="ssh -p $HOSTINGER_PORT -o StrictHostKeyChecking=yes -i $HOME/.ssh/id_ed25519"
+
+          # 1. Raiz da aplicação fora do document root (nunca sobrescreve .env nem logs)
+          rsync -az --delete \
+            -e "$RSYNC_SSH" \
+            --exclude '.env' \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude 'node_modules/' \
+            --exclude 'tests/' \
+            --exclude 'design/' \
+            --exclude 'docs/' \
+            --exclude 'scripts/' \
+            --exclude 'public/' \
+            --exclude 'public_html/' \
+            --exclude 'storage/logs/*' \
+            --exclude 'storage/cache/views/*' \
+            --exclude 'DO_NOT_UPLOAD_HERE' \
+            ./ "${HOSTINGER_USER}@${HOSTINGER_HOST}:${REMOTE_ROOT}/"
+
+          # 2. Document root público (public/ -> public_html/)
+          rsync -az --delete \
+            -e "$RSYNC_SSH" \
+            public/ "${HOSTINGER_USER}@${HOSTINGER_HOST}:${REMOTE_ROOT}/public_html/"
+
+      - name: Clear compiled Blade view cache on Hostinger
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+        run: |
+          ssh -p "$HOSTINGER_PORT" -o StrictHostKeyChecking=yes -i "$HOME/.ssh/id_ed25519" \
+            "${HOSTINGER_USER}@${HOSTINGER_HOST}" \
+            "mkdir -p ${REMOTE_ROOT}/storage/cache/views ${REMOTE_ROOT}/storage/logs && rm -f ${REMOTE_ROOT}/storage/cache/views/*.bladec ${REMOTE_ROOT}/storage/cache/views/*.php"
+
+      - name: Verify /health and homepage after deploy
+        run: |
+          for attempt in 1 2 3; do
+            if curl -fsS --max-time 30 "${SITE_URL}/health" | grep -q '"status":"ok"' && curl -fsS --max-time 30 "${SITE_URL}/" | grep -q 'SETEBAN-GO'; then
+              echo "Deploy verificado com sucesso em ${SITE_URL}"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "Falha na verificação pós-deploy em ${SITE_URL}" >&2
+          exit 1

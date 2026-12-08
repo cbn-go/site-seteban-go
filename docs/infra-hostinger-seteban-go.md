@@ -167,9 +167,12 @@ MAIL_FROM_NAME="SETEBAN-GO"
 
 | Método | Uso |
 | --- | --- |
-| SSH/SFTP porta `65002` | Deploy automatizado (GitHub Actions — epic #22 / issue #23) |
-| Destino | `~/domains/<dominio-seteban>/` com sync para `public_html/` |
-| Segredos GitHub | `HOSTINGER_HOST`, `HOSTINGER_PORT`, `HOSTINGER_USER`, `HOSTINGER_SSH_KEY` (+ path remoto) |
+| SSH + `rsync` porta `65002` | Deploy automatizado via [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) (issue #23) |
+| Destino padrão (staging) | `/home/u579305537/domains/faithful-moccasin-bat-88.hostingersite.com/` (`public/` → `public_html/`) |
+| Secrets GitHub | `HOSTINGER_HOST`, `HOSTINGER_PORT`, `HOSTINGER_USER`, `HOSTINGER_SSH_KEY` (chave dedicada `seteban_hostinger_deploy`) |
+| Variables GitHub (virada de domínio #24) | `HOSTINGER_REMOTE_ROOT`, `SITE_URL` |
+
+O workflow executa primeiro o job `quality` (PHPUnit, PSR-4, `check-contrast.mjs`, `check-content.py`) e só publica em `deploy` quando tudo passa. O `rsync` preserva `.env`, `storage/logs/*` e limpa o cache compilado do Blade pós-deploy, seguido de verificação em `/health` e `/`.
 
 Não versionar chaves privadas neste repositório.
 
@@ -185,7 +188,7 @@ Não versionar chaves privadas neste repositório.
 - [x] Selecionar PHP 8.2 ou 8.3 no site SETEBAN (quando o domínio existir) — staging em **8.3.37**
 - [x] Criar domínio/site SETEBAN (ou staging) nesta conta — staging `faithful-moccasin-bat-88.hostingersite.com`
 - [ ] Criar e-mail institucional e validar SMTP
-- [ ] Emitir/registrar chave de deploy e Secrets no GitHub Actions
+- [x] Emitir/registrar chave de deploy e Secrets no GitHub Actions (issue #23)
 - [ ] Apontar domínio definitivo (DNS) para a conta
 
 ---
