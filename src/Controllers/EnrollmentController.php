@@ -1,0 +1,225 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Seteban\Controllers;
+
+use Seteban\Config\Config;
+use Seteban\Content\CourseRepository;
+use Seteban\Content\SeoRepository;
+use Seteban\Content\UnitRepository;
+use Seteban\Forms\EnrollmentValidator;
+use Seteban\Http\Request;
+use Seteban\Http\Response;
+use Seteban\Mail\EnrollmentEmailBuilder;
+use Seteban\Mail\MailerException;
+use Seteban\Mail\MailerInterface;
+use Seteban\Security\CsrfToken;
+use Seteban\Security\SessionStoreInterface;
+use Seteban\Services\WhatsAppLinkBuilder;
+use Seteban\View\Navigation;
+use Seteban\View\ViewRendererInterface;
+
+final class EnrollmentController
+{
+    private const FLASH_KEY = 'enrollment_confirmation';
+
+    public function __construct(
+        private readonly ViewRendererInterface $view,
+        private readonly SeoRepository $seo,
+        private readonly UnitRepository $units,
+        private readonly CourseRepository $courses,
+        private readonly Config $config,
+        private readonly SessionStoreInterface $session,
+        private readonly CsrfToken $csrf,
+        private readonly MailerInterface $mailer,
+    ) {
+    }
+
+    public function show(Request $request): Response
+    {
+        $confirmation = $this->session->pull(self::FLASH_KEY);
+        if ($confirmation === null && $request->query('enviado') === '1') {
+            $site = $this->seo->siteConfig();
+            $waDigits = preg_replace('/\D+/', '', (string) ($site['contato']['whatsapp_e164'] ?? '5562981631570')) ?? '5562981631570';
+            $confirmation = [
+                'nome' => '',
+                'curso' => 'Bacharel Livre em Teologia',
+                'modalidade' => '',
+                'unidade' => '',
+                'whatsapp_url' => 'https://wa.me/' . $waDigits,
+            ];
+        }
+
+        $selectedUnit = (string) $request->query('unidade', '');
+        if ($selectedUnit !== '' && $this->units->bySlug($selectedUnit) === null) {
+            $selectedUnit = '';
+        }
+
+        $selectedCourse = (string) $request->query('curso', 'bacharel-livre-em-teologia');
+        if ($this->courses->bySlug($selectedCourse) === null) {
+            $selectedCourse = 'bacharel-livre-em-teologia';
+        }
+
+        $old = [
+            'curso' => $selectedCourse,
+            'modalidade' => 'Presencial',
+            'unidade' => $selectedUnit,
+        ];
+
+        return $this->renderPage(
+            status: 200,
+            old: $old,
+            errors: [],
+            confirmation: is_array($confirmation) ? $confirmation : null,
+        );
+    }
+
+    public function submit(Request $request): Response
+    {
+        $post = $request->post;
+        $submittedToken = isset($post['_token']) && is_string($post['_token']) ? $post['_token'] : null;
+
+        if (!$this->csrf->verify($submittedToken)) {
+            return $this->renderPage(
+                status: 403,
+                old: $this->extractSafeOld($post),
+                errors: [],
+                confirmation: null,
+                generalError: 'Sua sessão expirou ou o token de segurança é inválido. Confira os dados e tente enviar novamente.',
+            );
+        }
+
+        $validCourseSlugs = array_values(array_map(
+            static fn (array $c): string => (string) ($c['slug'] ?? ''),
+            $this->courses->all()
+        ));
+        $validUnitSlugs = array_values(array_map(
+            static fn (array $u): string => (string) ($u['slug'] ?? ''),
+            $this->units->all()
+        ));
+
+        $validator = new EnrollmentValidator($validCourseSlugs, $validUnitSlugs);
+        $result = $validator->validate($post);
+
+        if ($result->isSpam) {
+            $this->csrf->rotate();
+            return Response::redirect('/matriculas?enviado=1#confirmacao', 303);
+        }
+
+        if (!$result->valid) {
+            return $this->renderPage(
+                status: 422,
+                old: $result->data,
+                errors: $result->errors,
+                confirmation: null,
+            );
+        }
+
+        $course = $this->courses->bySlug($result->data['curso']);
+        $unit = $this->units->bySlug($result->data['unidade']);
+        $courseName = (string) ($course['nome'] ?? $result->data['curso']);
+        $unitName = (string) ($unit['nome'] ?? $result->data['unidade']);
+
+        $site = $this->seo->siteConfig();
+        $secretariaPhone = (string) ($site['contato']['whatsapp_e164'] ?? '+5562981631570');
+        $secretariaEmail = (string) $this->config->get(
+            'mail.secretaria_address',
+            $site['contato']['email'] ?? 'secretaria@setebango.com.br'
+        );
+        $cnpj = (string) ($site['cnpj'] ?? '86.919.412/0001-45');
+
+        $whatsappUrl = WhatsAppLinkBuilder::forEnrollment($secretariaPhone, $result->data, $courseName, $unitName);
+        $builder = new EnrollmentEmailBuilder();
+
+        try {
+            $this->mailer->send($builder->forSecretaria($secretariaEmail, $result->data, $courseName, $unitName));
+            $this->mailer->send($builder->forCandidate($result->data, $courseName, $unitName, $whatsappUrl, $cnpj));
+        } catch (MailerException) {
+            return $this->renderPage(
+                status: 503,
+                old: $result->data,
+                errors: [],
+                confirmation: null,
+                generalError: 'Não foi possível enviar o e-mail de notificação no momento. Você não perdeu seus dados: clique no botão abaixo para concluir sua pré-inscrição diretamente pelo WhatsApp da secretaria.',
+                fallbackWhatsappUrl: $whatsappUrl,
+            );
+        }
+
+        $this->session->set(self::FLASH_KEY, [
+            'nome' => $result->data['nome'],
+            'curso' => $courseName,
+            'modalidade' => $result->data['modalidade'],
+            'unidade' => $unitName,
+            'whatsapp_url' => $whatsappUrl,
+        ]);
+        $this->csrf->rotate();
+
+        return Response::redirect('/matriculas?enviado=1#confirmacao', 303);
+    }
+
+    /**
+     * @param array<string, string>     $old
+     * @param array<string, string>     $errors
+     * @param array<string, mixed>|null $confirmation
+     */
+    private function renderPage(
+        int $status,
+        array $old,
+        array $errors,
+        ?array $confirmation,
+        ?string $generalError = null,
+        ?string $fallbackWhatsappUrl = null,
+    ): Response {
+        $route = '/matriculas';
+        $site = $this->seo->siteConfig();
+        $meta = $this->seo->pageForRoute($route) ?? [
+            'full_title' => 'Matrículas e pré-inscrição | SETEBAN-GO',
+            'description' => 'Faça sua pré-inscrição no SETEBAN-GO.',
+            'robots' => 'index, follow',
+        ];
+
+        $allUnits = [];
+        foreach ($this->units->all() as $u) {
+            $u['horario_formatado'] = UnitRepository::formatSchedule($u);
+            $allUnits[] = $u;
+        }
+
+        $html = $this->view->render('pages.matriculas', [
+            'meta' => array_merge(['robots' => 'index, follow'], $meta),
+            'jsonLdBlocks' => $this->seo->encodedJsonLdForRoute($route),
+            'site' => $site,
+            'app' => $this->config->get('app', []),
+            'navItems' => Navigation::primaryItemsForPath($route),
+            'headquarters' => $this->units->headquarters(),
+            'anapolis' => $this->units->bySlug('anapolis'),
+            'currentPath' => $route,
+            'courses' => $this->courses->all(),
+            'units' => $allUnits,
+            'csrfToken' => $this->csrf->token(),
+            'old' => $old,
+            'errors' => $errors,
+            'confirmation' => $confirmation,
+            'generalError' => $generalError,
+            'fallbackWhatsappUrl' => $fallbackWhatsappUrl,
+        ]);
+
+        return Response::html($html, $status);
+    }
+
+    /**
+     * @param array<string, mixed> $post
+     * @return array<string, string>
+     */
+    private function extractSafeOld(array $post): array
+    {
+        $fields = ['nome', 'email', 'whatsapp', 'cidade_uf', 'igreja', 'pastor', 'curso', 'modalidade', 'unidade', 'lgpd'];
+        $old = [];
+        foreach ($fields as $f) {
+            $old[$f] = EnrollmentValidator::cleanSingleLine($post[$f] ?? '');
+        }
+        $old['observacoes'] = EnrollmentValidator::cleanMultiLine($post['observacoes'] ?? '');
+
+        return $old;
+    }
+}

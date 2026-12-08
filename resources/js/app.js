@@ -134,9 +134,48 @@
     });
   }
 
+  function formatBrazilPhone(value) {
+    let digits = value.replace(/\D/g, '').slice(0, 11);
+    if (digits.length > 10) {
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
+    }
+    if (digits.length > 6) {
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6, 10)}`;
+    }
+    if (digits.length > 2) {
+      return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    }
+    if (digits.length > 0) {
+      return `(${digits}`;
+    }
+    return '';
+  }
+
+  function setupPhoneMasks() {
+    document.querySelectorAll('input[data-mask="phone"]').forEach((input) => {
+      input.addEventListener('input', () => {
+        input.value = formatBrazilPhone(input.value);
+      });
+    });
+  }
+
+  function setupFormStatusFocus() {
+    const statusBox = document.querySelector('[data-autofocus-status]');
+    if (statusBox) {
+      statusBox.focus();
+      return;
+    }
+    const firstInvalid = document.querySelector('form [aria-invalid="true"]');
+    if (firstInvalid) {
+      firstInvalid.focus();
+    }
+  }
+
   function init() {
     setupMobileMenu();
     setupCarousels();
+    setupPhoneMasks();
+    setupFormStatusFocus();
   }
 
   if (document.readyState === 'loading') {

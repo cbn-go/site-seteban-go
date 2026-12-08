@@ -11,10 +11,18 @@ use Seteban\Content\CourseRepository;
 use Seteban\Content\MarkdownDocumentRepository;
 use Seteban\Content\SeoRepository;
 use Seteban\Content\UnitRepository;
+use Seteban\Controllers\ContactController;
+use Seteban\Controllers\EnrollmentController;
 use Seteban\Controllers\PageController;
 use Seteban\Http\Request;
 use Seteban\Http\Response;
 use Seteban\Http\Router;
+use Seteban\Mail\LogMailerTransport;
+use Seteban\Mail\MailerInterface;
+use Seteban\Mail\PhpMailerTransport;
+use Seteban\Security\CsrfToken;
+use Seteban\Security\NativeSessionStore;
+use Seteban\Security\SessionStoreInterface;
 use Seteban\View\BladeRenderer;
 use Seteban\View\Navigation;
 use Seteban\View\ViewRendererInterface;
@@ -28,12 +36,17 @@ final class Application
     private UnitRepository $units;
     private CourseRepository $courses;
     private MarkdownDocumentRepository $docs;
+    private SessionStoreInterface $session;
+    private CsrfToken $csrf;
+    private MailerInterface $mailer;
     private Router $router;
 
     public function __construct(
         private readonly string $basePath,
         ?Config $config = null,
         ?ViewRendererInterface $view = null,
+        ?SessionStoreInterface $session = null,
+        ?MailerInterface $mailer = null,
     ) {
         $this->config = $config ?? Config::fromDirectory($this->path('config'));
         $debug = (bool) $this->config->get('app.debug', false);
@@ -46,6 +59,9 @@ final class Application
         $this->units = new UnitRepository($this->basePath);
         $this->courses = new CourseRepository($this->basePath);
         $this->docs = new MarkdownDocumentRepository($this->basePath);
+        $this->session = $session ?? new NativeSessionStore();
+        $this->csrf = new CsrfToken($this->session);
+        $this->mailer = $mailer ?? $this->createDefaultMailer();
         $this->router = new Router();
 
         $this->registerRoutes();
@@ -135,11 +151,28 @@ final class Application
 
     private function makeController(string $class): object
     {
-        if ($class === PageController::class) {
-            return new PageController($this->view, $this->seo, $this->units, $this->courses, $this->docs, $this->config);
+        return match ($class) {
+            PageController::class => new PageController($this->view, $this->seo, $this->units, $this->courses, $this->docs, $this->config),
+            EnrollmentController::class => new EnrollmentController($this->view, $this->seo, $this->units, $this->courses, $this->config, $this->session, $this->csrf, $this->mailer),
+            ContactController::class => new ContactController($this->view, $this->seo, $this->units, $this->config, $this->session, $this->csrf, $this->mailer),
+            default => throw new RuntimeException("Controller não registrado: {$class}"),
+        };
+    }
+
+    private function createDefaultMailer(): MailerInterface
+    {
+        $driver = strtolower((string) $this->config->get('mail.mailer', 'smtp'));
+        $env = strtolower((string) $this->config->get('app.env', 'production'));
+        $username = (string) $this->config->get('mail.username', '');
+
+        if ($driver === 'log' || ($env === 'local' && $username === '')) {
+            return new LogMailerTransport($this->path('storage/logs/mail.log'));
         }
 
-        throw new RuntimeException("Controller não registrado: {$class}");
+        /** @var array<string, mixed> $mailConfig */
+        $mailConfig = $this->config->get('mail', []);
+
+        return new PhpMailerTransport($mailConfig);
     }
 
     /** @return array<string, mixed> */

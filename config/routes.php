@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Seteban\Controllers\ContactController;
+use Seteban\Controllers\EnrollmentController;
 use Seteban\Controllers\PageController;
 use Seteban\Http\Router;
 
@@ -18,12 +20,14 @@ return static function (Router $router): void {
     $router->get('/cursos', [PageController::class, 'coursesIndex']);
     $router->get('/cursos/{slug}', [PageController::class, 'courseShow']);
 
-    $router->get('/matriculas', [PageController::class, 'placeholder']);
+    $router->get('/matriculas', [EnrollmentController::class, 'show']);
+    $router->post('/matriculas', [EnrollmentController::class, 'submit']);
 
     $router->get('/noticias', [PageController::class, 'placeholder']);
     $router->get('/noticias/{slug}', [PageController::class, 'newsShow']);
 
-    $router->get('/contato', [PageController::class, 'placeholder']);
+    $router->get('/contato', [ContactController::class, 'show']);
+    $router->post('/contato', [ContactController::class, 'submit']);
 
     // Redirecionamentos 301 de aliases para rotas canônicas
     $router->redirect('/sobre', '/o-seminario', 301);

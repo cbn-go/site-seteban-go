@@ -7,9 +7,10 @@
 .env.*
 !.env.example
 
-# Cache compilado de views Blade
+# Cache compilado de views Blade e logs locais
 /storage/cache/views/*.php
 /storage/cache/views/*.bladec
+/storage/logs/*.log
 
 # Testes e ferramentas locais
 .phpunit.result.cache
