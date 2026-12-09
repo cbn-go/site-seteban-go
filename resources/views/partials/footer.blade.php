@@ -45,7 +45,7 @@
             <ul class="mt-2 text-small lg:mt-4 lg:space-y-2">
                 <li><a href="/cursos/bacharel-livre-em-teologia" class="footer-link">Bacharel Livre em Teologia</a></li>
                 <li><a href="/cursos/bacharel-livre-em-teologia#grade" class="footer-link">Grade curricular</a></li>
-                <li><a href="/noticias" class="footer-link">Notícias e agenda</a></li>
+                <li><a href="/blog" class="footer-link">Blog e agenda</a></li>
                 <li>
                     <a href="{{ $portalUrl }}" target="_blank" rel="noopener noreferrer" class="footer-link">
                         Portal do aluno e professor ↗<span class="sr-only"> (abre em nova aba)</span>

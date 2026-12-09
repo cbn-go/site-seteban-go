@@ -45,8 +45,8 @@ final class ApplicationHttpTest extends TestCase
             '/cursos',
             '/cursos/bacharel-livre-em-teologia',
             '/matriculas',
-            '/noticias',
-            '/noticias/aula-inaugural-2026',
+            '/blog',
+            '/blog/aula-inaugural-2026',
             '/contato',
         ];
 
@@ -68,6 +68,32 @@ final class ApplicationHttpTest extends TestCase
         $inscricao = $app->handle(new Request('GET', '/inscricao'));
         self::assertSame(301, $inscricao->statusCode);
         self::assertSame('/matriculas', $inscricao->headers['Location'] ?? null);
+    }
+
+    public function testLegacyNewsRoutesRedirect301ToBlog(): void
+    {
+        $app = Application::boot($this->projectRoot);
+
+        $index = $app->handle(new Request('GET', '/noticias'));
+        self::assertSame(301, $index->statusCode);
+        self::assertSame('/blog', $index->headers['Location'] ?? null);
+
+        $post = $app->handle(new Request('GET', '/noticias/aula-inaugural-2026'));
+        self::assertSame(301, $post->statusCode);
+        self::assertSame('/blog/aula-inaugural-2026', $post->headers['Location'] ?? null);
+
+        $invalid = $app->handle(new Request('GET', '/noticias/INVALIDO!'));
+        self::assertSame(404, $invalid->statusCode);
+    }
+
+    public function testBlogPostUsesBlogCanonicalAndDescription(): void
+    {
+        $app = Application::boot($this->projectRoot);
+        $response = $app->handle(new Request('GET', '/blog/aula-inaugural-2026'));
+
+        self::assertSame(200, $response->statusCode);
+        self::assertStringContainsString('https://seteban.cbngo.org.br/blog/aula-inaugural-2026', $response->body);
+        self::assertStringContainsString('Publicado no blog do SETEBAN-GO', $response->body);
     }
 
     public function testHeadRequestReturns200WithEmptyBody(): void
@@ -96,8 +122,11 @@ final class ApplicationHttpTest extends TestCase
         self::assertSame(404, $notFound->statusCode);
         self::assertStringContainsString('404', $notFound->body);
 
-        $traversal = $app->handle(new Request('GET', '/noticias/../../etc/passwd'));
+        $traversal = $app->handle(new Request('GET', '/blog/../../etc/passwd'));
         self::assertSame(404, $traversal->statusCode);
+
+        $legacyTraversal = $app->handle(new Request('GET', '/noticias/../../etc/passwd'));
+        self::assertSame(404, $legacyTraversal->statusCode);
     }
 
     public function testUnhandledExceptionReturns500WithoutLeakingDetailsWhenDebugDisabled(): void

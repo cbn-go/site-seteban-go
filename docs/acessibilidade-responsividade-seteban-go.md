@@ -75,7 +75,7 @@ Cada item cita o critério WCAG 2.1 AA e como o projeto o atende. A coluna "Onde
 | ☐ | Alvos pequenos isolados (ícones de redes, pílula de status, trilha) usam **área ampliada invisível** de 48 px via `::after`, sem mudar o visual | `.tap-target`, `.trail a`, `.utility-bar a` |
 | ☐ | Áreas ampliadas não podem se sobrepor: deixe **≥ 48 px entre centros** de alvos vizinhos (ex.: ícones do rodapé com `gap-8`) | — |
 | ☐ | Botões flutuantes não cobrem conteúdo: o fim da página tem espaço inferior extra no celular (`pb-24`) | rodapé |
-| ☐ | Exceção aceita: links **dentro de texto corrido** ou de títulos de notícia (WCAG 2.5.8, exceção "inline") | — |
+| ☐ | Exceção aceita: links **dentro de texto corrido** ou de títulos de postagem (WCAG 2.5.8, exceção "inline") | — |
 
 ### Cores e contraste
 

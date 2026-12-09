@@ -105,29 +105,29 @@
       "trilha": ["/"]
     },
     {
-      "rota": "/noticias",
-      "nome": "Notícias",
-      "title": "Notícias e agenda",
-      "description": "Notícias e agenda do SETEBAN-GO: aulas inaugurais, formaturas e comunicados do Seminário Teológico Batista Nacional de Goiás.",
-      "palavra_chave": "seteban go notícias",
-      "secundarias": ["formatura seminário teológico goiânia", "aula inaugural seteban"],
+      "rota": "/blog",
+      "nome": "Blog",
+      "title": "Blog e agenda",
+      "description": "Blog do SETEBAN-GO: artigos, avisos, eventos, formaturas e a vida acadêmica do Seminário Teológico Batista Nacional de Goiás.",
+      "palavra_chave": "seteban go blog",
+      "secundarias": ["blog teologia goiânia", "formatura seminário teológico goiânia", "aula inaugural seteban"],
       "intencao": "informacional",
       "og_type": "website",
       "jsonld": ["BreadcrumbList"],
       "trilha": ["/"]
     },
     {
-      "rota": "/noticias/[slug]",
-      "nome": "Notícia (modelo)",
+      "rota": "/blog/[slug]",
+      "nome": "Postagem (modelo)",
       "modelo": true,
-      "title": "{título da notícia}",
-      "description": "{resumo da notícia, até 155 caracteres}",
-      "palavra_chave": "{definida por notícia}",
+      "title": "{título da postagem}",
+      "description": "{resumo da postagem, até 155 caracteres}",
+      "palavra_chave": "{definida por postagem}",
       "secundarias": [],
       "intencao": "informacional",
       "og_type": "article",
-      "jsonld": ["BreadcrumbList", "NewsArticle"],
-      "trilha": ["/", "/noticias"]
+      "jsonld": ["BreadcrumbList", "BlogPosting"],
+      "trilha": ["/", "/blog"]
     },
     {
       "rota": "/contato",

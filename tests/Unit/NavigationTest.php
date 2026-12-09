@@ -15,8 +15,8 @@ final class NavigationTest extends TestCase
         $labels = array_column($items, 'label');
         $hrefs = array_column($items, 'href');
 
-        self::assertSame(['Início', 'O Seminário', 'Cursos', 'Matrículas', 'Notícias', 'Contato'], $labels);
-        self::assertSame(['/', '/o-seminario', '/cursos', '/matriculas', '/noticias', '/contato'], $hrefs);
+        self::assertSame(['Início', 'O Seminário', 'Cursos', 'Matrículas', 'Blog', 'Contato'], $labels);
+        self::assertSame(['/', '/o-seminario', '/cursos', '/matriculas', '/blog', '/contato'], $hrefs);
     }
 
     public function testIsActiveMatchesExactAndSubroutesWithoutFalsePositives(): void
@@ -33,7 +33,7 @@ final class NavigationTest extends TestCase
         self::assertTrue(Navigation::isActive('/cursos/bacharel-livre-em-teologia', '/cursos'));
         self::assertFalse(Navigation::isActive('/cursos-livres', '/cursos'));
 
-        self::assertTrue(Navigation::isActive('/noticias/aula-inaugural-2026', '/noticias'));
+        self::assertTrue(Navigation::isActive('/blog/aula-inaugural-2026', '/blog'));
         self::assertFalse(Navigation::isActive('/rota-inexistente', '/contato'));
     }
 }

@@ -32,7 +32,7 @@ final class RouterTest extends TestCase
     {
         $router = new Router();
         $router->get('/cursos', static fn (Request $req): Response => Response::html('cursos'));
-        $router->get('/noticias/{slug}', static fn (Request $req): Response => Response::html('slug:' . $req->param('slug')));
+        $router->get('/blog/{slug}', static fn (Request $req): Response => Response::html('slug:' . $req->param('slug')));
 
         $resolver = static fn (callable|array $handler, Request $req): Response => $handler($req);
 
@@ -40,7 +40,7 @@ final class RouterTest extends TestCase
         self::assertSame(200, $cursos->statusCode);
         self::assertSame('cursos', $cursos->body);
 
-        $news = $router->dispatch(new Request('GET', '/noticias/aula-inaugural-2026'), $resolver);
+        $news = $router->dispatch(new Request('GET', '/blog/aula-inaugural-2026'), $resolver);
         self::assertSame(200, $news->statusCode);
         self::assertSame('slug:aula-inaugural-2026', $news->body);
     }
@@ -48,12 +48,12 @@ final class RouterTest extends TestCase
     public function testRejectsInvalidSlugsAndPathTraversalWith404(): void
     {
         $router = new Router();
-        $router->get('/noticias/{slug}', static fn (Request $req): Response => Response::html('ok'));
+        $router->get('/blog/{slug}', static fn (Request $req): Response => Response::html('ok'));
 
         $resolver = static fn (callable|array $handler, Request $req): Response => $handler($req);
 
-        self::assertSame(404, $router->dispatch(new Request('GET', '/noticias/../../etc/passwd'), $resolver)->statusCode);
-        self::assertSame(404, $router->dispatch(new Request('GET', '/noticias/INVALIDO!'), $resolver)->statusCode);
+        self::assertSame(404, $router->dispatch(new Request('GET', '/blog/../../etc/passwd'), $resolver)->statusCode);
+        self::assertSame(404, $router->dispatch(new Request('GET', '/blog/INVALIDO!'), $resolver)->statusCode);
         self::assertSame(404, $router->dispatch(new Request('GET', '/nao-existe'), $resolver)->statusCode);
     }
 

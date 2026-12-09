@@ -19,7 +19,7 @@ final class Navigation
             ['label' => 'O Seminário', 'href' => '/o-seminario'],
             ['label' => 'Cursos', 'href' => '/cursos'],
             ['label' => 'Matrículas', 'href' => '/matriculas'],
-            ['label' => 'Notícias', 'href' => '/noticias'],
+            ['label' => 'Blog', 'href' => '/blog'],
             ['label' => 'Contato', 'href' => '/contato'],
         ];
     }

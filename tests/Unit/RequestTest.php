@@ -42,7 +42,7 @@ final class RequestTest extends TestCase
 
     public function testWithParamsIsImmutableAndReturnsDefaultWhenMissing(): void
     {
-        $original = new Request('GET', '/noticias/aula-inaugural', ['ref' => 'home']);
+        $original = new Request('GET', '/blog/aula-inaugural', ['ref' => 'home']);
         $withParams = $original->withParams(['slug' => 'aula-inaugural']);
 
         self::assertNull($original->param('slug'));

@@ -538,12 +538,12 @@
     @apply mt-1 block text-small font-medium text-primary-200;
   }
 
-  /* --- Notícias e agenda ----------------------------------------- */
-  .news-card {
+  /* --- Blog e agenda ----------------------------------------- */
+  .post-card {
     @apply flex flex-col overflow-hidden rounded-card border border-neutral-200 bg-white shadow-card transition-shadow hover:shadow-card-hover;
   }
 
-  .news-meta {
+  .post-meta {
     @apply text-caption font-bold uppercase tracking-wider text-accent-600;
   }
 

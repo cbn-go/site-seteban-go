@@ -147,14 +147,14 @@ final class PageController
         return Response::html($html);
     }
 
-    public function newsShow(Request $request): Response
+    public function blogShow(Request $request): Response
     {
         $slug = $request->param('slug', '');
         if ($slug === null || $slug === '') {
             return $this->notFound($request);
         }
 
-        $meta = $this->seo->pageForNewsSlug($slug);
+        $meta = $this->seo->pageForBlogSlug($slug);
         $data = $this->sharedViewData($request->path, $meta);
         $data['slug'] = $slug;
 

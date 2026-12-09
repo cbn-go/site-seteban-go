@@ -217,7 +217,7 @@ Todos têm **alvo de toque ≥ 48 px abaixo de 1024 px** (a partir de `lg`: 44 p
 | `.photo`, `.photo-img`, `.photo-veil`, `.photo-caption` | Foto com degradê de fundo enquanto carrega; véu azul para texto branco sobre foto |
 | `.kpi-bar`, `.kpi`, `.kpi-value`, `.kpi-label` | Painel de números preso à base do banner |
 | `.layer-card`, `.num-outline`, `.play-btn` | Cartão sobreposto a foto, número vazado 01–04, botão de vídeo |
-| `.news-card`, `.news-meta`, `.event-date`, `.event-day`, `.event-month` | Notícias estilo revista e agenda |
+| `.post-card`, `.post-meta`, `.event-date`, `.event-day`, `.event-month` | Blog estilo revista e agenda |
 | `.quote-card`, `.quote-mark`, `.person-chip`, `.avatar` | Depoimento em destaque e seletor por nome |
 | `.faq-item`, `.faq-icon`, `.faq-answer` | Perguntas frequentes com `<details>`/`<summary>` nativo |
 | `.brand-pattern`, `.footer-link` | Grafismo abstrato inspirado no globo (não substitui o logo) e links do rodapé |

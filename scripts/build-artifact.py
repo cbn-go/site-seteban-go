@@ -72,7 +72,7 @@ for f in proto.rglob('*.html'):
     photo_ids |= set(re.findall(r'images\.unsplash\.com/(photo-[0-9a-f-]+)', read(f)))
 
 header = fix_links(read(proto / 'partials' / 'header.html'))
-header = header.replace('href="#" class="nav-link" data-nav="noticias"', 'href="#noticias" class="nav-link" data-nav="noticias"')
+header = header.replace('href="#" class="nav-link" data-nav="blog"', 'href="#blog" class="nav-link" data-nav="blog"')
 footer = fix_links(read(proto / 'partials' / 'footer.html'))
 
 views = []

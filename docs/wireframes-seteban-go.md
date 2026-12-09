@@ -28,7 +28,7 @@ python -m http.server 8080     # na raiz do repositório
 | Matrículas / pré-inscrição | `/matriculas` | `matriculas.html` |
 | Contato | `/contato` | `contato.html` |
 
-Declaração de Fé, Diretoria e Unidades seguem o modelo de **História**: cabeçalho azul com trilha, conteúdo e CTA final. Hoje aparecem resumidas no hub O Seminário, com links “ver mais”. Notícias fica para a fase de conteúdo.
+Declaração de Fé, Diretoria e Unidades seguem o modelo de **História**: cabeçalho azul com trilha, conteúdo e CTA final. Hoje aparecem resumidas no hub O Seminário, com links “ver mais”. O Blog fica para a fase de conteúdo.
 
 ---
 
@@ -55,7 +55,7 @@ Declaração de Fé, Diretoria e Unidades seguem o modelo de **História**: cabe
 | --- | --- | --- | --- |
 | Skip link | “Pular para o conteúdo” → `#conteudo` | `.skip-link` | `partials/header.blade.php` |
 | Barra institucional | WhatsApp, e-mail e horário da secretaria (some no mobile, fica o WhatsApp), Instagram, Facebook e a **pílula de status** “● Inscrições abertas · 2027.1” → pré-inscrição. O texto e o semestre da pílula devem vir de configuração (painel) na Fase 4 | `.utility-bar`, `.status-pill`, `.status-dot` | `partials/header.blade.php` |
-| Header | Logo horizontal, menu Início · O Seminário · Cursos · Matrículas · Notícias · Contato, **Inscreva-se** (vermelho) e **Portal ↗** (botão escuro em pílula → Edumax `https://setebango.edumax.net.br/adm/`, nova aba, aviso para leitor de tela) | `.nav-link`, `.btn-primary`, `.portal-btn` | `partials/header.blade.php` |
+| Header | Logo horizontal, menu Início · O Seminário · Cursos · Matrículas · Blog · Contato, **Inscreva-se** (vermelho) e **Portal ↗** (botão escuro em pílula → Edumax `https://setebango.edumax.net.br/adm/`, nova aba, aviso para leitor de tela) | `.nav-link`, `.btn-primary`, `.portal-btn` | `partials/header.blade.php` |
 | Menu mobile | Até 1023 px: botão “Menu” (`aria-expanded`, Esc fecha e devolve o foco); a partir de 1024 px, menu completo | — | idem |
 | Faixa de foto | Foto larga de alunos com degradê até o azul do rodapé | `.photo-img` | `partials/footer.blade.php` |
 | Rodapé | Logo branca + 2 Tm 2.2; colunas **Institucional** (O Seminário, História, Declaração de Fé, Diretoria e CONAD, Unidades), **Acadêmico** (Bacharel Livre, Grade, Calendário, Portal ↗), **Matrículas** (Como funciona, Pré-inscrição, Documentos, Investimento), **Atendimento** (WhatsApp, e-mail, horário, PIX) | `.footer-link` | `partials/footer.blade.php` |
@@ -69,7 +69,7 @@ Item ativo do menu: `aria-current="page"`, que fica em vermelho e sublinhado. No
 ## 2. Home — `/` (versão aprovada)
 
 **Objetivo:** entender a proposta em menos de 10 s e chegar à inscrição (etapa 1 da jornada). **Personas:** as três.
-**Referências de layout:** Canyon (banner com foto, cartões sobre fotos, notícias estilo revista, rodapé completo) e International School (KPIs presos ao banner, depoimentos em destaque, FAQ, status e Portal no topo). Só a estrutura foi aproveitada; cores e fonte seguem o manual da marca, e o código foi escrito do zero.
+**Referências de layout:** Canyon (banner com foto, cartões sobre fotos, blog estilo revista, rodapé completo) e International School (KPIs presos ao banner, depoimentos em destaque, FAQ, status e Portal no topo). Só a estrutura foi aproveitada; cores e fonte seguem o manual da marca, e o código foi escrito do zero.
 
 | # | Seção | Conteúdo | Componente | CTA |
 | --- | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ Item ativo do menu: `aria-current="page"`, que fica em vermelho e sublinhado. No
 | 2 | KPIs | Painel azul preso à base do banner: 1982 · 5 unidades · 36 disciplinas + Projeto Final · CBN-GO | `.kpi-bar`, `.kpi` | — |
 | 3 | Sobre (cartão sobre foto) | Título centralizado + foto de estudo bíblico com o cartão da missão sobreposto e 4 diferenciais | `.photo`, `.layer-card` | Conheça o seminário |
 | 4 | Formação (cartões numerados) | Texto + 2 eixos (base bíblica, prática ministerial); 4 cartões 01 Palavra · 02 Vida no Espírito · 03 Pregação e ensino · 04 Missão, avançando sobre foto larga de biblioteca com botão de **vídeo institucional (a produzir)** | `.num-outline`, `.play-btn` | Ver grade curricular |
-| 5 | Notícias e agenda (revista) | Notícia de destaque grande, 2 notícias na horizontal, “Próximos eventos” (bloco azul) e “Recentes” | `.news-card`, `.news-meta`, `.event-date` | Continuar lendo / Todas as notícias |
+| 5 | Blog e agenda (revista) | Postagem de destaque grande, 2 postagens na horizontal, “Próximos eventos” (bloco azul) e “Recentes” | `.post-card`, `.post-meta`, `.event-date` | Continuar lendo / Todas as postagens |
 | 6 | Unidades | Lista das 5 unidades com dias de aula + mapa (a produzir) | lista com links | → O Seminário › Unidades |
 | 7 | Depoimentos em destaque | Um depoimento grande por vez, selo de aspas, setas e nomes em pílulas (sem troca automática) | `.quote-card`, `.person-chip`, `.carousel` com `data-autoplay="false"` | — |
 | 8 | Perguntas frequentes | 6 perguntas: precisa ser pastor? · dias e horários · onde ficam as unidades · reconhecimento do MEC (**texto a validar com a coordenação**) · quanto custa (**a confirmar**) · como se inscrever | `details.faq-item` nativo | Falar com a secretaria (WhatsApp) |
@@ -87,7 +87,7 @@ Item ativo do menu: `aria-current="page"`, que fica em vermelho e sublinhado. No
 mobile:  [Barra: WhatsApp · ● Inscrições abertas]  [Header: logo · Menu]
          [Banner: tag · título · frase · 2 CTAs · controles]
          [KPIs 2×2] [Sobre: foto → cartão] [Formação: texto → cartões 2×2 → foto/vídeo]
-         [Notícias 1 col → eventos → recentes] [Unidades] [Depoimento + nomes]
+         [Blog 1 col → eventos → recentes] [Unidades] [Depoimento + nomes]
          [FAQ] [Chamada final] [Faixa de foto] [Rodapé em colunas empilhadas]
 ```
 
@@ -151,7 +151,7 @@ A grade está **agrupada 6 por semestre só para o protótipo**, na ordem do lev
 | 4 | Linha do tempo | 8 marcos de 1967 a 2027 | `ol.timeline` |
 | 5 | CTA final | “Faça parte desta história” | **Quero estudar teologia** / Falar com a secretaria |
 
-Eventos operacionais do levantamento (eleições do CONAD, aulas inaugurais) ficam fora da linha do tempo institucional e vão para Notícias.
+Eventos operacionais do levantamento (eleições do CONAD, aulas inaugurais) ficam fora da linha do tempo institucional e vão para o Blog.
 
 ---
 
@@ -196,7 +196,7 @@ Eventos operacionais do levantamento (eleições do CONAD, aulas inaugurais) fic
 | Lista oficial de documentos para matrícula | Matrículas §3 | Secretaria | #10 |
 | Vídeo institucional | Home §4 (botão de vídeo) | Comunicação | — |
 | Validação das respostas do FAQ (reconhecimento MEC, valores) | Home §8 | Coordenação pedagógica / secretaria | #10 |
-| Textos das notícias e datas da agenda 2027 | Home §1 e §5 | Secretaria / comunicação | #10 |
+| Textos das postagens do blog e datas da agenda 2027 | Home §1 e §5 | Secretaria / comunicação | #10 |
 | Contatos e horários de Anápolis e Rio Verde | Home §4, O Seminário §6, Contato §3 | Diretores das extensões | #2 / #10 |
 | Texto completo da Declaração de Fé e da Diretoria/CONAD | Subpáginas | Já no levantamento; falta a redação | #10 |
 

@@ -51,7 +51,7 @@ python -I scripts/check-content.py   # valida (sai com código 1 se algo falhar)
 | `/cursos` | curso de teologia em goiás | curso de teologia batista · seminário teológico cursos | comercial |
 | `/cursos/bacharel-livre-em-teologia` | curso de teologia batista nacional goiânia | bacharel livre em teologia · curso de teologia à noite goiânia · grade curso de teologia | comercial / transacional |
 | `/matriculas` | matrícula curso de teologia goiânia | inscrição seminário teológico · como estudar teologia em goiás | transacional |
-| `/noticias` | seteban go notícias | formatura seminário teológico goiânia · aula inaugural seteban | informacional |
+| `/blog` | seteban go blog | blog teologia goiânia · formatura seminário teológico goiânia · aula inaugural seteban | informacional |
 | `/contato` | seteban go contato | seminário teológico goiânia telefone · seteban go endereço | navegacional / local |
 
 ### Termo sensível: "faculdade"
@@ -75,8 +75,8 @@ Título no formato **"{Página} \| SETEBAN-GO"** (≤ 60 caracteres) e descriç�
 | `/cursos` | Cursos de Teologia \| SETEBAN-GO (31) | Cursos do SETEBAN-GO: Bacharel Livre em Teologia, com 36 disciplinas e Projeto Final e aulas presenciais em Goiânia, Anápolis e Rio Verde. (138) | curso de teologia em goiás |
 | `/cursos/bacharel-livre-em-teologia` | Bacharel Livre em Teologia \| SETEBAN-GO (39) | Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais em Goiânia, Anápolis e Rio Verde. (129) | curso de teologia batista nacional goiânia |
 | `/matriculas` | Matrículas e pré-inscrição \| SETEBAN-GO (39) | Faça a pré-inscrição no Bacharel Livre em Teologia do SETEBAN-GO. A secretaria orienta sobre documentos, investimento e a unidade mais perto de você. (149) | matrícula curso de teologia goiânia |
-| `/noticias` | Notícias e agenda \| SETEBAN-GO (30) | Notícias e agenda do SETEBAN-GO: aulas inaugurais, formaturas e comunicados do Seminário Teológico Batista Nacional de Goiás. (125) | seteban go notícias |
-| `/noticias/[slug]` | {título da notícia} \| SETEBAN-GO | {resumo da notícia, até 155 caracteres}; `og:type` = `article` e JSON-LD `NewsArticle` | definida por notícia |
+| `/blog` | Blog e agenda \| SETEBAN-GO (26) | Blog do SETEBAN-GO: artigos, avisos, eventos, formaturas e a vida acadêmica do Seminário Teológico Batista Nacional de Goiás. (125) | seteban go blog |
+| `/blog/[slug]` | {título da postagem} \| SETEBAN-GO | {resumo da postagem, até 155 caracteres}; `og:type` = `article` e JSON-LD `BlogPosting` | definida por postagem |
 | `/contato` | Contato e localização \| SETEBAN-GO (34) | Fale com o SETEBAN-GO: WhatsApp (62) 98163-1570, e-mail da secretaria e endereço da sede na Av. Independência, 4565, Setor Central, Goiânia. (140) | seteban go contato |
 
 Páginas utilitárias (Política de Privacidade, LGPD) levam `<meta name="robots" content="noindex, follow">`.
@@ -90,10 +90,10 @@ Toda página imprime, com os valores da tabela acima:
 | Tag | Valor |
 | --- | --- |
 | `og:locale` | `pt_BR` |
-| `og:type` | `website`, ou `article` em História, Declaração de Fé e notícias |
+| `og:type` | `website`, ou `article` em História, Declaração de Fé e postagens do blog |
 | `og:site_name` | `SETEBAN-GO` |
 | `og:title`, `og:description`, `og:url` | Título completo, descrição e URL canônica da página |
-| `og:image` | `https://seteban.cbngo.org.br/brand/share/seteban-go-share.png` (padrão). Notícias usam a capa da notícia em 1200×630 |
+| `og:image` | `https://seteban.cbngo.org.br/brand/share/seteban-go-share.png` (padrão). Postagens do blog usam a capa da postagem em 1200×630 |
 | `og:image:width` / `og:image:height` | `1200` / `630`, só para a imagem padrão |
 | `og:image:alt` | "SETEBAN-GO — Teologia ao seu alcance. Bacharel Livre em Teologia em Goiânia, Anápolis e Rio Verde." |
 | `twitter:card` | `summary_large_image` |
@@ -122,7 +122,7 @@ Gerados por `scripts/build-seo.py` a partir de `content/dados/`. Nenhum dado des
 | `/o-seminario/unidades` e `/contato` | `BreadcrumbList` + `EducationalOrganization` |
 | `/cursos/bacharel-livre-em-teologia` | `BreadcrumbList` + `Course` |
 | Demais páginas | `BreadcrumbList` |
-| `/noticias/[slug]` | `BreadcrumbList` + `NewsArticle` (Fase 4, com dados de cada notícia) |
+| `/blog/[slug]` | `BreadcrumbList` + `BlogPosting` (Fase 4, com dados de cada postagem) |
 
 **`EducationalOrganization`** (`jsonld/organizacao.json`):
 - nome oficial e nomes alternativos (SETEBAN-GO, STBN-GO);
@@ -143,7 +143,8 @@ Gerados por `scripts/build-seo.py` a partir de `content/dados/`. Nenhum dado des
 
 ## 6. sitemap.xml e robots.txt (Fase 4)
 
-- `sitemap.xml` gerado pela aplicação com as rotas de `paginas.json` (menos o modelo `/noticias/[slug]`), mais uma entrada por notícia publicada, com `<lastmod>` da última alteração.
+- `sitemap.xml` gerado pela aplicação com as rotas de `paginas.json` (menos o modelo `/blog/[slug]`), mais uma entrada por postagem publicada, com `<lastmod>` da última alteração.
+- A antiga seção `/noticias` virou `/blog` (#34). `/noticias` e `/noticias/{slug}` respondem **301** para `/blog` e `/blog/{slug}`, preservando links já compartilhados; nenhuma URL `/noticias` entra no sitemap.
 - `robots.txt`:
 
 ```

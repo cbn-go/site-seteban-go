@@ -118,7 +118,7 @@ final class SeoRepository
     }
 
     /** @return array<string, mixed> */
-    public function pageForNewsSlug(string $slug): array
+    public function pageForBlogSlug(string $slug): array
     {
         $site = $this->siteConfig();
         $siteName = (string) ($site['site_name'] ?? 'SETEBAN-GO');
@@ -129,12 +129,12 @@ final class SeoRepository
         $img = $site['imagem_compartilhamento'] ?? [];
 
         return [
-            'rota' => '/noticias/' . $slug,
+            'rota' => '/blog/' . $slug,
             'nome' => $readableTitle,
             'title' => $readableTitle,
             'full_title' => $fullTitle,
-            'description' => "Notícia publicada pelo {$siteName}: {$readableTitle}.",
-            'canonical' => $baseUrl . '/noticias/' . $slug,
+            'description' => "Publicado no blog do {$siteName}: {$readableTitle}.",
+            'canonical' => $baseUrl . '/blog/' . $slug,
             'og_type' => 'article',
             'og_image' => $baseUrl . (string) ($img['url'] ?? '/brand/share/seteban-go-share.png'),
             'og_image_alt' => (string) ($img['alt'] ?? $siteName),

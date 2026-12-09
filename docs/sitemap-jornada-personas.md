@@ -33,7 +33,7 @@ flowchart TB
   HOME["/"] --> QUEM["/o-seminario"]
   HOME --> CURSOS["/cursos"]
   HOME --> MAT["/matriculas"]
-  HOME --> NOT["/noticias"]
+  HOME --> BLOG["/blog"]
   HOME --> CONT["/contato"]
 
   QUEM --> HIST["/o-seminario/historia"]
@@ -76,8 +76,8 @@ flowchart TB
 | `/cursos` | Cursos (hub) | Entrada única para a oferta publicada |
 | `/cursos/bacharel-livre-em-teologia` | Bacharel Livre em Teologia | Grade, horários por unidade, CTA matrícula |
 | `/matriculas` | Matrículas / processo seletivo | Prazos, investimento, documentos, formulário |
-| `/noticias` | Notícias e eventos | Comunicados, aulas inaugurais, formaturas |
-| `/noticias/[slug]` | Post | Conteúdo individual |
+| `/blog` | Blog e agenda | Artigos, avisos, aulas inaugurais, formaturas e eventos |
+| `/blog/[slug]` | Postagem | Conteúdo individual |
 | `/contato` | Contato e localização | Formulário, mapas, WhatsApp, redes, PIX |
 
 **Páginas utilitárias (rodapé, não no menu principal):** Política de Privacidade, Aviso Legal / LGPD (formulário), Downloads (estatuto/manual CBN — links externos).
@@ -86,7 +86,7 @@ flowchart TB
 
 **Barra utilitária (acima do header):** Portal do aluno e professor ↗ (externo: [Edumax](https://setebango.edumax.net.br/adm/), abre em nova aba)
 
-**Header (primário):** Início · O Seminário · Cursos · Matrículas · Notícias · Contato · **[Inscreva-se]**
+**Header (primário):** Início · O Seminário · Cursos · Matrículas · Blog · Contato · **[Inscreva-se]**
 
 **Footer:** Portal do aluno e professor ↗ · Unidades (resumo) · WhatsApp · Instagram · Facebook · CNPJ · Mantenedora CBN-GO · PIX (taxas)
 
@@ -154,7 +154,7 @@ flowchart LR
 
 | Etapa | Página(s) | Ação do usuário | Sucesso |
 | --- | --- | --- | --- |
-| 1. Descoberta | Home, Notícias, Instagram | Entende a proposta em &lt; 10 s | CTA visível sem scroll excessivo no mobile |
+| 1. Descoberta | Home, Blog, Instagram | Entende a proposta em &lt; 10 s | CTA visível sem scroll excessivo no mobile |
 | 2. Confiança | História, Fé, Diretoria | Confirma identidade CBN / SETEBAN-GO | Tempo na página + clique para Cursos |
 | 3. Oferta | Bacharel Livre | Vê grade e horários do polo | Clique “Inscreva-se” ou “WhatsApp” |
 | 4. Decisão | Matrículas | Envia formulário ou inicia conversa | Lead capturado |
@@ -175,7 +175,7 @@ flowchart LR
 | Cursos (hub) | Bacharel Livre | WhatsApp | Uma oferta no MVP |
 | Bacharel Livre | Inscreva-se | Ver unidades / horários | Grade completa visível |
 | Matrículas | Enviar inscrição (form) | WhatsApp | PIX CNPJ 86.919.412/0001-45 |
-| Notícias | Inscrições abertas (quando aplicável) | Ler mais | Posts de aula inaugural / formatura |
+| Blog | Inscrições abertas (quando aplicável) | Ler mais | Postagens de aula inaugural / formatura |
 | Contato | Enviar mensagem | WhatsApp + mapas | Instagram / Facebook no rodapé da seção |
 
 **Microcopy sugerida (primário):** “Inscreva-se” / “Quero me matricular”  
