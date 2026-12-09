@@ -61,13 +61,20 @@
                 <p class="eyebrow">Pioneiros</p>
                 <h3 class="feature-title">Quem abriu o caminho</h3>
                 <ul class="mt-4 space-y-4 text-small text-neutral-600">
-                    <li>
-                        <strong class="block text-primary-900">Pr. Marcelino Cardoso</strong>
-                        Dirigiu o seminário nos dez primeiros anos, muitas vezes sem recursos ou apoio institucional pleno.
+                    <li class="flex gap-4">
+                        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary-100 text-body font-bold text-primary-800" aria-hidden="true">MC</span>
+                        <div class="min-w-0">
+                            <strong class="block text-primary-900">Pr. Marcelino Cardoso</strong>
+                            Dirigiu o seminário nos dez primeiros anos, muitas vezes sem recursos ou apoio institucional pleno.
+                        </div>
                     </li>
-                    <li>
-                        <strong class="block text-primary-900">Pr. Eduardo Shiloah Vasconcelos</strong>
-                        Apoiador e incentivador da obra; doava o que recebia pelas aulas para ajudar seminaristas sem condições financeiras.
+                    <li class="flex gap-4">
+                        <img src="/img/fotos/pr-eduardo-shiloah-vasconcelos.jpg" alt="Retrato do Pr. Eduardo Shiloah Vasconcelos"
+                             width="360" height="360" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async">
+                        <div class="min-w-0">
+                            <strong class="block text-primary-900">Pr. Eduardo Shiloah Vasconcelos</strong>
+                            Apoiador e incentivador da obra; doava o que recebia pelas aulas para ajudar seminaristas sem condições financeiras.
+                        </div>
                     </li>
                 </ul>
             </div>

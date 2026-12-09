@@ -31,6 +31,11 @@
             @endphp
             <article id="unidade-{{ $unit['slug'] }}" class="feature flex flex-col justify-between gap-5">
                 <div class="space-y-3">
+                    @if(!empty($unit['foto']['src']))
+                        <img src="{{ $unit['foto']['src'] }}" alt="{{ $unit['foto']['alt'] ?? '' }}"
+                             width="{{ $unit['foto']['largura'] ?? '' }}" height="{{ $unit['foto']['altura'] ?? '' }}"
+                             class="mb-2 aspect-[4/3] w-full rounded-card object-cover" loading="lazy" decoding="async">
+                    @endif
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="badge-unidade">{{ $unit['tipo'] === 'sede' ? 'Sede' : 'Extensão' }}</span>
                         <span class="badge-presencial">{{ $unit['cidade'] }}/{{ $unit['uf'] }}</span>

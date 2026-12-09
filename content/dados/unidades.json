@@ -7,6 +7,12 @@
       "nome": "Sede — Goiânia",
       "tipo": "sede",
       "igreja": "IV Igreja Batista em Goiânia",
+      "foto": {
+        "src": "/img/fotos/sede-fachada-iv-igreja-batista.jpg",
+        "alt": "Fachada da IV Igreja Batista em Goiânia, onde funciona a sede do SETEBAN-GO",
+        "largura": 688,
+        "altura": 560
+      },
       "endereco": "Av. Independência, nº 4565",
       "bairro": "Setor Central",
       "cidade": "Goiânia",

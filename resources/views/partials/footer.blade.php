@@ -92,10 +92,6 @@
     </div>
 
     <div class="relative border-t-4 border-accent-500 bg-primary-950">
-        <span class="absolute left-1/2 top-0 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-accent-500 bg-white shadow-card" aria-hidden="true">
-            <img src="/brand/simbolo.svg" alt="" class="h-6 w-auto" width="48" height="19">
-        </span>
-
         <div class="container flex flex-col items-center gap-4 pb-24 pt-12 text-caption md:flex-row md:justify-between md:pb-5">
             <p class="text-center md:text-left">
                 © {{ date('Y') }} SETEBAN-GO · Seminário Teológico Batista Nacional de Goiás · Mantenedora:
