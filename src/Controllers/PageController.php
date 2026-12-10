@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Seteban\Controllers;
 
 use Seteban\Config\Config;
+use Seteban\Content\Blog\BlogRepository;
 use Seteban\Content\CourseRepository;
 use Seteban\Content\MarkdownDocumentRepository;
 use Seteban\Content\SeoRepository;
@@ -23,6 +24,7 @@ final class PageController
         private readonly CourseRepository $courses,
         private readonly MarkdownDocumentRepository $docs,
         private readonly Config $config,
+        private readonly BlogRepository $blog,
     ) {
     }
 
@@ -35,6 +37,7 @@ final class PageController
         $data = $this->sharedViewData($request->path, $meta);
         $data['units'] = $allUnits;
         $data['featuredCourse'] = $featuredCourse;
+        $data['homePosts'] = $this->blog->forHome(3);
 
         return Response::html($this->view->render('pages.home', $data));
     }
@@ -138,31 +141,6 @@ final class PageController
         return Response::html($this->view->render('pages.cursos.show', $data));
     }
 
-    public function placeholder(Request $request): Response
-    {
-        $meta = $this->seo->pageForRoute($request->path) ?? $this->fallbackMeta($request->path, 'Página');
-
-        $html = $this->view->render('pages.placeholder', $this->sharedViewData($request->path, $meta));
-
-        return Response::html($html);
-    }
-
-    public function blogShow(Request $request): Response
-    {
-        $slug = $request->param('slug', '');
-        if ($slug === null || $slug === '') {
-            return $this->notFound($request);
-        }
-
-        $meta = $this->seo->pageForBlogSlug($slug);
-        $data = $this->sharedViewData($request->path, $meta);
-        $data['slug'] = $slug;
-
-        $html = $this->view->render('pages.placeholder', $data);
-
-        return Response::html($html);
-    }
-
     public function notFound(Request $request): Response
     {
         $meta = $this->fallbackMeta($request->path, 'Página não encontrada', 'noindex, follow');
@@ -234,7 +212,7 @@ final class PageController
      * @param array<string, mixed> $meta
      * @return array<string, mixed>
      */
-    private function sharedViewData(string $navPath, array $meta, bool $includeJsonLd = true): array
+    public function sharedViewData(string $navPath, array $meta, bool $includeJsonLd = true): array
     {
         $site = $this->seo->siteConfig();
 
@@ -251,7 +229,7 @@ final class PageController
     }
 
     /** @return array<string, mixed> */
-    private function fallbackMeta(string $route, string $title, string $robots = 'index, follow'): array
+    public function fallbackMeta(string $route, string $title, string $robots = 'index, follow'): array
     {
         $site = $this->seo->siteConfig();
         $siteName = (string) ($site['site_name'] ?? 'SETEBAN-GO');

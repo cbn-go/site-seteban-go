@@ -8,6 +8,8 @@ use Dotenv\Dotenv;
 use PDO;
 use RuntimeException;
 use Seteban\Config\Config;
+use Seteban\Content\Blog\BlogRepository;
+use Seteban\Content\Blog\PreviewSigner;
 use Seteban\Content\CourseRepository;
 use Seteban\Content\MarkdownDocumentRepository;
 use Seteban\Content\SeoRepository;
@@ -17,6 +19,7 @@ use Seteban\Content\Source\ContentSourceLogger;
 use Seteban\Content\Source\DatabaseContentReader;
 use Seteban\Content\Source\FileContentSource;
 use Seteban\Content\UnitRepository;
+use Seteban\Controllers\BlogController;
 use Seteban\Controllers\ContactController;
 use Seteban\Controllers\EnrollmentController;
 use Seteban\Controllers\PageController;
@@ -47,6 +50,7 @@ final class Application
     private UnitRepository $units;
     private CourseRepository $courses;
     private MarkdownDocumentRepository $docs;
+    private BlogRepository $blog;
     private SessionStoreInterface $session;
     private CsrfToken $csrf;
     private MailerInterface $mailer;
@@ -76,6 +80,7 @@ final class Application
         $this->units = new UnitRepository($this->basePath, $content);
         $this->courses = new CourseRepository($this->basePath, $content);
         $this->docs = new MarkdownDocumentRepository($this->basePath);
+        $this->blog = new BlogRepository($content);
         $this->session = $session ?? new NativeSessionStore();
         $this->csrf = new CsrfToken($this->session);
         $this->mailer = $mailer ?? $this->createDefaultMailer();
@@ -175,7 +180,14 @@ final class Application
     private function makeController(string $class): object
     {
         return match ($class) {
-            PageController::class => new PageController($this->view, $this->seo, $this->units, $this->courses, $this->docs, $this->config),
+            PageController::class => $this->pageController(),
+            BlogController::class => new BlogController(
+                $this->view,
+                $this->seo,
+                $this->blog,
+                $this->pageController(),
+                new PreviewSigner((string) $this->config->get('database.blog_preview_secret', '')),
+            ),
             EnrollmentController::class => new EnrollmentController(
                 $this->view,
                 $this->seo,
@@ -189,9 +201,14 @@ final class Application
                 $this->enrollmentLogger,
             ),
             ContactController::class => new ContactController($this->view, $this->seo, $this->units, $this->config, $this->session, $this->csrf, $this->mailer),
-            SystemController::class => new SystemController($this->config, $this->seo),
+            SystemController::class => new SystemController($this->config, $this->seo, $this->courses, $this->blog),
             default => throw new RuntimeException("Controller não registrado: {$class}"),
         };
+    }
+
+    private function pageController(): PageController
+    {
+        return new PageController($this->view, $this->seo, $this->units, $this->courses, $this->docs, $this->config, $this->blog);
     }
 
     private function applyEnvironmentHeaders(Response $response): Response

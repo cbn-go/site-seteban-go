@@ -125,6 +125,44 @@ final class CachedDatabaseContentSourceTest extends TestCase
         self::assertFileDoesNotExist($this->cacheFile);
     }
 
+    public function testBlogComesFromCacheAndPreviewReadsDatabaseDirectly(): void
+    {
+        $pdo = PanelContentDatabase::create();
+        $this->source(fn (): PDO => $pdo)->units();
+
+        $this->connections = 0;
+        $source = $this->source(fn (): PDO => $pdo);
+        self::assertContains('aula-inaugural-2027', array_column($source->blog()['posts'], 'slug'));
+        self::assertSame(0, $this->connections, 'Blog vem do cache quente');
+
+        self::assertSame('rascunho', $source->blogPreview(4)['status']);
+        self::assertSame(1, $this->connections, 'A prévia consulta o banco');
+    }
+
+    public function testPreviewWithDatabaseDownReturnsNullAndLogs(): void
+    {
+        $source = $this->source(fn (): PDO => throw new PDOException('Connection refused'));
+
+        self::assertNull($source->blogPreview(4));
+        self::assertStringContainsString('Pré-visualização do blog indisponível', (string) file_get_contents($this->logFile));
+    }
+
+    public function testCacheWrittenBeforeTheBlogIsDiscarded(): void
+    {
+        $pdo = PanelContentDatabase::create();
+        $this->source(fn (): PDO => $pdo)->units();
+
+        // Simula o cache da #35, sem a chave "blog", ainda dentro do TTL.
+        $cache = json_decode((string) file_get_contents($this->cacheFile), true);
+        unset($cache['dados']['blog']);
+        file_put_contents($this->cacheFile, json_encode($cache));
+
+        $this->connections = 0;
+        $source = $this->source(fn (): PDO => $pdo);
+        self::assertNotSame([], $source->blog()['posts']);
+        self::assertSame(1, $this->connections);
+    }
+
     /** @param \Closure(): PDO $factory */
     private function source(\Closure $factory): CachedDatabaseContentSource
     {

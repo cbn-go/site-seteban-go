@@ -228,6 +228,26 @@
     </div>
 </section>
 
+<!-- Do blog (#36): destaques do painel ou as mais recentes; some quando não há postagens -->
+@if(!empty($homePosts))
+<section class="section" aria-labelledby="do-blog">
+    <div class="container">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="eyebrow">Blog e agenda</p>
+                <h2 id="do-blog" class="mt-2">Do blog</h2>
+            </div>
+            <a href="/blog" class="link-action">Ver todas as postagens&nbsp;→</a>
+        </div>
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach($homePosts as $post)
+                <li>@include('partials.post-card', ['post' => $post, 'headingLevel' => 3])</li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+@endif
+
 <!-- 6. Perguntas frequentes -->
 <section class="section-alt" id="faq">
     <div class="container grid gap-10 lg:grid-cols-12">

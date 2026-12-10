@@ -31,6 +31,8 @@ return [
     // Conteúdo editado no painel da CBN-GO (#35): `files` (JSON do repositório) ou `database`.
     'content_source' => strtolower((string) $env('CONTENT_SOURCE', 'files')),
     'content_cache_ttl' => (int) $env('CONTENT_CACHE_TTL', '300'),
+    // Segredo dos links de pré-visualização do blog (#36); igual ao SETEBAN_PREVIEW_SECRET do painel.
+    'blog_preview_secret' => (string) $env('SETEBAN_PREVIEW_SECRET', ''),
     'content_media_url' => rtrim((string) $env('CONTENT_MEDIA_URL', 'https://painel.cbngo.org.br/storage/seteban'), '/'),
 
     // Usuário só SELECT nas tabelas de conteúdo (seteban_site_leitura), separado do usuário das inscrições.

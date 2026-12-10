@@ -130,6 +130,19 @@
       "trilha": ["/", "/blog"]
     },
     {
+      "rota": "/blog/categoria/[slug]",
+      "nome": "Categoria do blog (modelo)",
+      "modelo": true,
+      "title": "{categoria} | Blog e agenda",
+      "description": "Postagens de {categoria} no blog do SETEBAN-GO: avisos, eventos, artigos e a vida acadêmica do seminário.",
+      "palavra_chave": "{categoria} seteban go",
+      "secundarias": [],
+      "intencao": "informacional",
+      "og_type": "website",
+      "jsonld": ["BreadcrumbList"],
+      "trilha": ["/", "/blog"]
+    },
+    {
       "rota": "/contato",
       "nome": "Contato",
       "title": "Contato e localização",

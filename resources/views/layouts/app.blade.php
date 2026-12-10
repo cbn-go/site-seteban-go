@@ -24,10 +24,28 @@
     @endif
     @if(!empty($meta['og_image']))
     <meta property="og:image" content="{{ $meta['og_image'] }}">
-    <meta property="og:image:width" content="{{ $meta['og_image_width'] ?? 1200 }}">
-    <meta property="og:image:height" content="{{ $meta['og_image_height'] ?? 630 }}">
+    @if(!empty($meta['og_image_width']) && !empty($meta['og_image_height']))
+    <meta property="og:image:width" content="{{ $meta['og_image_width'] }}">
+    <meta property="og:image:height" content="{{ $meta['og_image_height'] }}">
+    @endif
     <meta property="og:image:alt" content="{{ $meta['og_image_alt'] ?? 'SETEBAN-GO' }}">
     @endif
+    @if(!empty($meta['article_published_time']))
+    <meta property="article:published_time" content="{{ $meta['article_published_time'] }}">
+    @endif
+    @if(!empty($meta['article_modified_time']))
+    <meta property="article:modified_time" content="{{ $meta['article_modified_time'] }}">
+    @endif
+    @if(!empty($meta['article_section']))
+    <meta property="article:section" content="{{ $meta['article_section'] }}">
+    @endif
+    @if(!empty($meta['prev_url']))
+    <link rel="prev" href="{{ $meta['prev_url'] }}">
+    @endif
+    @if(!empty($meta['next_url']))
+    <link rel="next" href="{{ $meta['next_url'] }}">
+    @endif
+    <link rel="alternate" type="application/rss+xml" title="Blog do {{ $meta['site_name'] ?? 'SETEBAN-GO' }}" href="/blog/feed.xml">
 
     <meta name="twitter:card" content="{{ $meta['twitter_card'] ?? 'summary_large_image' }}">
     <meta name="twitter:title" content="@yield('title', $meta['full_title'] ?? 'SETEBAN-GO')">

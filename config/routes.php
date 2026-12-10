@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Seteban\Controllers\BlogController;
 use Seteban\Controllers\ContactController;
 use Seteban\Controllers\EnrollmentController;
 use Seteban\Controllers\PageController;
@@ -14,6 +15,7 @@ return static function (Router $router): void {
     // Rotas operacionais
     $router->get('/health', [SystemController::class, 'health']);
     $router->get('/robots.txt', [SystemController::class, 'robots']);
+    $router->get('/sitemap.xml', [SystemController::class, 'sitemap']);
 
     // Rotas canônicas do sitemap (#3) e SEO (#12)
     $router->get('/', [PageController::class, 'home']);
@@ -30,8 +32,11 @@ return static function (Router $router): void {
     $router->get('/matriculas', [EnrollmentController::class, 'show']);
     $router->post('/matriculas', [EnrollmentController::class, 'submit']);
 
-    $router->get('/blog', [PageController::class, 'placeholder']);
-    $router->get('/blog/{slug}', [PageController::class, 'blogShow']);
+    // Blog lido do painel (#36). As rotas literais vêm antes de /blog/{slug}.
+    $router->get('/blog', [BlogController::class, 'index']);
+    $router->get('/blog/feed.xml', [BlogController::class, 'feed']);
+    $router->get('/blog/categoria/{slug}', [BlogController::class, 'category']);
+    $router->get('/blog/{slug}', [BlogController::class, 'show']);
 
     $router->get('/contato', [ContactController::class, 'show']);
     $router->post('/contato', [ContactController::class, 'submit']);

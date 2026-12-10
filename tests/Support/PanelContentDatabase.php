@@ -7,7 +7,7 @@ namespace Tests\Support;
 use PDO;
 
 /**
- * Esquema mínimo das tabelas de conteúdo do painel (portal-cbngo-admin #145–#150)
+ * Esquema mínimo das tabelas de conteúdo do painel (portal-cbngo-admin #145–#151)
  * em SQLite, com dados de exemplo, para testar a leitura do site sem MySQL.
  */
 final class PanelContentDatabase
@@ -46,6 +46,14 @@ final class PanelContentDatabase
             email_inscricoes TEXT, email_contato TEXT, horario_atendimento TEXT,
             instagram_url TEXT, facebook_url TEXT, youtube_url TEXT, portal_aluno_url TEXT)');
 
+        $pdo->exec('CREATE TABLE seteban_categorias_blog (id INTEGER PRIMARY KEY, nome TEXT, slug TEXT, ordem INTEGER)');
+        $pdo->exec('CREATE TABLE seteban_posts (
+            id INTEGER PRIMARY KEY, categoria_id INTEGER, titulo TEXT, slug TEXT, resumo TEXT, corpo TEXT,
+            capa_caminho TEXT, capa_original TEXT, capa_alt TEXT, capa_largura INTEGER, capa_altura INTEGER,
+            autor_nome TEXT, status TEXT, publicado_em TEXT, primeira_publicacao_em TEXT,
+            seo_titulo TEXT, seo_descricao TEXT, destaque_home INTEGER, created_at TEXT, updated_at TEXT)');
+        $pdo->exec('CREATE TABLE seteban_posts_redirecionamentos (id INTEGER PRIMARY KEY, post_id INTEGER, slug_antigo TEXT, created_at TEXT)');
+
         $pdo->exec('INSERT INTO seteban_conteudo_versao (id, versao) VALUES (1, 7)');
 
         $unit = $pdo->prepare('INSERT INTO seteban_unidades
@@ -81,6 +89,41 @@ final class PanelContentDatabase
 
         $pdo->exec("INSERT INTO seteban_contato VALUES (1, '+5562999998888', '(62) 3333-4444', 'secretaria@painel.org', 'inscricoes@painel.org', 'contato@painel.org', 'Seg a qui, 19h–22h', 'https://www.instagram.com/painel', 'https://www.facebook.com/painel', 'https://www.youtube.com/@painel', 'https://portal.exemplo.org/')");
 
+        self::seedBlog($pdo);
+
         return $pdo;
+    }
+
+    /**
+     * Postagens de exemplo: 2 publicadas, 1 agendada já vencida (visível), 1 agendada
+     * para o futuro e 1 rascunho (ambas invisíveis), mais slugs antigos.
+     */
+    private static function seedBlog(PDO $pdo): void
+    {
+        $category = $pdo->prepare('INSERT INTO seteban_categorias_blog (id, nome, slug, ordem) VALUES (?, ?, ?, ?)');
+        $category->execute([1, 'Avisos', 'avisos', 1]);
+        $category->execute([2, 'Eventos', 'eventos', 2]);
+        $category->execute([3, 'Artigos', 'artigos', 3]);
+        $category->execute([4, 'Formaturas', 'formaturas', 4]);
+
+        $post = $pdo->prepare('INSERT INTO seteban_posts
+            (id, categoria_id, titulo, slug, resumo, corpo, capa_caminho, capa_alt, capa_largura, capa_altura,
+             autor_nome, status, publicado_em, seo_titulo, seo_descricao, destaque_home, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $post->execute([1, 2, 'Aula inaugural de 2027', 'aula-inaugural-2027', 'A aula inaugural abre o ano letivo na sede.',
+            '<h1>Programação</h1><p>Culto às 19h30.<script>alert(1)</script></p><p><a href="javascript:alert(1)" onclick="x()">link</a></p>',
+            'blog/aula-inaugural.webp', 'Alunos no auditório da sede', 1600, 900,
+            'Pr. Lucas', 'publicado', '2026-11-20 10:00:00', null, null, 0, '2026-11-21 08:30:00']);
+        $post->execute([2, 4, 'Formatura da turma 2026', 'formatura-2026', null,
+            '<p>A cerimônia de formatura reuniu alunos, famílias e igrejas de todo o estado de Goiás.</p>',
+            null, null, null, null, 'Secretaria', 'agendado', '2026-12-01 19:00:00', null, null, 1, '2026-11-30 12:00:00']);
+        $post->execute([3, 2, 'Retiro de 2099', 'retiro-2099', 'Ainda não.', '<p>Futuro.</p>',
+            null, null, null, null, 'Secretaria', 'agendado', '2099-01-01 08:00:00', null, null, 1, '2026-12-01 12:00:00']);
+        $post->execute([4, 1, 'Rascunho secreto', 'rascunho-secreto', 'Não publicar.', '<p>Rascunho.</p>',
+            null, null, null, null, 'Secretaria', 'rascunho', null, null, null, 0, '2026-12-02 12:00:00']);
+        $post->execute([5, 1, 'Boas-vindas aos novos alunos', 'boas-vindas', 'Recado da direção.', '<p>Sejam bem-vindos!</p>',
+            null, null, null, null, 'Pr. Lucas', 'publicado', '2026-10-01 09:00:00', 'Boas-vindas 2026', 'Mensagem da direção aos novos alunos do SETEBAN-GO.', 0, '2026-10-01 09:00:00']);
+
+        $pdo->exec("INSERT INTO seteban_posts_redirecionamentos (post_id, slug_antigo) VALUES (1, 'aula-inaugural'), (4, 'rascunho-antigo')");
     }
 }

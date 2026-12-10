@@ -107,4 +107,37 @@ final class ContentFormat
 
         return mb_strtoupper(mb_substr($label, 0, 1)) . mb_substr($label, 1);
     }
+
+    private const MONTHS = [
+        1 => 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+        'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+    ];
+
+    /** Data por extenso: "10 de dezembro de 2026". Vazio quando a data é inválida. */
+    public static function longDate(?string $iso): string
+    {
+        $timestamp = $iso !== null && $iso !== '' ? strtotime($iso) : false;
+        if ($timestamp === false) {
+            return '';
+        }
+
+        return (int) date('j', $timestamp) . ' de ' . self::MONTHS[(int) date('n', $timestamp)] . ' de ' . date('Y', $timestamp);
+    }
+
+    /** Texto corrido de um HTML, cortado em palavra inteira com reticências. */
+    public static function excerpt(string $html, int $max): string
+    {
+        $text = html_entity_decode(strip_tags(str_replace(['<', '>'], [' <', '> '], $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
+        if (mb_strlen($text) <= $max) {
+            return $text;
+        }
+        $cut = mb_substr($text, 0, $max - 1);
+        $space = mb_strrpos($cut, ' ');
+        if ($space !== false && $space > $max / 2) {
+            $cut = mb_substr($cut, 0, $space);
+        }
+
+        return rtrim($cut, " ,.;:–-") . '…';
+    }
 }

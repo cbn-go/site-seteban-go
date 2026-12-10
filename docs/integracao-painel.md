@@ -48,5 +48,26 @@ DB_READ_PASSWORD=<senha>
 | Contato e redes | Cabeçalho, rodapé, Contato, botões de WhatsApp, JSON-LD `contactPoint` e `sameAs` |
 | E-mails de destino | Formulário de contato (`email_contato`) e pré-inscrição (`email_inscricoes`), com prioridade sobre `MAIL_TO_SECRETARIA` |
 | Link do portal do aluno | Botão "Portal", com prioridade sobre `PORTAL_URL` |
+| Blog: postagens, categorias e slugs antigos | `/blog`, `/blog/categoria/{slug}`, `/blog/{slug}`, bloco "Do blog" da Home, `/blog/feed.xml` e `/sitemap.xml` |
 
 Os textos institucionais (história, missão, declaração de fé) continuam em `content/*.md`.
+
+## Blog (#36)
+
+**Endereços**
+- `/blog`: lista com 9 postagens por página (`?pagina=2`, …), mais recentes primeiro.
+- `/blog/categoria/{slug}`: só as categorias que têm postagem visível; as outras dão 404.
+- `/blog/{slug}`: postagem com capa, autor, data, botões de compartilhar e "Leia também".
+- `/blog/feed.xml`: RSS com as 20 últimas.
+- `/sitemap.xml`: páginas, cursos, categorias e postagens (com `lastmod`).
+
+**O que aparece.** Segue a mesma regra do painel: `publicado`, ou `agendado` cuja data já chegou. A data é conferida a cada acesso, então um agendamento entra no ar na hora marcada mesmo com o cache válido. Rascunho e agendamento futuro dão 404. Um slug antigo de uma postagem publicada redireciona (301) para o atual.
+
+**Corpo.** O painel já limpa o HTML ao salvar, e o site limpa de novo antes de gravar o cache (`BlogHtmlSanitizer`). Só passam tags editoriais e embeds do YouTube.
+
+**Pré-visualizar.** O botão do painel abre `/blog/{slug}?preview_id=…&expires=…&signature=…`.
+- O site confere a assinatura com `SETEBAN_PREVIEW_SECRET`. **O valor tem que ser o mesmo nos dois `.env`.** No painel ele precisa estar preenchido; vazio, o painel assina com o `APP_KEY` e o site recusa.
+- A prévia lê o banco direto (sem cache) e sai com `noindex` e `Cache-Control: no-store`.
+- Link vencido ou adulterado dá 404.
+
+**Sem painel.** Com `CONTENT_SOURCE=files`, ou com o banco fora e sem cache, a lista mostra "Em breve novas postagens", a Home esconde o bloco "Do blog" e as postagens dão 404.

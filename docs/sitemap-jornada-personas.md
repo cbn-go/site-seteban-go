@@ -77,6 +77,7 @@ flowchart TB
 | `/cursos/bacharel-livre-em-teologia` | Bacharel Livre em Teologia | Grade, horários por unidade, CTA matrícula |
 | `/matriculas` | Matrículas / processo seletivo | Prazos, investimento, documentos, formulário |
 | `/blog` | Blog e agenda | Artigos, avisos, aulas inaugurais, formaturas e eventos |
+| `/blog/categoria/[slug]` | Categoria do blog | Postagens de uma categoria (avisos, eventos, artigos, formaturas) |
 | `/blog/[slug]` | Postagem | Conteúdo individual |
 | `/contato` | Contato e localização | Formulário, mapas, WhatsApp, redes, PIX |
 

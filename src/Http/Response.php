@@ -49,6 +49,16 @@ final readonly class Response
         );
     }
 
+    /** @param array<string, string> $headers */
+    public static function xml(string $xml, string $contentType = 'application/xml', array $headers = []): self
+    {
+        return new self(
+            statusCode: 200,
+            body: $xml,
+            headers: array_merge(['Content-Type' => $contentType . '; charset=UTF-8'], $headers),
+        );
+    }
+
     public function withHeader(string $name, string $value): self
     {
         $headers = $this->headers;

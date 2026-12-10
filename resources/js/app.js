@@ -171,11 +171,54 @@
     }
   }
 
+  // Blog (#36): "Copiar link" da postagem, com aviso lido por leitores de tela.
+  function setupCopyLink() {
+    document.querySelectorAll('[data-copy-link]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const url = button.getAttribute('data-copy-link') || window.location.href;
+        const status = document.querySelector('[data-copy-status]');
+        const done = function (message) {
+          if (status) {
+            status.textContent = message;
+          }
+        };
+
+        const fail = 'Não foi possível copiar. Copie o endereço da barra do navegador.';
+        const legacyCopy = function () {
+          const field = document.createElement('textarea');
+          field.value = url;
+          field.setAttribute('readonly', '');
+          field.style.position = 'absolute';
+          field.style.left = '-9999px';
+          document.body.appendChild(field);
+          field.select();
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (e) {
+            copied = false;
+          }
+          document.body.removeChild(field);
+          button.focus();
+          done(copied ? 'Link copiado.' : fail);
+        };
+
+        // A API moderna pode ser recusada (permissão, iframe); aí tenta o método antigo.
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(function () { done('Link copiado.'); }, legacyCopy);
+          return;
+        }
+        legacyCopy();
+      });
+    });
+  }
+
   function init() {
     setupMobileMenu();
     setupCarousels();
     setupPhoneMasks();
     setupFormStatusFocus();
+    setupCopyLink();
   }
 
   if (document.readyState === 'loading') {

@@ -360,12 +360,165 @@ final class SeoRepository
     /** @return list<string> */
     public function encodedJsonLdForRoute(string $route): array
     {
+        return $this->encodeJsonLd($this->jsonLdForRoute($route));
+    }
+
+    /**
+     * Metadados de uma postagem do blog (#36): title e description de SEO do painel
+     * ou, na falta deles, título e resumo; capa como imagem de compartilhamento.
+     *
+     * @param array<string, mixed> $post
+     * @return array<string, mixed>
+     */
+    public function pageForBlogPost(array $post, bool $preview = false): array
+    {
+        $meta = $this->pageForRoute('/blog/[slug]') ?? $this->pageForRoute('/blog') ?? [];
+        $site = $this->siteConfig();
+        $baseUrl = rtrim((string) ($site['base_url'] ?? ''), '/');
+        $pattern = (string) ($site['padrao_title'] ?? '{titulo} | SETEBAN-GO');
+
+        $title = (string) ($post['seo_titulo'] ?? '') !== '' ? (string) $post['seo_titulo'] : (string) $post['titulo'];
+        $description = (string) ($post['seo_descricao'] ?? '') !== ''
+            ? (string) $post['seo_descricao']
+            : ContentFormat::excerpt((string) ($post['resumo_exibicao'] ?? $post['resumo'] ?? $post['corpo'] ?? ''), 155);
+
+        $meta = array_merge($meta, [
+            'rota' => '/blog/' . $post['slug'],
+            'nome' => (string) $post['titulo'],
+            'title' => $title,
+            'full_title' => str_replace('{titulo}', $title, $pattern),
+            'description' => $description,
+            'canonical' => $baseUrl . '/blog/' . $post['slug'],
+            'og_type' => 'article',
+            'article_published_time' => $post['publicado_em'] ?? null,
+            'article_modified_time' => $post['atualizado_em'] ?? null,
+            'article_section' => $post['categoria']['nome'] ?? null,
+        ]);
+
+        $cover = $post['capa'] ?? null;
+        if (is_array($cover) && ($cover['src'] ?? '') !== '') {
+            $meta['og_image'] = (string) $cover['src'];
+            $meta['og_image_alt'] = (string) ($cover['alt'] ?? '') !== '' ? (string) $cover['alt'] : (string) $post['titulo'];
+            $meta['og_image_width'] = (int) ($cover['largura'] ?? 0) ?: null;
+            $meta['og_image_height'] = (int) ($cover['altura'] ?? 0) ?: null;
+        }
+
+        if ($preview) {
+            $meta['robots'] = 'noindex, nofollow';
+        }
+
+        return $meta;
+    }
+
+    /**
+     * Metadados da lista do blog, de uma categoria e das páginas seguintes.
+     *
+     * @param array{slug: string, nome: string}|null $category
+     * @return array<string, mixed>
+     */
+    public function pageForBlogList(?array $category, int $page, int $pages): array
+    {
+        $meta = $this->pageForRoute('/blog') ?? [];
+        $site = $this->siteConfig();
+        $baseUrl = rtrim((string) ($site['base_url'] ?? ''), '/');
+        $siteName = (string) ($site['site_name'] ?? 'SETEBAN-GO');
+        $pattern = (string) ($site['padrao_title'] ?? '{titulo} | SETEBAN-GO');
+
+        $route = $category === null ? '/blog' : '/blog/categoria/' . $category['slug'];
+        $title = $category === null ? (string) ($meta['title'] ?? 'Blog e agenda') : $category['nome'] . ' | Blog e agenda';
+        if ($category !== null) {
+            $meta['description'] = "Postagens de {$category['nome']} no blog do {$siteName}: avisos, eventos, artigos e a vida acadêmica do seminário.";
+        }
+        if ($page > 1) {
+            $title .= " — página {$page}";
+        }
+
+        $pageUrl = static fn (int $n): string => $baseUrl . $route . ($n > 1 ? '?pagina=' . $n : '');
+
+        return array_merge($meta, [
+            'rota' => $route,
+            'nome' => $category['nome'] ?? (string) ($meta['nome'] ?? 'Blog'),
+            'title' => $title,
+            'full_title' => str_replace('{titulo}', $title, $pattern),
+            'canonical' => $pageUrl($page),
+            'prev_url' => $page > 1 ? $pageUrl($page - 1) : null,
+            'next_url' => $page < $pages ? $pageUrl($page + 1) : null,
+        ]);
+    }
+
+    /**
+     * JSON-LD de uma postagem: trilha (Início › Blog › Categoria › Postagem) e BlogPosting.
+     *
+     * @param array<string, mixed> $post
+     * @return list<array<string, mixed>>
+     */
+    public function blogPostJsonLd(array $post): array
+    {
+        $site = $this->siteConfig();
+        $baseUrl = rtrim((string) ($site['base_url'] ?? ''), '/');
+        $meta = $this->pageForBlogPost($post);
+        $organization = $this->readJsonLdFile('organizacao.json') ?? [];
+
+        $trail = [['Início', $baseUrl . '/'], ['Blog', $baseUrl . '/blog']];
+        if (isset($post['categoria']['slug'])) {
+            $trail[] = [(string) $post['categoria']['nome'], $baseUrl . '/blog/categoria/' . $post['categoria']['slug']];
+        }
+        $trail[] = [(string) $post['titulo'], $meta['canonical']];
+
+        $posting = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BlogPosting',
+            '@id' => $meta['canonical'] . '#postagem',
+            'headline' => mb_substr((string) $post['titulo'], 0, 110),
+            'description' => $meta['description'],
+            'url' => $meta['canonical'],
+            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $meta['canonical']],
+            'image' => [$meta['og_image']],
+            'datePublished' => $post['publicado_em'] ?? null,
+            'dateModified' => $post['atualizado_em'] ?? $post['publicado_em'] ?? null,
+            'inLanguage' => 'pt-BR',
+            'author' => ($post['autor'] ?? null) !== null
+                ? ['@type' => 'Person', 'name' => (string) $post['autor']]
+                : ['@type' => 'Organization', 'name' => (string) ($organization['name'] ?? $site['site_name'] ?? 'SETEBAN-GO'), 'url' => $baseUrl . '/'],
+            'publisher' => array_filter([
+                '@type' => 'EducationalOrganization',
+                '@id' => $organization['@id'] ?? $baseUrl . '/#organizacao',
+                'name' => (string) ($organization['name'] ?? $site['site_name'] ?? 'SETEBAN-GO'),
+                'url' => $baseUrl . '/',
+                'logo' => isset($organization['logo']) ? ['@type' => 'ImageObject', 'url' => $organization['logo']] : null,
+            ]),
+            'articleSection' => $post['categoria']['nome'] ?? null,
+        ];
+
+        return [self::breadcrumb($trail), array_filter($posting, static fn ($v): bool => $v !== null)];
+    }
+
+    /**
+     * Trilha da lista do blog ou de uma categoria.
+     *
+     * @param array{slug: string, nome: string}|null $category
+     * @return list<array<string, mixed>>
+     */
+    public function blogListJsonLd(?array $category): array
+    {
+        $baseUrl = rtrim((string) ($this->siteConfig()['base_url'] ?? ''), '/');
+        $trail = [['Início', $baseUrl . '/'], ['Blog', $baseUrl . '/blog']];
+        if ($category !== null) {
+            $trail[] = [$category['nome'], $baseUrl . '/blog/categoria/' . $category['slug']];
+        }
+
+        return [self::breadcrumb($trail)];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $blocks
+     * @return list<string>
+     */
+    public function encodeJsonLd(array $blocks): array
+    {
         $encoded = [];
-        foreach ($this->jsonLdForRoute($route) as $block) {
-            $json = json_encode(
-                $block,
-                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
-            );
+        foreach ($blocks as $block) {
+            $json = json_encode($block, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
             if (is_string($json)) {
                 $encoded[] = $json;
             }
@@ -374,33 +527,36 @@ final class SeoRepository
         return $encoded;
     }
 
-    /** @return array<string, mixed> */
-    public function pageForBlogSlug(string $slug): array
+    /**
+     * Rotas indexáveis de `paginas.json` (sem os modelos com `[slug]`).
+     *
+     * @return list<string>
+     */
+    public function indexableRoutes(): array
     {
-        $site = $this->siteConfig();
-        $siteName = (string) ($site['site_name'] ?? 'SETEBAN-GO');
-        $readableTitle = ucfirst(str_replace('-', ' ', $slug));
-        $pattern = (string) ($site['padrao_title'] ?? '{titulo} | SETEBAN-GO');
-        $fullTitle = str_replace('{titulo}', $readableTitle, $pattern);
-        $baseUrl = rtrim((string) ($site['base_url'] ?? ''), '/');
-        $img = $site['imagem_compartilhamento'] ?? [];
+        $routes = [];
+        foreach ($this->loadPages() as $page) {
+            $route = (string) ($page['rota'] ?? '');
+            if ($route !== '' && empty($page['modelo']) && !str_contains($route, '[')) {
+                $routes[] = $route;
+            }
+        }
 
-        return [
-            'rota' => '/blog/' . $slug,
-            'nome' => $readableTitle,
-            'title' => $readableTitle,
-            'full_title' => $fullTitle,
-            'description' => "Publicado no blog do {$siteName}: {$readableTitle}.",
-            'canonical' => $baseUrl . '/blog/' . $slug,
-            'og_type' => 'article',
-            'og_image' => $baseUrl . (string) ($img['url'] ?? '/brand/share/seteban-go-share.png'),
-            'og_image_alt' => (string) ($img['alt'] ?? $siteName),
-            'og_image_width' => (int) ($img['largura'] ?? 1200),
-            'og_image_height' => (int) ($img['altura'] ?? 630),
-            'site_name' => $siteName,
-            'locale' => (string) ($site['locale'] ?? 'pt_BR'),
-            'twitter_card' => (string) ($site['twitter_card'] ?? 'summary_large_image'),
-        ];
+        return $routes;
+    }
+
+    /**
+     * @param list<array{0: string, 1: string}> $trail
+     * @return array<string, mixed>
+     */
+    private static function breadcrumb(array $trail): array
+    {
+        $items = [];
+        foreach ($trail as $i => [$name, $url]) {
+            $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => $url];
+        }
+
+        return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items];
     }
 
     /** @return list<array<string, mixed>> */

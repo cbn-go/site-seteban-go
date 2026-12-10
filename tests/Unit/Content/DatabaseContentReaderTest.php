@@ -101,4 +101,51 @@ final class DatabaseContentReaderTest extends TestCase
         self::assertSame('inscricoes@painel.org', $contact['email_inscricoes']);
         self::assertSame('https://www.youtube.com/@painel', $contact['youtube_url']);
     }
+
+    public function testBlogHasPublishedAndScheduledPostsButNeverDrafts(): void
+    {
+        $blog = $this->snapshot['blog'];
+
+        self::assertSame(
+            ['retiro-2099', 'formatura-2026', 'aula-inaugural-2027', 'boas-vindas'],
+            array_column($blog['posts'], 'slug'),
+            'Mais recentes primeiro; o agendado futuro entra e é filtrado na requisição'
+        );
+        self::assertNotContains('rascunho-secreto', array_column($blog['posts'], 'slug'));
+        self::assertSame(['avisos', 'eventos', 'artigos', 'formaturas'], array_column($blog['categorias'], 'slug'));
+        self::assertSame(['aula-inaugural' => 'aula-inaugural-2027', 'rascunho-antigo' => 'rascunho-secreto'], $blog['redirecionamentos']);
+    }
+
+    public function testBlogPostIsMappedWithCoverCategoryDatesAndSanitizedBody(): void
+    {
+        $posts = array_column($this->snapshot['blog']['posts'], null, 'slug');
+        $post = $posts['aula-inaugural-2027'];
+
+        self::assertSame('Aula inaugural de 2027', $post['titulo']);
+        self::assertSame('Pr. Lucas', $post['autor']);
+        self::assertSame(['slug' => 'eventos', 'nome' => 'Eventos'], $post['categoria']);
+        self::assertSame('https://painel.exemplo.org/storage/seteban/blog/aula-inaugural.webp', $post['capa']['src']);
+        self::assertSame(1600, $post['capa']['largura']);
+        self::assertStringStartsWith('2026-11-20T10:00:00', $post['publicado_em']);
+        self::assertStringStartsWith('2026-11-21T08:30:00', $post['atualizado_em']);
+        self::assertFalse($post['destaque']);
+
+        self::assertStringNotContainsString('<script', $post['corpo']);
+        self::assertStringNotContainsString('javascript:', $post['corpo']);
+        self::assertStringNotContainsString('onclick', $post['corpo']);
+        self::assertStringContainsString('<h2>Programação</h2>', $post['corpo']);
+
+        self::assertNull($posts['formatura-2026']['capa']);
+        self::assertTrue($posts['formatura-2026']['destaque']);
+        self::assertSame('Boas-vindas 2026', $posts['boas-vindas']['seo_titulo']);
+    }
+
+    public function testPreviewPostReadsAnyStatus(): void
+    {
+        $reader = new DatabaseContentReader(PanelContentDatabase::create(), 'https://m');
+
+        self::assertSame('rascunho-secreto', $reader->previewPost(4)['slug']);
+        self::assertSame('rascunho', $reader->previewPost(4)['status']);
+        self::assertNull($reader->previewPost(999));
+    }
 }

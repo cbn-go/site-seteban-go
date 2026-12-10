@@ -46,7 +46,6 @@ final class ApplicationHttpTest extends TestCase
             '/cursos/bacharel-livre-em-teologia',
             '/matriculas',
             '/blog',
-            '/blog/aula-inaugural-2026',
             '/contato',
         ];
 
@@ -86,14 +85,17 @@ final class ApplicationHttpTest extends TestCase
         self::assertSame(404, $invalid->statusCode);
     }
 
-    public function testBlogPostUsesBlogCanonicalAndDescription(): void
+    public function testBlogWithoutPanelShowsComingSoonAndUnknownPostIs404(): void
     {
         $app = Application::boot($this->projectRoot);
-        $response = $app->handle(new Request('GET', '/blog/aula-inaugural-2026'));
 
-        self::assertSame(200, $response->statusCode);
-        self::assertStringContainsString('https://seteban.cbngo.org.br/blog/aula-inaugural-2026', $response->body);
-        self::assertStringContainsString('Publicado no blog do SETEBAN-GO', $response->body);
+        $list = $app->handle(new Request('GET', '/blog'));
+        self::assertSame(200, $list->statusCode);
+        self::assertStringContainsString('Em breve novas postagens', $list->body);
+        self::assertStringContainsString('<link rel="canonical" href="https://seteban.cbngo.org.br/blog">', $list->body);
+
+        $post = $app->handle(new Request('GET', '/blog/aula-inaugural-2026'));
+        self::assertSame(404, $post->statusCode);
     }
 
     public function testHeadRequestReturns200WithEmptyBody(): void

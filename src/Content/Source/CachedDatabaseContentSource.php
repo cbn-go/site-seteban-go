@@ -18,7 +18,7 @@ use Throwable;
  */
 final class CachedDatabaseContentSource implements ContentSourceInterface
 {
-    /** @var array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null}|null */
+    /** @var array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null, blog: array<string, mixed>}|null */
     private ?array $snapshot = null;
 
     private bool $resolved = false;
@@ -55,12 +55,28 @@ final class CachedDatabaseContentSource implements ContentSourceInterface
         return $snapshot !== null ? $snapshot['contato'] : $this->fallback->contact();
     }
 
+    public function blog(): array
+    {
+        return $this->snapshot()['blog'] ?? $this->fallback->blog();
+    }
+
+    public function blogPreview(int $id): ?array
+    {
+        try {
+            return ($this->readerFactory)(($this->pdoFactory)())->previewPost($id);
+        } catch (Throwable $e) {
+            $this->logger->warning('content_db_unavailable', 'Pré-visualização do blog indisponível.', $e);
+
+            return null;
+        }
+    }
+
     public function isFromPanel(): bool
     {
         return $this->snapshot() !== null;
     }
 
-    /** @return array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null}|null */
+    /** @return array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null, blog: array<string, mixed>}|null */
     private function snapshot(): ?array
     {
         if ($this->resolved) {
@@ -104,7 +120,7 @@ final class CachedDatabaseContentSource implements ContentSourceInterface
         }
     }
 
-    /** @return array{gerado_em: int, dados: array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null}}|null */
+    /** @return array{gerado_em: int, dados: array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null, blog: array<string, mixed>}}|null */
     private function readCache(): ?array
     {
         if (!is_file($this->cacheFile)) {
@@ -117,6 +133,8 @@ final class CachedDatabaseContentSource implements ContentSourceInterface
             || !isset($decoded['gerado_em'], $decoded['dados']['versao'])
             || !is_array($decoded['dados']['unidades'] ?? null)
             || !is_array($decoded['dados']['cursos'] ?? null)
+            // Cache gravado antes do blog (#36): descarta para não ficar sem postagens.
+            || !is_array($decoded['dados']['blog']['posts'] ?? null)
         ) {
             return null;
         }
@@ -124,7 +142,7 @@ final class CachedDatabaseContentSource implements ContentSourceInterface
         return $decoded;
     }
 
-    /** @param array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null} $data */
+    /** @param array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null, blog: array<string, mixed>} $data */
     private function writeCache(array $data, int $now): void
     {
         $dir = dirname($this->cacheFile);

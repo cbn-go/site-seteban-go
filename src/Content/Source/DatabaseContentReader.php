@@ -6,6 +6,7 @@ namespace Seteban\Content\Source;
 
 use DateTimeImmutable;
 use PDO;
+use Seteban\Content\Blog\BlogHtmlSanitizer;
 use Seteban\Content\ContentFormat;
 
 /**
@@ -21,6 +22,7 @@ final class DatabaseContentReader
         private readonly PDO $pdo,
         private readonly string $mediaBaseUrl,
         private readonly ?DateTimeImmutable $today = null,
+        private readonly BlogHtmlSanitizer $sanitizer = new BlogHtmlSanitizer(),
     ) {
     }
 
@@ -32,7 +34,7 @@ final class DatabaseContentReader
     }
 
     /**
-     * @return array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null}
+     * @return array{versao: int, unidades: list<array<string, mixed>>, cursos: list<array<string, mixed>>, contato: array<string, mixed>|null, blog: array<string, mixed>}
      */
     public function snapshot(): array
     {
@@ -54,7 +56,102 @@ final class DatabaseContentReader
             'unidades' => $mappedUnits,
             'cursos' => $this->courses($unitSlugById),
             'contato' => $this->contact(),
+            'blog' => $this->blog(),
         ];
+    }
+
+    /**
+     * Blog (#36): categorias, postagens publicadas ou agendadas (rascunho nunca entra)
+     * e slugs antigos. A data de um agendamento é conferida a cada requisição pelo
+     * `BlogRepository`, porque chegar a hora não muda a versão do conteúdo.
+     *
+     * @return array{categorias: list<array{slug: string, nome: string}>, posts: list<array<string, mixed>>, redirecionamentos: array<string, string>}
+     */
+    public function blog(): array
+    {
+        $categories = array_map(static fn (array $row): array => [
+            'slug' => (string) $row['slug'],
+            'nome' => (string) $row['nome'],
+        ], $this->fetchAll('SELECT slug, nome FROM seteban_categorias_blog ORDER BY ordem, id'));
+
+        $posts = array_map(
+            fn (array $row): array => $this->mapPost($row),
+            $this->fetchAll(self::POST_SELECT . " WHERE p.status IN ('publicado', 'agendado') AND p.publicado_em IS NOT NULL ORDER BY p.publicado_em DESC, p.id DESC")
+        );
+
+        $redirects = [];
+        foreach ($this->fetchAll('SELECT r.slug_antigo, p.slug FROM seteban_posts_redirecionamentos r INNER JOIN seteban_posts p ON p.id = r.post_id') as $row) {
+            $redirects[(string) $row['slug_antigo']] = (string) $row['slug'];
+        }
+
+        return ['categorias' => $categories, 'posts' => $posts, 'redirecionamentos' => $redirects];
+    }
+
+    /**
+     * Postagem em qualquer status, só para a pré-visualização assinada (sem cache).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function previewPost(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare(self::POST_SELECT . ' WHERE p.id = :id');
+        $stmt->execute(['id' => $id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return is_array($row) ? $this->mapPost($row) : null;
+    }
+
+    private const POST_SELECT = 'SELECT p.id, p.slug, p.titulo, p.resumo, p.corpo, p.capa_caminho, p.capa_alt, p.capa_largura, p.capa_altura,
+            p.autor_nome, p.status, p.publicado_em, p.updated_at, p.seo_titulo, p.seo_descricao, p.destaque_home,
+            c.slug AS categoria_slug, c.nome AS categoria_nome
+        FROM seteban_posts p LEFT JOIN seteban_categorias_blog c ON c.id = p.categoria_id';
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, mixed>
+     */
+    private function mapPost(array $row): array
+    {
+        $coverPath = $this->nullable($row['capa_caminho'] ?? null);
+        $categorySlug = $this->nullable($row['categoria_slug'] ?? null);
+
+        return [
+            'id' => (int) $row['id'],
+            'slug' => (string) $row['slug'],
+            'titulo' => (string) $row['titulo'],
+            'resumo' => $this->nullable($row['resumo'] ?? null),
+            'corpo' => $this->sanitizer->sanitize((string) ($row['corpo'] ?? '')),
+            'autor' => $this->nullable($row['autor_nome'] ?? null),
+            'status' => (string) $row['status'],
+            'publicado_em' => $this->isoDate($row['publicado_em'] ?? null),
+            'atualizado_em' => $this->isoDate($row['updated_at'] ?? null) ?? $this->isoDate($row['publicado_em'] ?? null),
+            'destaque' => (bool) ($row['destaque_home'] ?? false),
+            'categoria' => $categorySlug !== null
+                ? ['slug' => $categorySlug, 'nome' => (string) ($row['categoria_nome'] ?? $categorySlug)]
+                : null,
+            'capa' => $coverPath !== null ? [
+                'src' => rtrim($this->mediaBaseUrl, '/') . '/' . ltrim($coverPath, '/'),
+                'alt' => (string) ($row['capa_alt'] ?? ''),
+                'largura' => $row['capa_largura'] !== null ? (int) $row['capa_largura'] : null,
+                'altura' => $row['capa_altura'] !== null ? (int) $row['capa_altura'] : null,
+            ] : null,
+            'seo_titulo' => $this->nullable($row['seo_titulo'] ?? null),
+            'seo_descricao' => $this->nullable($row['seo_descricao'] ?? null),
+        ];
+    }
+
+    /** Data do painel (`Y-m-d H:i:s`, fuso do site) em ISO 8601 com deslocamento. */
+    private function isoDate(mixed $value): ?string
+    {
+        $value = $this->nullable($value);
+        if ($value === null) {
+            return null;
+        }
+        try {
+            return (new DateTimeImmutable($value))->format(DATE_ATOM);
+        } catch (\Exception) {
+            return null;
+        }
     }
 
     /**

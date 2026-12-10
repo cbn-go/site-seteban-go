@@ -547,6 +547,98 @@
     @apply text-caption font-bold uppercase tracking-wider text-accent-600;
   }
 
+  /* Card sem capa: símbolo da marca sobre o degradê de .photo */
+  .post-cover-fallback {
+    @apply absolute inset-0 z-10 flex items-center justify-center;
+  }
+
+  .post-cover-fallback img {
+    @apply h-16 w-16 opacity-80 brightness-0 invert;
+  }
+
+  /* Filtro de categorias (#36) */
+  .blog-chip {
+    @apply inline-flex min-h-[44px] items-center rounded-full border border-primary-200 bg-white px-4 text-small font-semibold text-primary-800 no-underline transition-colors hover:border-primary-700 hover:bg-primary-50;
+  }
+
+  .blog-chip[aria-current='page'] {
+    @apply border-primary-900 bg-primary-900 text-white;
+  }
+
+  .pagination {
+    @apply flex flex-wrap items-center justify-center gap-2;
+  }
+
+  .pagination-link {
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-btn border border-neutral-200 px-3 font-semibold text-primary-800 no-underline hover:border-primary-700 hover:bg-primary-50;
+  }
+
+  .pagination-link[aria-current='page'] {
+    @apply border-primary-900 bg-primary-900 text-white;
+  }
+
+  .share-btn {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center rounded-btn border border-primary-200 bg-white px-4 text-small font-semibold text-primary-800 no-underline transition-colors hover:border-primary-700 hover:bg-primary-50;
+  }
+
+  /* Corpo das postagens: HTML do editor do painel, já sanitizado */
+  .blog-body > * + * {
+    @apply mt-5;
+  }
+
+  .blog-body h2 {
+    @apply mt-10 text-h2;
+  }
+
+  .blog-body h3 {
+    @apply mt-8 text-h3;
+  }
+
+  .blog-body h4 {
+    @apply mt-6 text-h4;
+  }
+
+  .blog-body ul {
+    @apply list-disc pl-6;
+  }
+
+  .blog-body ol {
+    @apply list-decimal pl-6;
+  }
+
+  .blog-body li + li {
+    @apply mt-2;
+  }
+
+  .blog-body blockquote {
+    @apply border-l-4 border-accent-500 bg-neutral-50 py-3 pl-5 pr-4 italic text-primary-800;
+  }
+
+  .blog-body img {
+    @apply h-auto max-w-full rounded-card;
+  }
+
+  .blog-body figure figcaption {
+    @apply mt-2 text-small text-neutral-600;
+  }
+
+  .blog-body hr {
+    @apply my-10 border-neutral-200;
+  }
+
+  .blog-body iframe {
+    @apply aspect-video h-auto w-full rounded-card;
+  }
+
+  .blog-body table {
+    @apply w-full border-collapse text-small;
+  }
+
+  .blog-body th,
+  .blog-body td {
+    @apply border border-neutral-200 px-3 py-2 text-left;
+  }
+
   .event-item {
     @apply flex items-start gap-4 border-b border-neutral-200 py-4 last:border-0;
   }

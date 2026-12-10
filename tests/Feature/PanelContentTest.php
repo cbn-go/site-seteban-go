@@ -8,7 +8,6 @@ use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use Seteban\Application;
 use Seteban\Config\Config;
-use Seteban\Content\Source\ContentSourceInterface;
 use Seteban\Content\Source\DatabaseContentReader;
 use Seteban\Http\Request;
 use Seteban\Mail\EmailMessage;
@@ -17,6 +16,7 @@ use Seteban\Security\ArraySessionStore;
 use Seteban\Security\CsrfToken;
 use Tests\Support\PanelContentDatabase;
 use Tests\Support\RecordingEnrollmentRepository;
+use Tests\Support\SnapshotContentSource;
 
 /**
  * Páginas renderizadas com o conteúdo do painel (#35), sem MySQL: o snapshot vem do
@@ -141,32 +141,7 @@ final class PanelContentTest extends TestCase
         }
         $snapshot = (new DatabaseContentReader($pdo, 'https://painel.exemplo.org/storage/seteban', new DateTimeImmutable('2026-12-10')))->snapshot();
 
-        $content = new class ($snapshot) implements ContentSourceInterface {
-            /** @param array<string, mixed> $snapshot */
-            public function __construct(private readonly array $snapshot)
-            {
-            }
-
-            public function units(): array
-            {
-                return $this->snapshot['unidades'];
-            }
-
-            public function courses(): array
-            {
-                return $this->snapshot['cursos'];
-            }
-
-            public function contact(): ?array
-            {
-                return $this->snapshot['contato'];
-            }
-
-            public function isFromPanel(): bool
-            {
-                return true;
-            }
-        };
+        $content = new SnapshotContentSource($snapshot);
 
         $this->sent = [];
         $mailer = new class ($this->sent) implements MailerInterface {

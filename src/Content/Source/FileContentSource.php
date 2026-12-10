@@ -38,6 +38,16 @@ final class FileContentSource implements ContentSourceInterface
         return null;
     }
 
+    public function blog(): array
+    {
+        return ['categorias' => [], 'posts' => [], 'redirecionamentos' => []];
+    }
+
+    public function blogPreview(int $id): ?array
+    {
+        return null;
+    }
+
     public function isFromPanel(): bool
     {
         return false;
