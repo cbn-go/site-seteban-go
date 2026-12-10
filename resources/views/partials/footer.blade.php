@@ -5,16 +5,17 @@
     $cnpj = (string) ($site['cnpj'] ?? '86.919.412/0001-45');
     $instagramUrl = (string) ($site['redes'][0] ?? 'https://www.instagram.com/seteban_go');
     $facebookUrl = (string) ($site['redes'][1] ?? 'https://www.facebook.com/setebango');
+    $youtubeUrl = (string) ($site['redes_youtube'] ?? '');
     $mantenedoraSigla = (string) ($site['mantenedora']['sigla'] ?? 'CBN-GO');
     $mantenedoraUrl = (string) ($site['mantenedora']['url'] ?? 'https://cbngo.org.br');
-    $portalUrl = (string) ($app['portal_url'] ?? 'https://setebango.edumax.net.br/adm/');
+    $portalUrl = (string) ($site['portal_url'] ?? $app['portal_url'] ?? 'https://setebango.edumax.net.br/adm/');
     $sedeEndereco = !empty($headquarters)
         ? trim(($headquarters['endereco'] ?? '') . ', ' . ($headquarters['bairro'] ?? '') . ' — ' . ($headquarters['cidade'] ?? 'Goiânia') . '/' . ($headquarters['uf'] ?? 'GO'))
         : 'Av. Independência, nº 4565, Setor Central — Goiânia/GO';
     $anapolisEndereco = !empty($anapolis)
         ? trim(($anapolis['endereco'] ?? '') . ', ' . ($anapolis['bairro'] ?? '') . ' — ' . ($anapolis['cidade'] ?? 'Anápolis') . '/' . ($anapolis['uf'] ?? 'GO'))
         : 'Av. Presidente Kennedy, nº 39, Maracanã — Anápolis/GO';
-    $horarioSecretaria = (string) ($headquarters['contatos']['atendimento'] ?? 'Segunda, terça e quinta, 19h–22h');
+    $horarioSecretaria = (string) ($site['contato']['atendimento'] ?? $headquarters['contatos']['atendimento'] ?? 'Segunda, terça e quinta, 19h–22h');
 @endphp
 
 <footer class="relative mt-16 bg-primary-900 text-primary-200">
@@ -86,7 +87,7 @@
             <p><strong class="text-white">Sede Goiânia:</strong> {{ $sedeEndereco }}</p>
             <p><strong class="text-white">Extensão Anápolis:</strong> {{ $anapolisEndereco }}</p>
             <p class="lg:text-right">
-                <a href="/o-seminario/unidades" class="footer-link font-semibold text-white">Ver todas as 5 unidades em Goiás →</a>
+                <a href="/o-seminario/unidades" class="footer-link font-semibold text-white">Ver todas as unidades em Goiás →</a>
             </p>
         </div>
     </div>
@@ -104,6 +105,11 @@
                 <a href="{{ $facebookUrl }}" target="_blank" rel="noopener noreferrer" class="footer-link tap-target" aria-label="Facebook do SETEBAN-GO (abre em nova aba)">
                     <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></svg>
                 </a>
+                @if(!empty($youtubeUrl))
+                <a href="{{ $youtubeUrl }}" target="_blank" rel="noopener noreferrer" class="footer-link tap-target" aria-label="YouTube do SETEBAN-GO (abre em nova aba)">
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5ZM9.8 15.1V8.9L15.2 12l-5.4 3.1Z"/></svg>
+                </a>
+                @endif
             </div>
         </div>
     </div>

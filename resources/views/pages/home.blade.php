@@ -53,7 +53,7 @@
                 <span class="carousel-tag">Desde 1982 · CBN-GO</span>
                 <h2 class="carousel-title">Formando obreiros em Goiás há mais de 40 anos</h2>
                 <p class="mx-auto mt-5 max-w-2xl text-body-lg text-primary-100">
-                    Cinco unidades no estado para preparar pastores, missionários e líderes sem afastá-los da igreja local.
+                    {{ ucfirst(\Seteban\Content\ContentFormat::countWord(count($units))) }} {{ count($units) === 1 ? 'unidade' : 'unidades' }} no estado para preparar pastores, missionários e líderes sem afastá-los da igreja local.
                 </p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <a href="/o-seminario/historia" class="btn-primary btn-lg">Nossa história</a>
@@ -216,7 +216,7 @@
                             @if(!empty($unit['horario_formatado']))
                                 {{ $unit['horario_formatado'] }}
                             @else
-                                {{ $unit['cidade'] }}/{{ $unit['uf'] }} · Horários a confirmar com a secretaria
+                                {{ $unit['cidade'] }}/{{ $unit['uf'] }} · Horário a confirmar com a secretaria
                             @endif
                         </span>
                     </div>
@@ -246,11 +246,24 @@
             </details>
             <details class="faq-item">
                 <summary>Quais são os dias e horários das aulas?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-                <p class="faq-answer">Na sede (Goiânia), segunda, terça e quinta, das 19h30 às 22h20. Nas extensões Renovo e Filadélfia, sexta à noite (19h30–21h45) e sábado (14h–20h). Anápolis e Rio Verde: <span class="tag-confirmar">a confirmar</span></p>
+                <div class="faq-answer">
+                    <ul class="space-y-1">
+                        @foreach($units as $unit)
+                        <li><strong>{{ $unit['nome'] }}:</strong> {{ $unit['horario_formatado'] ?: \Seteban\Content\ContentFormat::NO_SCHEDULE_MESSAGE }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             </details>
             <details class="faq-item">
                 <summary>Onde ficam as unidades?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-                <p class="faq-answer">Sede na IV Igreja Batista (Av. Independência, nº 4565, Setor Central, Goiânia); extensões Renovo e Filadélfia em Goiânia; e extensões em Anápolis e Rio Verde. <a href="/o-seminario/unidades">Ver endereços completos</a>.</p>
+                <div class="faq-answer">
+                    <ul class="space-y-1">
+                        @foreach($units as $unit)
+                        <li><strong>{{ $unit['nome'] }}:</strong> {{ $unit['endereco'] }}{{ !empty($unit['bairro']) ? ', ' . $unit['bairro'] : '' }} · {{ $unit['cidade'] }}/{{ $unit['uf'] }}</li>
+                        @endforeach
+                    </ul>
+                    <p class="mt-2"><a href="/o-seminario/unidades">Ver endereços completos</a>.</p>
+                </div>
             </details>
             <details class="faq-item">
                 <summary>Qual é a natureza do curso Bacharel Livre em Teologia?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>

@@ -13,6 +13,8 @@
 
 **Regra:** valor desconhecido fica `null` no JSON e "A confirmar" no texto. Nada é estimado.
 
+> **Fonte em produção (#35):** com `CONTENT_SOURCE=database`, unidades, horários, cursos, disciplinas, valores e contato vêm do **painel da CBN-GO** (`portal-cbngo-admin`, módulo "SETEBAN — Site"). Estes JSON passam a ser **dados de contingência**: o site só os usa se o banco estiver fora do ar e não houver cache. Mantenha-os próximos do painel. Veja [`docs/integracao-painel.md`](../../docs/integracao-painel.md).
+
 ---
 
 ## Esquema

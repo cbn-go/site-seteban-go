@@ -5,11 +5,17 @@ declare(strict_types=1);
 namespace Seteban;
 
 use Dotenv\Dotenv;
+use PDO;
 use RuntimeException;
 use Seteban\Config\Config;
 use Seteban\Content\CourseRepository;
 use Seteban\Content\MarkdownDocumentRepository;
 use Seteban\Content\SeoRepository;
+use Seteban\Content\Source\CachedDatabaseContentSource;
+use Seteban\Content\Source\ContentSourceInterface;
+use Seteban\Content\Source\ContentSourceLogger;
+use Seteban\Content\Source\DatabaseContentReader;
+use Seteban\Content\Source\FileContentSource;
 use Seteban\Content\UnitRepository;
 use Seteban\Controllers\ContactController;
 use Seteban\Controllers\EnrollmentController;
@@ -56,6 +62,7 @@ final class Application
         ?MailerInterface $mailer = null,
         ?EnrollmentRepositoryInterface $enrollments = null,
         ?EnrollmentStoreLogger $enrollmentLogger = null,
+        ?ContentSourceInterface $content = null,
     ) {
         $this->config = $config ?? Config::fromDirectory($this->path('config'));
         $debug = (bool) $this->config->get('app.debug', false);
@@ -64,9 +71,10 @@ final class Application
             $this->path('storage/cache/views'),
             $debug,
         );
-        $this->seo = new SeoRepository($this->basePath);
-        $this->units = new UnitRepository($this->basePath);
-        $this->courses = new CourseRepository($this->basePath);
+        $content ??= $this->createContentSource();
+        $this->seo = new SeoRepository($this->basePath, $content);
+        $this->units = new UnitRepository($this->basePath, $content);
+        $this->courses = new CourseRepository($this->basePath, $content);
         $this->docs = new MarkdownDocumentRepository($this->basePath);
         $this->session = $session ?? new NativeSessionStore();
         $this->csrf = new CsrfToken($this->session);
@@ -229,6 +237,56 @@ final class Application
             'username' => $username,
             'password' => (string) $this->config->get('database.password', ''),
         ]);
+    }
+
+    /**
+     * `CONTENT_SOURCE=database` lê unidades, cursos, valores e contato do painel
+     * (usuário MySQL só SELECT), com cache e contingência nos JSON do repositório (#35).
+     */
+    private function createContentSource(): ContentSourceInterface
+    {
+        $files = new FileContentSource($this->basePath);
+        $source = strtolower((string) $this->config->get('database.content_source', 'files'));
+        if ($source !== 'database') {
+            return $files;
+        }
+
+        $logger = new ContentSourceLogger($this->path('storage/logs/content.log'));
+        /** @var array<string, mixed> $read */
+        $read = (array) $this->config->get('database.read', []);
+        $database = trim((string) ($read['database'] ?? ''));
+        $username = trim((string) ($read['username'] ?? ''));
+        if ($database === '' || $username === '') {
+            $logger->warning('content_source_misconfigured', 'CONTENT_SOURCE=database sem DB_READ_USERNAME/DB_DATABASE; usando os JSON do repositório.');
+
+            return $files;
+        }
+
+        $mediaUrl = (string) $this->config->get('database.content_media_url', '');
+        $pdoFactory = static function () use ($read, $database, $username): PDO {
+            $dsn = sprintf(
+                'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+                (string) ($read['host'] ?? '127.0.0.1'),
+                (int) ($read['port'] ?? 3306),
+                $database,
+            );
+
+            return new PDO($dsn, $username, (string) ($read['password'] ?? ''), [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+                PDO::ATTR_TIMEOUT => 2,
+            ]);
+        };
+
+        return new CachedDatabaseContentSource(
+            $pdoFactory,
+            static fn (PDO $pdo): DatabaseContentReader => new DatabaseContentReader($pdo, $mediaUrl),
+            $this->path('storage/cache/conteudo/snapshot.json'),
+            max(0, (int) $this->config->get('database.content_cache_ttl', 300)),
+            $files,
+            $logger,
+        );
     }
 
     /** @return array<string, mixed> */

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Seteban\Content;
 
 use RuntimeException;
+use Seteban\Content\Source\ContentSourceInterface;
 
 final class SeoRepository
 {
@@ -19,17 +20,100 @@ final class SeoRepository
 
     public function __construct(
         private readonly string $projectRoot,
+        private readonly ?ContentSourceInterface $content = null,
     ) {
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * Configuração do site (`content/seo/config.json`) com o contato cadastrado no
+     * painel sobreposto, quando a fonte de conteúdo do banco estiver ativa (#35).
+     *
+     * @return array<string, mixed>
+     */
     public function siteConfig(): array
     {
         if ($this->siteConfigCache === null) {
-            $this->siteConfigCache = $this->readJson($this->seoPath('config.json'));
+            $this->siteConfigCache = $this->withPanelContact($this->readJson($this->seoPath('config.json')));
         }
 
         return $this->siteConfigCache;
+    }
+
+    /**
+     * @param array<string, mixed> $site
+     * @return array<string, mixed>
+     */
+    private function withPanelContact(array $site): array
+    {
+        $contact = $this->panelContact();
+        if ($contact === null) {
+            return $site;
+        }
+
+        $current = is_array($site['contato'] ?? null) ? $site['contato'] : [];
+        $whatsapp = (string) ($contact['whatsapp_e164'] ?? '');
+        if ($whatsapp !== '') {
+            $current['whatsapp_e164'] = $whatsapp;
+            $current['telefone_exibicao'] = ContentFormat::phoneFromE164($whatsapp);
+        }
+        foreach ([
+            'email_secretaria' => 'email',
+            'email_inscricoes' => 'email_inscricoes',
+            'email_contato' => 'email_contato',
+            'telefone_fixo' => 'telefone_fixo',
+            'horario_atendimento' => 'atendimento',
+        ] as $from => $to) {
+            if (!empty($contact[$from])) {
+                $current[$to] = (string) $contact[$from];
+            }
+        }
+        $site['contato'] = $current;
+
+        // `redes` é posicional nas views: [0] Instagram, [1] Facebook.
+        $networks = is_array($site['redes'] ?? null) ? array_values($site['redes']) : [];
+        if (!empty($contact['instagram_url'])) {
+            $networks[0] = (string) $contact['instagram_url'];
+        }
+        if (!empty($contact['facebook_url'])) {
+            $networks[1] = (string) $contact['facebook_url'];
+        }
+        ksort($networks);
+        $site['redes'] = array_values($networks);
+        if (!empty($contact['youtube_url'])) {
+            $site['redes_youtube'] = (string) $contact['youtube_url'];
+        }
+        if (!empty($contact['portal_aluno_url'])) {
+            $site['portal_url'] = (string) $contact['portal_aluno_url'];
+        }
+
+        return $site;
+    }
+
+    /** @return array<string, mixed>|null */
+    private function panelContact(): ?array
+    {
+        if ($this->content === null) {
+            return null;
+        }
+
+        try {
+            return $this->content->contact();
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    private function contentFromPanel(): bool
+    {
+        if ($this->content === null) {
+            return false;
+        }
+
+        try {
+            return $this->content->isFromPanel();
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     /** @return array<string, mixed>|null */
@@ -81,7 +165,7 @@ final class SeoRepository
             } elseif ($type === 'EducationalOrganization') {
                 $block = $this->readJsonLdFile('organizacao.json');
                 if ($block !== null) {
-                    $blocks[] = $block;
+                    $blocks[] = $this->contentFromPanel() ? $this->overlayOrganization($block) : $block;
                 }
             } elseif ($type === 'BreadcrumbList') {
                 $trails = $this->readJsonLdFile('trilhas.json');
@@ -91,6 +175,9 @@ final class SeoRepository
             } elseif ($type === 'Course') {
                 $slug = basename($route);
                 $block = $this->readJsonLdFile("curso-{$slug}.json");
+                if ($this->contentFromPanel()) {
+                    $block = $this->overlayCourse($block, $slug, $pageEntry);
+                }
                 if ($block !== null) {
                     $blocks[] = $block;
                 }
@@ -98,6 +185,176 @@ final class SeoRepository
         }
 
         return $blocks;
+    }
+
+    /**
+     * Refaz contato, redes e unidades da organização com os dados do painel.
+     *
+     * @param array<string, mixed> $block
+     * @return array<string, mixed>
+     */
+    private function overlayOrganization(array $block): array
+    {
+        $site = $this->siteConfig();
+        $baseUrl = rtrim((string) ($site['base_url'] ?? ''), '/');
+        $image = $baseUrl . (string) ($site['imagem_compartilhamento']['url'] ?? '/brand/share/seteban-go-share.png');
+        $phone = (string) ($site['contato']['whatsapp_e164'] ?? '');
+        $email = (string) ($site['contato']['email'] ?? '');
+
+        if ($phone !== '') {
+            $block['telephone'] = $phone;
+        }
+        if ($email !== '') {
+            $block['email'] = $email;
+        }
+        if (isset($block['contactPoint']) && is_array($block['contactPoint'])) {
+            if ($phone !== '') {
+                $block['contactPoint']['telephone'] = $phone;
+            }
+            if ($email !== '') {
+                $block['contactPoint']['email'] = $email;
+            }
+        }
+        $sameAs = array_values(array_filter(array_merge(
+            is_array($site['redes'] ?? null) ? $site['redes'] : [],
+            [$site['redes_youtube'] ?? null]
+        )));
+        if ($sameAs !== []) {
+            $block['sameAs'] = $sameAs;
+        }
+
+        $units = $this->content?->units() ?? [];
+        foreach ($units as $unit) {
+            if (($unit['slug'] ?? null) === 'sede') {
+                $block['address'] = self::postalAddress($unit);
+            }
+        }
+        $block['department'] = array_values(array_map(static function (array $unit) use ($image): array {
+            $department = [
+                '@type' => 'EducationalOrganization',
+                'name' => 'SETEBAN-GO — ' . (string) ($unit['nome'] ?? ''),
+                'image' => $image,
+                'address' => self::postalAddress($unit),
+            ];
+            $phone = self::unitPhoneE164($unit);
+            if ($phone !== null) {
+                $department['telephone'] = $phone;
+            }
+
+            return $department;
+        }, array_filter($units, static fn (array $u): bool => ($u['slug'] ?? null) !== 'sede')));
+
+        return $block;
+    }
+
+    /**
+     * Refaz as turmas (unidades e horários) do curso com os dados do painel. Se o
+     * curso for novo e ainda não tiver arquivo gerado, monta um bloco mínimo.
+     *
+     * @param array<string, mixed>|null $block
+     * @param array<string, mixed> $pageEntry
+     * @return array<string, mixed>|null
+     */
+    private function overlayCourse(?array $block, string $slug, array $pageEntry): ?array
+    {
+        $course = null;
+        foreach ($this->content?->courses() ?? [] as $candidate) {
+            if (($candidate['slug'] ?? null) === $slug) {
+                $course = $candidate;
+                break;
+            }
+        }
+        if ($course === null) {
+            return $block;
+        }
+
+        $site = $this->siteConfig();
+        $baseUrl = rtrim((string) ($site['base_url'] ?? ''), '/');
+        $language = (string) ($site['idioma'] ?? 'pt-BR');
+        $block ??= [
+            '@context' => 'https://schema.org',
+            '@type' => 'Course',
+            '@id' => $baseUrl . '/cursos/' . $slug . '#curso',
+            'name' => (string) ($course['nome'] ?? ''),
+            'description' => (string) ($pageEntry['description'] ?? $course['objetivo'] ?? ''),
+            'url' => $baseUrl . '/cursos/' . $slug,
+            'inLanguage' => $language,
+            'provider' => [
+                '@type' => 'EducationalOrganization',
+                '@id' => $baseUrl . '/#organizacao',
+                'name' => (string) ($site['nome_completo'] ?? 'SETEBAN-GO'),
+            ],
+        ];
+
+        $unitsBySlug = [];
+        foreach ($this->content?->units() ?? [] as $unit) {
+            $unitsBySlug[(string) ($unit['slug'] ?? '')] = $unit;
+        }
+
+        $instances = [];
+        foreach ($course['unidades'] ?? [] as $unitSlug) {
+            $unit = $unitsBySlug[(string) $unitSlug] ?? null;
+            if ($unit === null) {
+                continue;
+            }
+            $instance = [
+                '@type' => 'CourseInstance',
+                'name' => (string) $course['nome'] . ' — ' . (string) $unit['nome'],
+                'courseMode' => 'Onsite',
+                'inLanguage' => $language,
+                'location' => ['@type' => 'Place', 'name' => (string) $unit['nome'], 'address' => self::postalAddress($unit)],
+            ];
+            if (!empty($unit['aulas']) && is_array($unit['aulas'])) {
+                $instance['courseSchedule'] = array_map(static fn (array $slot): array => [
+                    '@type' => 'Schedule',
+                    'byDay' => array_map(
+                        static fn (string $d): string => ContentFormat::SCHEMA_DAYS[$d] ?? $d,
+                        array_values($slot['dias'] ?? [])
+                    ),
+                    'startTime' => (string) ($slot['inicio'] ?? ''),
+                    'endTime' => (string) ($slot['fim'] ?? ''),
+                    'repeatFrequency' => 'P1W',
+                ], $unit['aulas']);
+            }
+            $instances[] = $instance;
+        }
+        $block['hasCourseInstance'] = $instances;
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $unit
+     * @return array<string, string|null>
+     */
+    private static function postalAddress(array $unit): array
+    {
+        $street = (string) ($unit['endereco'] ?? '');
+        if (!empty($unit['bairro'])) {
+            $street .= ', ' . (string) $unit['bairro'];
+        }
+
+        return [
+            '@type' => 'PostalAddress',
+            'streetAddress' => $street,
+            'addressLocality' => (string) ($unit['cidade'] ?? ''),
+            'addressRegion' => (string) ($unit['uf'] ?? 'GO'),
+            'postalCode' => isset($unit['cep']) ? (string) $unit['cep'] : null,
+            'addressCountry' => 'BR',
+        ];
+    }
+
+    /** @param array<string, mixed> $unit */
+    private static function unitPhoneE164(array $unit): ?string
+    {
+        $contacts = is_array($unit['contatos'] ?? null) ? $unit['contatos'] : [];
+        $raw = (string) ($contacts['whatsapp'] ?? $contacts['telefone'] ?? '');
+        $digits = preg_replace('/\D+/', '', $raw) ?? '';
+        if ($digits === '') {
+            return null;
+        }
+
+        return str_starts_with($digits, '55') && strlen($digits) >= 12 ? '+' . $digits : '+55' . $digits;
     }
 
     /** @return list<string> */

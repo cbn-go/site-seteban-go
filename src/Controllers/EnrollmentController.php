@@ -128,10 +128,11 @@ final class EnrollmentController
 
         $site = $this->seo->siteConfig();
         $secretariaPhone = (string) ($site['contato']['whatsapp_e164'] ?? '+5562981631570');
-        $secretariaEmail = (string) $this->config->get(
+        // Ordem: e-mail de destino cadastrado no painel (#150) → MAIL_TO_SECRETARIA → config.json.
+        $secretariaEmail = (string) ($site['contato']['email_inscricoes'] ?? $this->config->get(
             'mail.secretaria_address',
             $site['contato']['email'] ?? 'secretaria@setebango.com.br'
-        );
+        ));
         $cnpj = (string) ($site['cnpj'] ?? '86.919.412/0001-45');
 
         $whatsappUrl = WhatsAppLinkBuilder::forEnrollment($secretariaPhone, $result->data, $courseName, $unitName);

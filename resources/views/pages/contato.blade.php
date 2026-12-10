@@ -7,7 +7,7 @@
     $emailSecretaria = (string) ($site['contato']['email'] ?? 'secretaria@setebango.com.br');
     $instagramUrl = (string) ($site['redes'][0] ?? 'https://www.instagram.com/seteban_go');
     $facebookUrl = (string) ($site['redes'][1] ?? 'https://www.facebook.com/setebango');
-    $horarioSecretaria = (string) ($headquarters['contatos']['atendimento'] ?? 'Segunda, terça e quinta, 19h–22h');
+    $horarioSecretaria = (string) ($site['contato']['atendimento'] ?? $headquarters['contatos']['atendimento'] ?? 'Segunda, terça e quinta, 19h–22h');
     $old = $old ?? [];
     $errors = $errors ?? [];
 @endphp
@@ -190,7 +190,7 @@
     </div>
 </section>
 
-<!-- 3. Endereços das 5 unidades -->
+<!-- 3. Endereços das unidades -->
 <section class="section-alt">
     <div class="container">
         <div class="section-header">
@@ -208,7 +208,7 @@
                 @if(!empty($unit['horario_formatado']))
                 <p class="mt-2 text-small font-medium text-primary-800">{{ $unit['horario_formatado'] }}</p>
                 @else
-                <p class="mt-2"><span class="tag-confirmar">horários a confirmar</span></p>
+                <p class="mt-2"><span class="tag-confirmar">Horário a confirmar com a secretaria</span></p>
                 @endif
             </li>
             @endforeach

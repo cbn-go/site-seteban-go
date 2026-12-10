@@ -4,7 +4,8 @@
     $emailSecretaria = (string) ($site['contato']['email'] ?? 'secretaria@setebango.com.br');
     $instagramUrl = (string) ($site['redes'][0] ?? 'https://www.instagram.com/seteban_go');
     $facebookUrl = (string) ($site['redes'][1] ?? 'https://www.facebook.com/setebango');
-    $portalUrl = (string) ($app['portal_url'] ?? 'https://setebango.edumax.net.br/adm/');
+    $horarioCabecalho = (string) ($site['contato']['atendimento'] ?? 'seg, ter e qui · 19h–22h');
+    $portalUrl = (string) ($site['portal_url'] ?? $app['portal_url'] ?? 'https://setebango.edumax.net.br/adm/');
     $admissionsOpen = (bool) ($app['admissions_open'] ?? true);
     $admissionsLabel = (string) ($app['admissions_label'] ?? 'Inscrições abertas');
     $admissionsTerm = (string) ($app['admissions_term'] ?? '2027.1');
@@ -27,7 +28,7 @@
                     <span>{{ $emailSecretaria }}</span>
                 </a>
             </li>
-            <li class="hidden lg:block">Secretaria: seg, ter e qui · 19h–22h</li>
+            <li class="hidden lg:block">Secretaria: {{ $horarioCabecalho }}</li>
         </ul>
 
         <ul class="flex flex-wrap items-center gap-4">

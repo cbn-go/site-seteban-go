@@ -27,4 +27,18 @@ return [
     'username' => $env('DB_USERNAME', ''),
     'password' => $env('DB_PASSWORD', ''),
     'enrollment_store_enabled' => $envBool('ENROLLMENT_STORE_ENABLED', false),
+
+    // Conteúdo editado no painel da CBN-GO (#35): `files` (JSON do repositório) ou `database`.
+    'content_source' => strtolower((string) $env('CONTENT_SOURCE', 'files')),
+    'content_cache_ttl' => (int) $env('CONTENT_CACHE_TTL', '300'),
+    'content_media_url' => rtrim((string) $env('CONTENT_MEDIA_URL', 'https://painel.cbngo.org.br/storage/seteban'), '/'),
+
+    // Usuário só SELECT nas tabelas de conteúdo (seteban_site_leitura), separado do usuário das inscrições.
+    'read' => [
+        'host' => $env('DB_READ_HOST', $env('DB_HOST', '127.0.0.1')),
+        'port' => (int) $env('DB_READ_PORT', $env('DB_PORT', '3306')),
+        'database' => $env('DB_READ_DATABASE', $env('DB_DATABASE', '')),
+        'username' => $env('DB_READ_USERNAME', ''),
+        'password' => $env('DB_READ_PASSWORD', ''),
+    ],
 ];

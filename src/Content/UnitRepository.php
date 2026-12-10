@@ -4,47 +4,24 @@ declare(strict_types=1);
 
 namespace Seteban\Content;
 
-use RuntimeException;
+use Seteban\Content\Source\ContentSourceInterface;
+use Seteban\Content\Source\FileContentSource;
 
 final class UnitRepository
 {
-    /** @var list<array<string, mixed>>|null */
-    private ?array $unitsCache = null;
+    private readonly ContentSourceInterface $source;
 
     public function __construct(
-        private readonly string $projectRoot,
+        string $projectRoot,
+        ?ContentSourceInterface $source = null,
     ) {
+        $this->source = $source ?? new FileContentSource($projectRoot);
     }
 
     /** @return list<array<string, mixed>> */
     public function all(): array
     {
-        if ($this->unitsCache !== null) {
-            return $this->unitsCache;
-        }
-
-        $path = rtrim($this->projectRoot, '/\\')
-            . DIRECTORY_SEPARATOR . 'content'
-            . DIRECTORY_SEPARATOR . 'dados'
-            . DIRECTORY_SEPARATOR . 'unidades.json';
-
-        if (!is_file($path)) {
-            throw new RuntimeException("Arquivo de unidades não encontrado: {$path}");
-        }
-
-        $raw = file_get_contents($path);
-        if ($raw === false) {
-            throw new RuntimeException("Não foi possível ler o arquivo de unidades: {$path}");
-        }
-
-        $decoded = json_decode($raw, true);
-        if (!is_array($decoded) || !isset($decoded['unidades']) || !is_array($decoded['unidades'])) {
-            throw new RuntimeException("JSON de unidades inválido em {$path}");
-        }
-
-        $this->unitsCache = array_values($decoded['unidades']);
-
-        return $this->unitsCache;
+        return $this->source->units();
     }
 
     /** @return array<string, mixed>|null */

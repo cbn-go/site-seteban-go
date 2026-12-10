@@ -114,6 +114,8 @@ Detalhes em [`resources/brand/README.md`](../resources/brand/README.md).
 
 ## 5. Dados estruturados (JSON-LD)
 
+> **Dados do painel (#35):** com `CONTENT_SOURCE=database`, o site refaz em tempo de execução, a partir do painel, o `contactPoint`, o `sameAs`, o endereço e os `department` da organização, além do `hasCourseInstance` (unidades e horários) de cada curso. Os arquivos de `content/seo/jsonld/` continuam como base e contingência.
+
 Gerados por `scripts/build-seo.py` a partir de `content/dados/`. Nenhum dado desconhecido é inventado.
 
 | Página | Blocos |

@@ -4,47 +4,24 @@ declare(strict_types=1);
 
 namespace Seteban\Content;
 
-use RuntimeException;
+use Seteban\Content\Source\ContentSourceInterface;
+use Seteban\Content\Source\FileContentSource;
 
 final class CourseRepository
 {
-    /** @var list<array<string, mixed>>|null */
-    private ?array $coursesCache = null;
+    private readonly ContentSourceInterface $source;
 
     public function __construct(
-        private readonly string $projectRoot,
+        string $projectRoot,
+        ?ContentSourceInterface $source = null,
     ) {
+        $this->source = $source ?? new FileContentSource($projectRoot);
     }
 
     /** @return list<array<string, mixed>> */
     public function all(): array
     {
-        if ($this->coursesCache !== null) {
-            return $this->coursesCache;
-        }
-
-        $path = rtrim($this->projectRoot, '/\\')
-            . DIRECTORY_SEPARATOR . 'content'
-            . DIRECTORY_SEPARATOR . 'dados'
-            . DIRECTORY_SEPARATOR . 'cursos.json';
-
-        if (!is_file($path)) {
-            throw new RuntimeException("Arquivo de cursos não encontrado: {$path}");
-        }
-
-        $raw = file_get_contents($path);
-        if ($raw === false) {
-            throw new RuntimeException("Não foi possível ler o arquivo de cursos: {$path}");
-        }
-
-        $decoded = json_decode($raw, true);
-        if (!is_array($decoded) || !isset($decoded['cursos']) || !is_array($decoded['cursos'])) {
-            throw new RuntimeException("JSON de cursos inválido em {$path}");
-        }
-
-        $this->coursesCache = array_values($decoded['cursos']);
-
-        return $this->coursesCache;
+        return $this->source->courses();
     }
 
     /** @return array<string, mixed>|null */

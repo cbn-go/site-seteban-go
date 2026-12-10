@@ -59,9 +59,11 @@
                         </p>
                         <p class="text-body text-neutral-600">{{ $course['objetivo'] }}</p>
                         <ul class="grid gap-2 text-small sm:grid-cols-2">
-                            <li>✓ Sede (Goiânia): seg, ter e qui à noite</li>
-                            <li>✓ Renovo e Filadélfia: sexta e sábado</li>
-                            <li>✓ Extensões em Anápolis e Rio Verde</li>
+                            @foreach($units as $unit)
+                                @if(in_array($unit['slug'], $course['unidades'] ?? [], true))
+                                <li>✓ {{ $unit['nome'] }}: {{ $unit['horario_formatado'] ?: 'horário a confirmar' }}</li>
+                                @endif
+                            @endforeach
                             <li>✓ Alinhado à Declaração de Fé da CBN</li>
                         </ul>
                         <div class="card-curso-actions">
@@ -75,7 +77,7 @@
                         <div>
                             <p class="alert-title">Nenhuma turma encontrada nesta modalidade</p>
                             <p class="mt-1 text-small">
-                                No momento, o SETEBAN-GO oferece o <strong>Bacharel Livre em Teologia</strong> na modalidade <strong>Presencial</strong> em cinco unidades em Goiás.
+                                No momento, o SETEBAN-GO oferece o <strong>Bacharel Livre em Teologia</strong> na modalidade <strong>Presencial</strong> em {{ \Seteban\Content\ContentFormat::countWord(count($units)) }} {{ count($units) === 1 ? 'unidade' : 'unidades' }} em Goiás.
                             </p>
                             <p class="mt-4">
                                 <a href="/cursos" class="btn-secondary btn-sm">Ver todos os cursos</a>
@@ -94,7 +96,7 @@
                     Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
                 </a>
                 <p class="mt-4 text-small">
-                    <a href="/o-seminario/unidades" class="link-action">Ver endereços das 5 unidades →</a>
+                    <a href="/o-seminario/unidades" class="link-action">Ver endereços das unidades →</a>
                 </p>
             </aside>
         </div>

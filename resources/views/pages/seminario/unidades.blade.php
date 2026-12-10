@@ -14,7 +14,7 @@
         ]])
         <h1 class="mt-3 text-white">Unidades em Goiás</h1>
         <p class="mt-3 max-w-prose text-body-lg text-primary-200">
-            Sede e extensões Renovo e Filadélfia em Goiânia, além de Anápolis e Rio Verde. Endereços, dias de aula e contatos.
+            {{ \Seteban\Content\ContentFormat::joinList(array_map(static fn (array $u): string => $u['nome'], $units)) }}. Endereços, dias de aula e contatos.
         </p>
     </div>
 </section>
@@ -66,7 +66,7 @@
                                 @if(!empty($unit['horario_formatado']))
                                     {{ $unit['horario_formatado'] }}
                                 @else
-                                    <span class="tag-confirmar">Horários a confirmar</span>
+                                    <span class="tag-confirmar">Horário a confirmar com a secretaria</span>
                                 @endif
                             </dd>
                         </div>

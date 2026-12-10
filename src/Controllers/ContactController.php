@@ -82,10 +82,11 @@ final class ContactController
         }
 
         $site = $this->seo->siteConfig();
-        $secretariaEmail = (string) $this->config->get(
+        // Ordem: e-mail de destino cadastrado no painel (#150) → MAIL_TO_SECRETARIA → config.json.
+        $secretariaEmail = (string) ($site['contato']['email_contato'] ?? $this->config->get(
             'mail.secretaria_address',
             $site['contato']['email'] ?? 'secretaria@setebango.com.br'
-        );
+        ));
 
         $builder = new ContactEmailBuilder();
         try {
