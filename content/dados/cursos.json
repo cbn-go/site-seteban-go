@@ -1,6 +1,6 @@
 {
   "$schema_doc": "content/cursos/README.md",
-  "atualizado": "2026-12-07",
+  "atualizado": "2026-12-11",
   "cursos": [
     {
       "slug": "bacharel-livre-em-teologia",
@@ -17,290 +17,290 @@
       "disciplinas": [
         {
           "ordem": 1,
-          "nome": "Língua Portuguesa Aplicada I",
+          "nome": "Capelania",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 1,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 2,
           "nome": "Aconselhamento Familiar",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 1,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 3,
           "nome": "Exegese Bíblica",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 1,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 4,
           "nome": "Liderança Cristã",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 1,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 5,
           "nome": "Introdução ao Antigo Testamento",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 1,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 6,
           "nome": "Ética Cristã",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 1,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 7,
-          "nome": "Língua Portuguesa Aplicada II",
+          "nome": "Introdução às Línguas Bíblicas (Grego e Hebraico Instrumental)",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 2,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 8,
           "nome": "Plantação, Revitalização e Crescimento de Igrejas",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 2,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 9,
-          "nome": "Teologia Bíblica do Antigo Testamento",
+          "nome": "Didática",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 2,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 10,
-          "nome": "Capelania",
+          "nome": "Apologética",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 2,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 11,
           "nome": "Introdução ao Novo Testamento",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 2,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 12,
           "nome": "Teologia Sistemática I e II – Teontologia e Bibliologia",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 2,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 13,
-          "nome": "Apologética",
+          "nome": "Culto, Liturgia e Adoração",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 3,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 14,
-          "nome": "Didática",
+          "nome": "Teologia Bíblica do Antigo Testamento",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 3,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 15,
           "nome": "Evangelização e Discipulado",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 3,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 16,
           "nome": "Formação Espiritual",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 3,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 17,
           "nome": "História do Cristianismo I (Antiga e Medieval)",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 3,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 18,
           "nome": "Teologia Sistemática III e IV – Antropologia Bíblica e Hamartiologia",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 3,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 19,
-          "nome": "Administração e Direito Eclesiástico",
+          "nome": "Administração Eclesiástica",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 4,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 20,
           "nome": "Evangelho e Cultura",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 4,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 21,
           "nome": "Teologia Bíblica do Novo Testamento",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 4,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 22,
           "nome": "Teologia Prática dos Batistas Nacionais",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 4,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 23,
           "nome": "História do Cristianismo II (Moderna e Contemporânea)",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 4,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 24,
           "nome": "Teologia Sistemática V e VI – Cristologia e Soteriologia",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 4,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 25,
           "nome": "Filosofia e Fé Cristã",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 5,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 26,
-          "nome": "Teologia Bíblica de Missões",
+          "nome": "Teologia Bíblica da Missão",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 5,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 27,
           "nome": "Homilética I",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 5,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 28,
           "nome": "Hermenêutica I",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 5,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 29,
           "nome": "História do Cristianismo III (Brasil, Batistas Nacionais e Avivamentos)",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 5,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 30,
           "nome": "Teologia Sistemática VII e VIII – Pneumatologia e Eclesiologia",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 5,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 31,
           "nome": "Seitas e Heresias",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 6,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 32,
           "nome": "Missão Urbana",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 6,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 33,
           "nome": "Homilética II",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 6,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 34,
           "nome": "Hermenêutica II",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 6,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 35,
           "nome": "Teologia, Vocação e Práticas Pastorais",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 6,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
           "ordem": 36,
           "nome": "Teologia Sistemática IX – Escatologia",
           "tipo": "disciplina",
-          "semestre": null,
-          "carga_horaria": null,
+          "semestre": 6,
+          "carga_horaria": 32,
           "ementa": null
         },
         {
@@ -312,8 +312,8 @@
           "ementa": null
         }
       ],
-      "duracao": null,
-      "carga_horaria_total": null,
+      "duracao": "6 semestres",
+      "carga_horaria_total": 1152,
       "investimento": null,
       "requisitos_admissao": null,
       "unidades": [
@@ -323,12 +323,13 @@
         "anapolis",
         "rio-verde"
       ],
-      "status": "parcial — semestres, carga horária, duração, ementas, investimento e requisitos a confirmar",
+      "status": "parcial — ementas, investimento e requisitos de admissão a confirmar (grade, semestres e carga horária: matriz 2027.1)",
       "fontes": {
-        "disciplinas": "docs/levantamento-institucional-seteban-go.md §4.2",
+        "disciplinas": "docs/levantamento-institucional-seteban-go.md §4.2 (matriz curricular 2027.1)",
         "objetivo": "docs/levantamento-institucional-seteban-go.md §1 (missão)",
         "publico": "docs/sitemap-jornada-personas.md §2 (personas)",
-        "modalidade": "docs/sitemap-jornada-personas.md §1 (premissas)"
+        "modalidade": "docs/sitemap-jornada-personas.md §1 (premissas)",
+        "semestres_carga_horaria": "PDF 09 SETEBAN-GO - Grade Curricular - Bacharel Livre em Teologia (versão 2027.1)"
       }
     }
   ]

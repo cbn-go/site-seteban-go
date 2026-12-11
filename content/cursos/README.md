@@ -2,7 +2,7 @@
 
 > **Referência:** [GitHub Issue #11](https://github.com/cbn-go/site-seteban-go/issues/11) (Sub-issue 3.2 · Épico [#9](https://github.com/cbn-go/site-seteban-go/issues/9))  
 > **Fonte:** [`docs/levantamento-institucional-seteban-go.md`](../../docs/levantamento-institucional-seteban-go.md) §1, §2.2, §4.2 e §5  
-> **Status:** parcial. Semestres, carga horária, duração, ementas, investimento e requisitos de admissão aguardam a coordenação e a secretaria (2026-12-07)
+> **Status:** parcial. Grade, semestres, carga horária e duração seguem a matriz curricular 2027.1 (2026-12-11). Ementas, investimento e requisitos de admissão aguardam a coordenação e a secretaria
 
 | Arquivo | O que é |
 | --- | --- |

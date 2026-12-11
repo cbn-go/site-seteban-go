@@ -153,7 +153,21 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringContainsString('<details', $html);
 
         // Disciplinas oficiais (início, meio, fim e Projeto Final)
-        self::assertStringContainsString('Língua Portuguesa Aplicada I', $html);
+        self::assertStringContainsString('Capelania', $html);
+        self::assertStringContainsString('Introdução às Línguas Bíblicas (Grego e Hebraico Instrumental)', $html);
+        self::assertStringContainsString('Culto, Liturgia e Adoração', $html);
+        self::assertStringContainsString('Administração Eclesiástica', $html);
+        self::assertStringContainsString('Teologia Bíblica da Missão', $html);
+        self::assertStringNotContainsString('Língua Portuguesa Aplicada', $html);
+        self::assertStringNotContainsString('Administração e Direito Eclesiástico', $html);
+        self::assertStringNotContainsString('Teologia Bíblica de Missões', $html);
+
+        // Matriz 2027.1: grade agrupada por semestre, 32 h por disciplina
+        self::assertStringContainsString('1º semestre', $html);
+        self::assertStringContainsString('6º semestre', $html);
+        self::assertStringContainsString('32h', $html);
+        self::assertStringContainsString('6 semestres', $html);
+
         self::assertStringContainsString('Teologia Sistemática I e II – Teontologia e Bibliologia', $html);
         self::assertStringContainsString('Teologia Prática dos Batistas Nacionais', $html);
         self::assertStringContainsString('Teologia Sistemática IX – Escatologia', $html);
