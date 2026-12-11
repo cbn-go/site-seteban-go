@@ -43,10 +43,13 @@ final class CourseRepositoryTest extends TestCase
 
     public function testGroupsCurriculumProvisionallyWhenSemestersAreNull(): void
     {
-        $course = $this->repo->bySlug('bacharel-livre-em-teologia');
-        self::assertNotNull($course);
+        $disciplinas = [];
+        for ($ordem = 1; $ordem <= 36; $ordem++) {
+            $disciplinas[] = ['ordem' => $ordem, 'nome' => "Disc {$ordem}", 'tipo' => 'disciplina', 'semestre' => null];
+        }
+        $disciplinas[] = ['ordem' => 37, 'nome' => 'Projeto Final', 'tipo' => 'projeto-final', 'semestre' => null];
 
-        $grouped = $this->repo->curriculumGroups($course);
+        $grouped = $this->repo->curriculumGroups(['disciplinas' => $disciplinas]);
 
         self::assertTrue($grouped['provisional_grouping']);
         self::assertCount(4, $grouped['groups']);
@@ -59,6 +62,34 @@ final class CourseRepositoryTest extends TestCase
         self::assertSame('Conclusão', $grouped['groups'][3]['title']);
         self::assertCount(1, $grouped['groups'][3]['items']);
         self::assertSame('Projeto Final', $grouped['groups'][3]['items'][0]['nome']);
+    }
+
+    public function testBacharelCurriculumFollowsMatrix20271WithSixSemesters(): void
+    {
+        $course = $this->repo->bySlug('bacharel-livre-em-teologia');
+        self::assertNotNull($course);
+        self::assertSame('6 semestres', $course['duracao']);
+        self::assertSame(1152, $course['carga_horaria_total']);
+
+        $grouped = $this->repo->curriculumGroups($course);
+
+        self::assertFalse($grouped['provisional_grouping']);
+        self::assertSame(
+            ['1º semestre', '2º semestre', '3º semestre', '4º semestre', '5º semestre', '6º semestre', 'Conclusão'],
+            array_column($grouped['groups'], 'title'),
+        );
+
+        $carga = 0;
+        foreach (array_slice($grouped['groups'], 0, 6) as $group) {
+            self::assertCount(6, $group['items']);
+            foreach ($group['items'] as $item) {
+                $carga += (int) $item['carga_horaria'];
+            }
+        }
+        self::assertSame(1152, $carga);
+        self::assertSame('Capelania', $grouped['groups'][0]['items'][0]['nome']);
+        self::assertSame('Culto, Liturgia e Adoração', $grouped['groups'][2]['items'][0]['nome']);
+        self::assertSame('Projeto Final', $grouped['groups'][6]['items'][0]['nome']);
     }
 
     public function testGroupsCurriculumByOfficialSemesterWhenSemestersExist(): void

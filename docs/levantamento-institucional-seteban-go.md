@@ -161,32 +161,32 @@ O mesmo Manual traz os Princípios Batistas (Parte 1, item A) e o Pacto das Igre
 
 Quadro docente **em composição**. Para o site, apresentar por ora a grade do **Bacharel Livre em Teologia** (36 disciplinas + Projeto Final):
 
-1. Língua Portuguesa Aplicada I  
+1. Capelania  
 2. Aconselhamento Familiar  
 3. Exegese Bíblica  
 4. Liderança Cristã  
 5. Introdução ao Antigo Testamento  
 6. Ética Cristã  
-7. Língua Portuguesa Aplicada II  
+7. Introdução às Línguas Bíblicas (Grego e Hebraico Instrumental)  
 8. Plantação, Revitalização e Crescimento de Igrejas  
-9. Teologia Bíblica do Antigo Testamento  
-10. Capelania  
+9. Didática  
+10. Apologética  
 11. Introdução ao Novo Testamento  
 12. Teologia Sistemática I e II – Teontologia e Bibliologia  
-13. Apologética  
-14. Didática  
+13. Culto, Liturgia e Adoração  
+14. Teologia Bíblica do Antigo Testamento  
 15. Evangelização e Discipulado  
 16. Formação Espiritual  
 17. História do Cristianismo I (Antiga e Medieval)  
 18. Teologia Sistemática III e IV – Antropologia Bíblica e Hamartiologia  
-19. Administração e Direito Eclesiástico  
+19. Administração Eclesiástica  
 20. Evangelho e Cultura  
 21. Teologia Bíblica do Novo Testamento  
 22. Teologia Prática dos Batistas Nacionais  
 23. História do Cristianismo II (Moderna e Contemporânea)  
 24. Teologia Sistemática V e VI – Cristologia e Soteriologia  
 25. Filosofia e Fé Cristã  
-26. Teologia Bíblica de Missões  
+26. Teologia Bíblica da Missão  
 27. Homilética I  
 28. Hermenêutica I  
 29. História do Cristianismo III (Brasil, Batistas Nacionais e Avivamentos)  
@@ -197,7 +197,7 @@ Quadro docente **em composição**. Para o site, apresentar por ora a grade do *
 34. Hermenêutica II  
 35. Teologia, Vocação e Práticas Pastorais  
 36. Teologia Sistemática IX – Escatologia  
-37. Projeto Final  
+37. Projeto Final
 
 ---
 

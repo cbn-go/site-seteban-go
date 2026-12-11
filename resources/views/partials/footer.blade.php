@@ -12,9 +12,12 @@
     $sedeEndereco = !empty($headquarters)
         ? trim(($headquarters['endereco'] ?? '') . ', ' . ($headquarters['bairro'] ?? '') . ' — ' . ($headquarters['cidade'] ?? 'Goiânia') . '/' . ($headquarters['uf'] ?? 'GO'))
         : 'Av. Independência, nº 4565, Setor Central — Goiânia/GO';
-    $anapolisEndereco = !empty($anapolis)
-        ? trim(($anapolis['endereco'] ?? '') . ', ' . ($anapolis['bairro'] ?? '') . ' — ' . ($anapolis['cidade'] ?? 'Anápolis') . '/' . ($anapolis['uf'] ?? 'GO'))
-        : 'Av. Presidente Kennedy, nº 39, Maracanã — Anápolis/GO';
+    // "Extensão Renovo — Goiânia" → "Renovo"; a cidade vem do cadastro da unidade.
+    $extensionNames = array_map(
+        static fn (array $unit): string => trim((string) preg_replace(['/^\s*Extens(ão|ao)\s+/iu', '/\s*[—–-].*$/u'], '', (string) ($unit['nome'] ?? ''))),
+        $extensions ?? []
+    );
+    $extensionCities = array_values(array_unique(array_filter(array_map(static fn (array $unit): string => (string) ($unit['cidade'] ?? ''), $extensions ?? []))));
     $horarioSecretaria = (string) ($site['contato']['atendimento'] ?? $headquarters['contatos']['atendimento'] ?? 'Segunda, terça e quinta, 19h–22h');
 @endphp
 
@@ -69,7 +72,7 @@
             <h2 class="text-h4 text-white">Atendimento</h2>
             <ul class="mt-2 space-y-2 text-small lg:mt-4">
                 <li>
-                    <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="footer-link">
+                    <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="footer-link">
                         WhatsApp {{ $whatsappDisplay }}<span class="sr-only"> (abre em nova aba)</span>
                     </a>
                 </li>
@@ -85,9 +88,11 @@
     <div class="border-t border-primary-800/80">
         <div class="container grid gap-4 pb-12 pt-6 text-small md:grid-cols-2 lg:grid-cols-3 lg:items-center">
             <p><strong class="text-white">Sede Goiânia:</strong> {{ $sedeEndereco }}</p>
-            <p><strong class="text-white">Extensão Anápolis:</strong> {{ $anapolisEndereco }}</p>
+            @if($extensionNames !== [])
+            <p><strong class="text-white">{{ count($extensionNames) === 1 ? 'Extensão' : 'Extensões' }}:</strong> {{ \Seteban\Content\ContentFormat::joinList($extensionNames) }}{{ $extensionCities !== [] ? ' — ' . \Seteban\Content\ContentFormat::joinList($extensionCities) . '/GO' : '' }}</p>
+            @endif
             <p class="lg:text-right">
-                <a href="/o-seminario/unidades" class="footer-link font-semibold text-white">Ver todas as unidades em Goiás →</a>
+                <a href="/o-seminario/unidades" class="footer-link font-semibold text-white">Ver endereços e horários das unidades →</a>
             </p>
         </div>
     </div>

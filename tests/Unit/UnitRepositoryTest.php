@@ -20,7 +20,8 @@ final class UnitRepositoryTest extends TestCase
     {
         $units = $this->repo->all();
 
-        self::assertCount(5, $units);
+        self::assertCount(3, $units);
+        self::assertSame(['sede', 'renovo', 'filadelfia'], array_column($units, 'slug'), 'Anápolis e Rio Verde são independentes e ficam fora');
         self::assertSame('sede', $units[0]['slug']);
     }
 
@@ -37,11 +38,12 @@ final class UnitRepositoryTest extends TestCase
 
     public function testFindsUnitBySlugAndReturnsNullWhenUnknown(): void
     {
-        $anapolis = $this->repo->bySlug('anapolis');
+        $filadelfia = $this->repo->bySlug('filadelfia');
 
-        self::assertNotNull($anapolis);
-        self::assertSame('Anápolis', $anapolis['cidade']);
-        self::assertSame('Av. Presidente Kennedy, nº 39', $anapolis['endereco']);
+        self::assertNotNull($filadelfia);
+        self::assertSame('Goiânia', $filadelfia['cidade']);
+        self::assertSame('Rua Inhanduí, nº 87', $filadelfia['endereco']);
+        self::assertNull($this->repo->bySlug('anapolis'));
         self::assertNull($this->repo->bySlug('unidade-inexistente'));
     }
 
@@ -49,7 +51,7 @@ final class UnitRepositoryTest extends TestCase
     {
         $extensions = $this->repo->extensions();
 
-        self::assertCount(4, $extensions);
+        self::assertCount(2, $extensions);
         foreach ($extensions as $ext) {
             self::assertSame('extensao', $ext['tipo']);
         }
@@ -59,11 +61,9 @@ final class UnitRepositoryTest extends TestCase
     {
         $sede = $this->repo->headquarters();
         $renovo = $this->repo->bySlug('renovo');
-        $anapolis = $this->repo->bySlug('anapolis');
 
         self::assertNotNull($sede);
         self::assertNotNull($renovo);
-        self::assertNotNull($anapolis);
 
         $sedeSchedule = UnitRepository::formatSchedule($sede);
         self::assertNotNull($sedeSchedule);
@@ -78,6 +78,6 @@ final class UnitRepositoryTest extends TestCase
         self::assertStringContainsString('Sábado', $renovoSchedule);
         self::assertStringContainsString('14h00–20h00', $renovoSchedule);
 
-        self::assertNull(UnitRepository::formatSchedule($anapolis));
+        self::assertNull(UnitRepository::formatSchedule(['slug' => 'sem-aulas', 'aulas' => null]));
     }
 }

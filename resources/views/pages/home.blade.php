@@ -21,11 +21,11 @@
                 <span class="carousel-tag">Inscrições abertas · {{ $admissionsTerm }}</span>
                 <h2 class="carousel-title">{{ $site['slogan'] ?? 'Teologia ao seu alcance' }}</h2>
                 <p class="mx-auto mt-5 max-w-2xl text-body-lg text-primary-100">
-                    Bacharel Livre em Teologia com aulas presenciais à noite ou aos fins de semana em Goiânia, Anápolis e Rio Verde.
+                    Bacharel Livre em Teologia com aulas presenciais à noite ou aos fins de semana em Goiânia.
                 </p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <a href="/matriculas#inscricao" class="btn-primary btn-lg">Quero me inscrever</a>
-                    <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
+                    <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
                         Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
                     </a>
                 </div>
@@ -199,7 +199,8 @@
             <p class="eyebrow">Onde estudar</p>
             <h2 class="mt-2">Uma unidade perto da sua igreja</h2>
             <p class="mt-4 text-neutral-600">
-                O SETEBAN-GO mantém a sede em Goiânia e quatro extensões distribuídas em Goiânia, Anápolis e Rio Verde, com turmas pensadas para quem trabalha e serve na igreja local.
+                @php $extensionCount = max(0, count($units ?? []) - 1); @endphp
+                O SETEBAN-GO mantém a sede{{ $extensionCount > 0 ? ' e ' . \Seteban\Content\ContentFormat::countWord($extensionCount) . ($extensionCount === 1 ? ' extensão' : ' extensões') : '' }} em Goiânia, com turmas pensadas para quem trabalha e serve na igreja local.
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="/o-seminario/unidades" class="btn-secondary">Ver endereços e contatos</a>
@@ -255,7 +256,7 @@
             <p class="eyebrow">Dúvidas</p>
             <h2 class="mt-2">Perguntas frequentes</h2>
             <p class="mt-4 text-neutral-600">Ainda com dúvida? A secretaria acadêmica responde pelo WhatsApp.</p>
-            <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-6">
+            <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-6">
                 Falar com a secretaria<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span>
             </a>
         </div>
@@ -310,7 +311,7 @@
         </div>
         <div class="flex flex-wrap gap-3">
             <a href="/matriculas#inscricao" class="btn-primary btn-lg">Inscreva-se</a>
-            <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
+            <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
                 Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
             </a>
         </div>

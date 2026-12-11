@@ -40,7 +40,7 @@
             </div>
             <div>
                 <p class="eyebrow">Crescimento</p>
-                <h2 class="mt-2">Expansão pelo estado</h2>
+                <h2 class="mt-2">Extensões em Goiânia</h2>
                 <div class="prose-seteban mt-4 space-y-4">
                     {!! $sections['expansao-pelo-estado']['html'] ?? '' !!}
                 </div>
@@ -112,7 +112,7 @@
         <h2 class="text-white">Faça parte desta história</h2>
         <div class="flex flex-wrap gap-3">
             <a href="/matriculas#inscricao" class="btn-primary btn-lg">Quero estudar teologia</a>
-            <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
+            <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
                 Falar com a secretaria<span class="sr-only"> (abre em nova aba)</span>
             </a>
         </div>
