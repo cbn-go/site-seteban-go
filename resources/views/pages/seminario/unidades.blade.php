@@ -76,7 +76,7 @@
                             <div>
                                 <dt class="inline font-semibold text-primary-900">WhatsApp:</dt>
                                 <dd class="inline">
-                                    <a href="https://wa.me/{{ $unitWaDigits }}" target="_blank" rel="noopener noreferrer">
+                                    <a href="{{ \Seteban\View\WhatsApp::url($unitWaDigits, \Seteban\View\WhatsApp::aboutUnit($unit['nome'])) }}" target="_blank" rel="noopener noreferrer">
                                         {{ $contatos['whatsapp'] }}<span class="sr-only"> (abre em nova aba)</span>
                                     </a>
                                 </dd>
@@ -125,7 +125,7 @@
             <h2 class="text-white">Dúvida sobre qual unidade escolher?</h2>
             <p class="mt-2 text-primary-200">A secretaria acadêmica orienta sobre a turma e os horários mais próximos da sua igreja.</p>
         </div>
-        <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-lg">
+        <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-lg">
             Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
         </a>
     </div>

@@ -144,7 +144,7 @@ final class Application
                     'app' => $this->config->get('app', []),
                     'navItems' => Navigation::primaryItemsForPath(''),
                     'headquarters' => $this->safeLoadUnit('sede'),
-                    'anapolis' => $this->safeLoadUnit('anapolis'),
+                    'extensions' => $this->safeLoadExtensions(),
                     'currentPath' => $request->path,
                     'error_detail' => $detail,
                 ]);
@@ -317,6 +317,16 @@ final class Application
     }
 
     /** @return array<string, mixed>|null */
+    /** @return list<array<string, mixed>> */
+    private function safeLoadExtensions(): array
+    {
+        try {
+            return $this->units->extensions();
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
     private function safeLoadUnit(string $slug): ?array
     {
         try {

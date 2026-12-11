@@ -2,7 +2,7 @@
     $whatsappE164 = preg_replace('/\D+/', '', (string) ($site['contato']['whatsapp_e164'] ?? '5562981631570'));
 @endphp
 
-<a href="https://wa.me/{{ $whatsappE164 }}"
+<a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}"
    target="_blank"
    rel="noopener noreferrer"
    class="btn-whatsapp-float"

@@ -237,7 +237,7 @@
         </div>
         <div class="flex flex-wrap gap-3">
             <a href="/matriculas?curso={{ $course['slug'] }}#inscricao" class="btn-primary btn-lg">Inscreva-se</a>
-            <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
+            <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164, \Seteban\View\WhatsApp::aboutCourse($course['nome'])) }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
                 Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
             </a>
         </div>

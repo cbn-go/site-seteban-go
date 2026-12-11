@@ -1,9 +1,9 @@
 ---
 title: O Seminário
 slug: /o-seminario
-meta_description: "SETEBAN-GO: Seminário Teológico Batista Nacional de Goiás, mantido pela CBN-GO desde 1982. Formação teológica em Goiânia, Anápolis e Rio Verde."
+meta_description: "SETEBAN-GO: Seminário Teológico Batista Nacional de Goiás, mantido pela CBN-GO desde 1982. Formação teológica em Goiânia."
 status: rascunho — aguardando revisão da diretoria
-updated: 2026-12-07
+updated: 2026-12-11
 sources: [levantamento §1, §2.1, §4.2, §5]
 ---
 
@@ -19,13 +19,11 @@ Nosso lema está em 2 Timóteo 2.2:
 
 ## Teologia ao seu alcance
 
-Hoje o SETEBAN-GO oferece o **Bacharel Livre em Teologia**, com 36 disciplinas e Projeto Final, em cinco unidades no estado:
+Hoje o SETEBAN-GO oferece o **Bacharel Livre em Teologia**, com 36 disciplinas e Projeto Final, em três unidades em Goiânia:
 
 - **Sede — Goiânia**, nas dependências da IV Igreja Batista;
 - **Extensão Renovo — Goiânia**;
-- **Extensão Filadélfia — Goiânia**;
-- **Extensão Anápolis**;
-- **Extensão Rio Verde**.
+- **Extensão Filadélfia — Goiânia**.
 
 As aulas acontecem à noite durante a semana, na sede, ou às sextas e sábados, nas extensões de Goiânia, para que o aluno possa estudar sem deixar o trabalho, a família e a igreja local.
 

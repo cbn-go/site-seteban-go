@@ -3,7 +3,7 @@ title: Nossa história
 slug: /o-seminario/historia
 meta_description: "A história do SETEBAN-GO desde 1982: um seminário nascido com a CBN em Goiás para formar aqui os pastores e líderes do trabalho batista nacional."
 status: rascunho — aguardando revisão da diretoria
-updated: 2026-12-07
+updated: 2026-12-11
 sources: [levantamento §2.1, §2.2, §2.3]
 ---
 
@@ -23,9 +23,7 @@ Em 18 de março de 1994, o seminário foi formalizado como associação: o SETEB
 
 ## Expansão pelo estado
 
-Em **2 de março de 1997**, o seminário abriu a **extensão de Anápolis**, idealizada pelo Pr. Jesus Aparecido dos Santos Silva e pelos missionários Thadeu Pereira de Araújo e Márcia Ferreira Naves de Araújo.
-
-Hoje o seminário também conta com as extensões Renovo e Filadélfia, em Goiânia, e com a extensão de Rio Verde. Desde 2011, o **CONAD**, Conselho de Administração dos Seminários Teológicos Batistas de Goiás, coordena a governança de todas as unidades.
+Hoje o seminário também conta com as extensões **Renovo** e **Filadélfia**, em Goiânia, vinculadas à diretoria da sede. Desde 2011, o **CONAD**, Conselho de Administração dos Seminários Teológicos Batistas de Goiás, coordena a governança das unidades.
 
 Em 2026, o seminário lançou a nova grade do **Bacharel Livre em Teologia**, com 36 disciplinas e Projeto Final.
 
@@ -36,11 +34,10 @@ Em 2026, o seminário lançou a nova grade do **Bacharel Livre em Teologia**, co
 | 16 set 1967 | Fundação da Convenção Batista Nacional, com participação da Quarta Igreja Batista de Goiânia |
 | ago 1982 | Fundação do SETEBAN em Goiânia; o Pr. Marcelino Cardoso dirige os dez primeiros anos |
 | 18 mar 1994 | Formalização institucional: registro da associação SETEBAN-GO |
-| 2 mar 1997 | Abertura da extensão de Anápolis |
 | 2011 | Consolidação da governança acadêmica e criação do CONAD |
 | 10 mar 2020 | Registro do Estatuto vigente |
 | 2026 | Nova grade do Bacharel Livre em Teologia (36 disciplinas + Projeto Final) |
-| jan 2027 | Formatura da turma concluinte (prevista) |
+| 30 jan 2027 | Formatura da turma concluinte |
 
 ## Hoje
 

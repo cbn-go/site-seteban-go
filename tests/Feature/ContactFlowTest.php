@@ -22,7 +22,7 @@ final class ContactFlowTest extends TestCase
         $this->projectRoot = dirname(__DIR__, 2);
     }
 
-    public function testGetContatoRendersChannelsFormAndAllFiveUnitAddresses(): void
+    public function testGetContatoRendersChannelsFormAndGoianiaUnitAddresses(): void
     {
         $session = new ArraySessionStore();
         $sent = [];
@@ -36,8 +36,11 @@ final class ContactFlowTest extends TestCase
         self::assertStringContainsString('name="_token"', $html);
         self::assertStringContainsString('name="mensagem"', $html);
         self::assertStringContainsString('Av. Independência, nº 4565', $html);
-        self::assertStringContainsString('Extensão Anápolis', $html);
-        self::assertStringContainsString('Extensão Rio Verde', $html);
+        self::assertStringContainsString('Extensão Renovo', $html);
+        self::assertStringContainsString('Extensão Filadélfia', $html);
+        // Anápolis e Rio Verde são independentes e não aparecem neste site.
+        self::assertStringNotContainsString('Anápolis', $html);
+        self::assertStringNotContainsString('Rio Verde', $html);
     }
 
     public function testValidContactPostSendsMailToSecretariaAndRedirects(): void

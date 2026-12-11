@@ -20,7 +20,7 @@ O manual traz o logotipo em vetor; os SVGs abaixo saíram dele com `pdftocairo -
 
 ## Imagem de compartilhamento
 
-Fundo Azul Profundo `#14254A`, logotipo horizontal branco, um fio Vermelho Chama `#E52421`, "Teologia ao seu alcance" em Montserrat ExtraBold branco e "Bacharel Livre em Teologia · Goiânia · Anápolis · Rio Verde" em Montserrat Medium `#BCC7DC`. Todo o conteúdo fica a pelo menos 80 px das bordas.
+Fundo Azul Profundo `#14254A`, logotipo horizontal branco, um fio Vermelho Chama `#E52421`, "Teologia ao seu alcance" em Montserrat ExtraBold branco e "Bacharel Livre em Teologia · Presencial em Goiânia" em Montserrat Medium `#BCC7DC`. Todo o conteúdo fica a pelo menos 80 px das bordas.
 
 Para regenerar o PNG, coloque o SVG num HTML de 1200 × 630 que carregue a Montserrat (pesos 500 e 800) do Google Fonts. Depois tire a captura com o Edge headless (`--window-size=1200,630 --virtual-time-budget=8000 --screenshot`) e confira com o PIL se o tamanho é exatamente 1200 × 630.
 

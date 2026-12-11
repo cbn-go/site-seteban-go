@@ -30,7 +30,7 @@
             <div class="feature">
                 <h2 class="text-h4">WhatsApp da secretaria</h2>
                 <p class="mt-1 text-small text-neutral-600">Canal oficial de atendimento e matrículas.</p>
-                <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-4 w-full">
+                <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-4 w-full">
                     {{ $whatsappDisplay }}<span class="sr-only"> (abre em nova aba)</span>
                 </a>
             </div>

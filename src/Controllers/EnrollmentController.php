@@ -22,6 +22,7 @@ use Seteban\Security\SessionStoreInterface;
 use Seteban\Services\WhatsAppLinkBuilder;
 use Seteban\View\Navigation;
 use Seteban\View\ViewRendererInterface;
+use Seteban\View\WhatsApp;
 
 final class EnrollmentController
 {
@@ -52,7 +53,7 @@ final class EnrollmentController
                 'curso' => 'Bacharel Livre em Teologia',
                 'modalidade' => '',
                 'unidade' => '',
-                'whatsapp_url' => 'https://wa.me/' . $waDigits,
+                'whatsapp_url' => WhatsApp::url($waDigits, WhatsApp::ENROLLMENT_MESSAGE),
             ];
         }
 
@@ -206,7 +207,7 @@ final class EnrollmentController
             'app' => $this->config->get('app', []),
             'navItems' => Navigation::primaryItemsForPath($route),
             'headquarters' => $this->units->headquarters(),
-            'anapolis' => $this->units->bySlug('anapolis'),
+            'extensions' => $this->units->extensions(),
             'currentPath' => $route,
             'courses' => $this->courses->all(),
             'units' => $allUnits,

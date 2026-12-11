@@ -1,9 +1,9 @@
 ---
 title: Diretoria e liderança
 slug: /o-seminario/diretoria
-meta_description: "Diretoria do SETEBAN-GO: diretor da sede, coordenação pedagógica, diretores das extensões e o CONAD, conselho que administra os seminários em Goiás."
+meta_description: "Diretoria do SETEBAN-GO: diretor da sede, coordenação pedagógica e o CONAD, conselho que administra os seminários batistas nacionais em Goiás."
 status: rascunho — aguardando revisão da diretoria
-updated: 2026-12-07
+updated: 2026-12-11
 sources: [levantamento §2.2, §4.1, §4.2, §5.1, §5.4]
 ---
 
@@ -23,18 +23,9 @@ Pastor da Igreja Batista do Deus Triúno (IBDT), em Goiânia, e diretor do SETEB
 
 As extensões **Renovo** e **Filadélfia**, em Goiânia, são vinculadas à diretoria da sede.
 
-## Extensões
-
-| Extensão | Diretor (2026–2028) |
-| --- | --- |
-| Anápolis | Pr. Jesus Aparecido dos Santos Silva |
-| Rio Verde | Pr. Antônio Ulisses Azeredo |
-
-Os diretores da sede e das extensões foram eleitos para o biênio 2026–2028 conforme a Ata nº 23 do CONAD, averbada em 21/07/2026.
-
 ## CONAD — Conselho de Administração
 
-O CONAD é o Conselho de Administração dos Seminários Teológicos Batistas de Goiás, criado em 2011. É eleito pela Assembleia Geral (CONPLEX) da CBN-GO para mandato de 2 anos e tem autonomia sobre as diretorias de cada unidade: Goiânia e Aparecida de Goiânia (sede), Anápolis e Rio Verde. Cada unidade tem diretoria própria, indicada pelo CONAD para mandato de 2 anos, renovável. O Conselho Fiscal é o mesmo da CBN-GO, e as extensões operam sob o CNPJ do SETEBAN-GO.
+O CONAD é o Conselho de Administração dos Seminários Teológicos Batistas de Goiás, criado em 2011. É eleito pela Assembleia Geral (CONPLEX) da CBN-GO para mandato de 2 anos e tem autonomia sobre as diretorias das unidades. Cada unidade tem diretoria própria, indicada pelo CONAD para mandato de 2 anos, renovável. O Conselho Fiscal é o mesmo da CBN-GO, e as extensões operam sob o CNPJ do SETEBAN-GO.
 
 **Composição de 26/11/2025 a 26/11/2027:**
 
