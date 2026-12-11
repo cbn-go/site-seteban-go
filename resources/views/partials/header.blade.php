@@ -16,7 +16,7 @@
     <div class="container flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
         <ul class="flex flex-wrap items-center gap-x-5 gap-y-1">
             <li>
-                <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5">
+                <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5">
                     <svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
                     <span>{{ $whatsappDisplay }}</span>
                     <span class="sr-only"> (WhatsApp, abre em nova aba)</span>

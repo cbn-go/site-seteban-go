@@ -223,7 +223,7 @@ final class PageController
             'app' => $this->config->get('app', []),
             'navItems' => Navigation::primaryItemsForPath($navPath),
             'headquarters' => $this->units->headquarters(),
-            'anapolis' => $this->units->bySlug('anapolis'),
+            'extensions' => $this->units->extensions(),
             'currentPath' => $navPath,
         ];
     }

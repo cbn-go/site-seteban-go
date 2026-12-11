@@ -140,7 +140,7 @@ final class ContactController
             'app' => $this->config->get('app', []),
             'navItems' => Navigation::primaryItemsForPath($route),
             'headquarters' => $this->units->headquarters(),
-            'anapolis' => $this->units->bySlug('anapolis'),
+            'extensions' => $this->units->extensions(),
             'currentPath' => $route,
             'units' => $allUnits,
             'csrfToken' => $this->csrf->token(),

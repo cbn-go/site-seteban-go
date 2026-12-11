@@ -32,7 +32,7 @@ final class EnrollmentFlowTest extends TestCase
         $repo = new RecordingEnrollmentRepository();
         $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
 
-        $response = $app->handle(new Request('GET', '/matriculas', ['unidade' => 'anapolis', 'curso' => 'bacharel-livre-em-teologia']));
+        $response = $app->handle(new Request('GET', '/matriculas', ['unidade' => 'renovo', 'curso' => 'bacharel-livre-em-teologia']));
         $html = $response->body;
 
         self::assertSame(200, $response->statusCode);
@@ -49,7 +49,7 @@ final class EnrollmentFlowTest extends TestCase
         self::assertStringContainsString('name="modalidade"', $html);
         self::assertStringContainsString('name="unidade"', $html);
         self::assertStringContainsString('name="lgpd"', $html);
-        self::assertMatchesRegularExpression('/<option[^>]*value="anapolis"[^>]*selected/', $html);
+        self::assertMatchesRegularExpression('/<option[^>]*value="renovo"[^>]*selected/', $html);
         self::assertCount(0, $repo->stored);
     }
 
@@ -224,12 +224,12 @@ final class EnrollmentFlowTest extends TestCase
             'nome' => 'Rebeca Lima',
             'email' => 'rebeca@igreja.org.br',
             'whatsapp' => '(62) 99123-4567',
-            'cidade_uf' => 'Rio Verde/GO',
-            'igreja' => 'IBN Rio Verde',
+            'cidade_uf' => 'Goiânia/GO',
+            'igreja' => 'IBN Filadélfia',
             'pastor' => '',
             'curso' => 'bacharel-livre-em-teologia',
             'modalidade' => 'Presencial',
-            'unidade' => 'rio-verde',
+            'unidade' => 'filadelfia',
             'lgpd' => '1',
         ]));
 
