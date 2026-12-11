@@ -1,6 +1,6 @@
 {
   "$schema_doc": "content/cursos/README.md",
-  "atualizado": "2026-12-07",
+  "atualizado": "2026-12-11",
   "unidades": [
     {
       "slug": "sede",
@@ -119,41 +119,6 @@
         }
       ],
       "fonte": "docs/levantamento-institucional-seteban-go.md §2.2, §5.3"
-    },
-    {
-      "slug": "anapolis",
-      "nome": "Extensão Anápolis",
-      "tipo": "extensao",
-      "igreja": null,
-      "endereco": "Av. Presidente Kennedy, nº 39",
-      "bairro": "Maracanã",
-      "cidade": "Anápolis",
-      "uf": "GO",
-      "cep": "75040-040",
-      "direcao": "Pr. Jesus Aparecido dos Santos Silva",
-      "vinculada_a": null,
-      "inicio": "1997-03-02",
-      "contatos": null,
-      "aulas": null,
-      "pendente": "Telefone, e-mail e horários de aula a confirmar com a direção da extensão",
-      "fonte": "docs/levantamento-institucional-seteban-go.md §2.2, §5.4"
-    },
-    {
-      "slug": "rio-verde",
-      "nome": "Extensão Rio Verde",
-      "tipo": "extensao",
-      "igreja": null,
-      "endereco": "Rua Sebastião Freitas da Silva, nº 36",
-      "bairro": "Vila Amália",
-      "cidade": "Rio Verde",
-      "uf": "GO",
-      "cep": "75906-252",
-      "direcao": "Pr. Antônio Ulisses Azeredo",
-      "vinculada_a": null,
-      "contatos": null,
-      "aulas": null,
-      "pendente": "Telefone, e-mail e horários de aula a confirmar com a direção da extensão",
-      "fonte": "docs/levantamento-institucional-seteban-go.md §2.2, §5.4"
     }
   ]
 }

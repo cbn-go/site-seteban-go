@@ -286,7 +286,7 @@
 
                 <div class="mt-6 border-t border-neutral-200 pt-6">
                     <p class="text-small text-neutral-600">Prefere tirar dúvidas antes de enviar o formulário?</p>
-                    <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-2">
+                    <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164, \Seteban\View\WhatsApp::ENROLLMENT_MESSAGE) }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-2">
                         Falar no WhatsApp {{ $whatsappDisplay }}<span class="sr-only"> (abre em nova aba)</span>
                     </a>
                 </div>

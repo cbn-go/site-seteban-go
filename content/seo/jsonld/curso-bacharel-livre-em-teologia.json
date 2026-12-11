@@ -3,7 +3,7 @@
   "@type": "Course",
   "@id": "https://seteban.cbngo.org.br/cursos/bacharel-livre-em-teologia#curso",
   "name": "Bacharel Livre em Teologia",
-  "description": "Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais em Goiânia, Anápolis e Rio Verde.",
+  "description": "Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais à noite ou aos fins de semana em Goiânia.",
   "url": "https://seteban.cbngo.org.br/cursos/bacharel-livre-em-teologia",
   "inLanguage": "pt-BR",
   "provider": {
@@ -131,42 +131,6 @@
           "repeatFrequency": "P1W"
         }
       ]
-    },
-    {
-      "@type": "CourseInstance",
-      "name": "Bacharel Livre em Teologia — Extensão Anápolis",
-      "courseMode": "Onsite",
-      "inLanguage": "pt-BR",
-      "location": {
-        "@type": "Place",
-        "name": "Extensão Anápolis",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Av. Presidente Kennedy, nº 39, Maracanã",
-          "addressLocality": "Anápolis",
-          "addressRegion": "GO",
-          "postalCode": "75040-040",
-          "addressCountry": "BR"
-        }
-      }
-    },
-    {
-      "@type": "CourseInstance",
-      "name": "Bacharel Livre em Teologia — Extensão Rio Verde",
-      "courseMode": "Onsite",
-      "inLanguage": "pt-BR",
-      "location": {
-        "@type": "Place",
-        "name": "Extensão Rio Verde",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Rua Sebastião Freitas da Silva, nº 36, Vila Amália",
-          "addressLocality": "Rio Verde",
-          "addressRegion": "GO",
-          "postalCode": "75906-252",
-          "addressCountry": "BR"
-        }
-      }
     }
   ]
 }

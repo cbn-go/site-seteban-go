@@ -68,7 +68,8 @@ final class LayoutMasterTest extends TestCase
         self::assertStringContainsString('2 Timóteo 2.2', $html);
         self::assertStringContainsString('86.919.412/0001-45', $html);
         self::assertStringContainsString('Av. Independência, nº 4565', $html);
-        self::assertStringContainsString('Av. Presidente Kennedy, nº 39', $html);
+        self::assertStringContainsString('Renovo e Filadélfia — Goiânia/GO', $html);
+        self::assertStringNotContainsString('Anápolis', $html);
         self::assertStringContainsString('https://cbngo.org.br', $html);
         self::assertStringContainsString('https://www.instagram.com/seteban_go', $html);
         self::assertStringContainsString('https://www.facebook.com/setebango', $html);

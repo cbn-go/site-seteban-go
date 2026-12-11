@@ -1,9 +1,9 @@
 ---
 title: Bacharel Livre em Teologia
 slug: /cursos/bacharel-livre-em-teologia
-meta_description: "Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais em Goiânia, Anápolis e Rio Verde."
+meta_description: "Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais à noite ou aos fins de semana em Goiânia."
 status: parcial — semestres, carga horária, duração e requisitos a confirmar com a coordenação
-updated: 2026-12-07
+updated: 2026-12-11
 sources: [content/dados/cursos.json, content/dados/unidades.json, levantamento §1, §4.2, §5, sitemap §2]
 ---
 
@@ -27,7 +27,7 @@ Preparar líderes e obreiros fundamentados nas Escrituras e sólidos na doutrina
 | --- | --- |
 | Disciplinas | 36 + Projeto Final |
 | Modalidade | Presencial |
-| Unidades | Sede (Goiânia), Renovo (Goiânia), Filadélfia (Goiânia), Anápolis e Rio Verde |
+| Unidades | Sede, Renovo e Filadélfia, em Goiânia |
 | Duração | A confirmar com a coordenação |
 | Carga horária | A confirmar com a coordenação |
 | Investimento | A confirmar com a secretaria |
@@ -81,8 +81,6 @@ A distribuição das disciplinas por semestre será publicada pela coordenação
 | Sede — Goiânia (IV Igreja Batista) | Segunda, terça e quinta | 19h30 às 20h50 e 21h às 22h20 |
 | Extensão Renovo — Goiânia | Sexta e sábado | Sexta 19h30 às 21h45 · Sábado 14h às 20h |
 | Extensão Filadélfia — Goiânia | Sexta e sábado | Sexta 19h30 às 21h45 · Sábado 14h às 20h |
-| Extensão Anápolis | A confirmar com a secretaria | A confirmar com a secretaria |
-| Extensão Rio Verde | A confirmar com a secretaria | A confirmar com a secretaria |
 
 Endereços e contatos de cada unidade estão na página [Unidades](/o-seminario/unidades).
 

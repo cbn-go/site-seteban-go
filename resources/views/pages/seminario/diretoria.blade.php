@@ -14,7 +14,7 @@
         ]])
         <h1 class="mt-3 text-white">Diretoria e liderança</h1>
         <p class="mt-3 max-w-prose text-body-lg text-primary-200">
-            Diretor da sede, coordenação pedagógica, diretores das extensões e o CONAD — Conselho de Administração dos Seminários Teológicos Batistas de Goiás.
+            Diretor da sede, coordenação pedagógica e o CONAD — Conselho de Administração dos Seminários Teológicos Batistas de Goiás.
         </p>
     </div>
 </section>
@@ -60,20 +60,12 @@
     </div>
 </section>
 
-<!-- Extensões e CONAD (diretoria.md) -->
+<!-- CONAD (diretoria.md) -->
 <section class="section-alt">
-    <div class="container grid gap-10 lg:grid-cols-2">
-        <div class="space-y-4 [&_p]:text-body [&_p]:text-neutral-600 [&_th]:p-3 [&_td]:p-3">
-            <p class="eyebrow">Extensões em Goiás</p>
-            <h2 class="mt-2">Diretores das extensões (2026–2028)</h2>
-            {!! $sections['extensoes']['html'] ?? '' !!}
-        </div>
-
-        <div class="space-y-4 [&_p]:text-body [&_p]:text-neutral-600 [&_th]:p-3 [&_td]:p-3">
-            <p class="eyebrow">Governança · CBN-GO</p>
-            <h2 class="mt-2">CONAD — Conselho de Administração</h2>
-            {!! $sections['conad-conselho-de-administracao']['html'] ?? '' !!}
-        </div>
+    <div class="container max-w-4xl space-y-4 [&_p]:text-body [&_p]:text-neutral-600 [&_th]:p-3 [&_td]:p-3">
+        <p class="eyebrow">Governança · CBN-GO</p>
+        <h2 class="mt-2">CONAD — Conselho de Administração</h2>
+        {!! $sections['conad-conselho-de-administracao']['html'] ?? '' !!}
     </div>
 </section>
 

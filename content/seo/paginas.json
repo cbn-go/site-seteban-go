@@ -5,7 +5,7 @@
       "rota": "/",
       "nome": "Início",
       "title": "Seminário Teológico Batista Nacional em Goiás",
-      "description": "SETEBAN-GO: seminário da CBN-GO desde 1982. Bacharel Livre em Teologia com aulas presenciais em Goiânia, Anápolis e Rio Verde. Teologia ao seu alcance.",
+      "description": "SETEBAN-GO: seminário da CBN-GO desde 1982. Bacharel Livre em Teologia com aulas presenciais em Goiânia. Teologia ao seu alcance.",
       "palavra_chave": "seminário teológico goiás",
       "secundarias": ["seteban go", "seminário batista goiânia", "curso de teologia goiânia"],
       "intencao": "navegacional / informacional",
@@ -60,10 +60,10 @@
     {
       "rota": "/o-seminario/unidades",
       "nome": "Unidades",
-      "title": "Unidades em Goiânia, Anápolis e Rio Verde",
-      "description": "Unidades do SETEBAN-GO: sede e extensões Renovo e Filadélfia em Goiânia, além de Anápolis e Rio Verde. Endereços, dias de aula e contatos.",
-      "palavra_chave": "seminário teológico anápolis",
-      "secundarias": ["curso de teologia rio verde", "seminário teológico goiânia", "teologia perto de mim goiás"],
+      "title": "Unidades em Goiânia",
+      "description": "Unidades do SETEBAN-GO em Goiânia: sede na IV Igreja Batista e extensões Renovo e Filadélfia. Endereços, dias de aula e contatos.",
+      "palavra_chave": "seminário teológico goiânia",
+      "secundarias": ["curso de teologia goiânia", "teologia à noite goiânia", "teologia perto de mim goiânia"],
       "intencao": "local / transacional",
       "og_type": "website",
       "jsonld": ["BreadcrumbList", "EducationalOrganization"],
@@ -73,7 +73,7 @@
       "rota": "/cursos",
       "nome": "Cursos",
       "title": "Cursos de Teologia",
-      "description": "Cursos do SETEBAN-GO: Bacharel Livre em Teologia, com 36 disciplinas e Projeto Final e aulas presenciais em Goiânia, Anápolis e Rio Verde.",
+      "description": "Cursos do SETEBAN-GO: Bacharel Livre em Teologia, com 36 disciplinas e Projeto Final e aulas presenciais à noite ou aos fins de semana em Goiânia.",
       "palavra_chave": "curso de teologia em goiás",
       "secundarias": ["curso de teologia batista", "seminário teológico cursos"],
       "intencao": "comercial / informacional",
@@ -157,7 +157,7 @@
   ],
   "termos_monitorados": [
     {
-      "termo": "faculdade teológica batista anápolis",
+      "termo": "faculdade teológica batista goiânia",
       "regra": "Monitorar no Search Console, mas nunca usar 'faculdade' em title, description ou texto: o curso é Bacharel Livre, e o termo sugere reconhecimento do MEC."
     },
     {

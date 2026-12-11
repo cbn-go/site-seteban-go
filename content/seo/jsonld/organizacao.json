@@ -11,7 +11,7 @@
   "url": "https://seteban.cbngo.org.br/",
   "logo": "https://seteban.cbngo.org.br/brand/simbolo.svg",
   "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
-  "description": "SETEBAN-GO: seminário da CBN-GO desde 1982. Bacharel Livre em Teologia com aulas presenciais em Goiânia, Anápolis e Rio Verde. Teologia ao seu alcance.",
+  "description": "SETEBAN-GO: seminário da CBN-GO desde 1982. Bacharel Livre em Teologia com aulas presenciais em Goiânia. Teologia ao seu alcance.",
   "slogan": "Teologia ao seu alcance",
   "foundingDate": "1982-08",
   "taxID": "86.919.412/0001-45",
@@ -71,32 +71,6 @@
         "addressCountry": "BR"
       },
       "telephone": "+556232842899"
-    },
-    {
-      "@type": "EducationalOrganization",
-      "name": "SETEBAN-GO — Extensão Anápolis",
-      "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Av. Presidente Kennedy, nº 39, Maracanã",
-        "addressLocality": "Anápolis",
-        "addressRegion": "GO",
-        "postalCode": "75040-040",
-        "addressCountry": "BR"
-      }
-    },
-    {
-      "@type": "EducationalOrganization",
-      "name": "SETEBAN-GO — Extensão Rio Verde",
-      "image": "https://seteban.cbngo.org.br/brand/share/seteban-go-share.png",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Rua Sebastião Freitas da Silva, nº 36, Vila Amália",
-        "addressLocality": "Rio Verde",
-        "addressRegion": "GO",
-        "postalCode": "75906-252",
-        "addressCountry": "BR"
-      }
     }
   ]
 }

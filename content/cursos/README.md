@@ -38,7 +38,7 @@
 
 | Campo | Tipo | Observação |
 | --- | --- | --- |
-| `slug` | texto | `sede`, `renovo`, `filadelfia`, `anapolis`, `rio-verde`. São os mesmos valores do campo "Unidade" do formulário de Matrículas e do link `?unidade=` |
+| `slug` | texto | `sede`, `renovo`, `filadelfia`. São os mesmos valores do campo "Unidade" do formulário de Matrículas e do link `?unidade=` |
 | `nome`, `tipo` | texto | `tipo` = `sede` ou `extensao` |
 | `igreja` | texto ou `null` | Igreja onde funciona a unidade |
 | `endereco`, `bairro`, `cidade`, `uf`, `cep` | texto | CEP no formato `00000-000` |
@@ -46,7 +46,7 @@
 | `vinculada_a` | slug ou `null` | Renovo e Filadélfia → `sede` |
 | `contatos` | objeto ou `null` | `whatsapp`, `telefone`, `email`, `atendimento`; só canais da fonte |
 | `aulas` | lista ou `null` | `{dias: ["seg","ter","qui"], inicio: "19:30", fim: "20:50"}` |
-| `inicio` | data ISO | Só quando a fonte dá a data (Anápolis: 1997-03-02) |
+| `inicio` | data ISO | Só quando a fonte dá a data |
 | `pendente` | texto | O que falta confirmar na unidade |
 | `fonte` | texto | Seção do levantamento |
 
@@ -71,7 +71,6 @@
 | Duração total e carga horária total | `duracao`, `carga_horaria_total` | Coordenação pedagógica |
 | Requisitos de admissão | `requisitos_admissao` | Secretaria acadêmica |
 | Investimento (matrícula, mensalidade) | `investimento` | Secretaria acadêmica |
-| Horários e contatos de Anápolis e Rio Verde | `unidades[].aulas`, `contatos` | Diretores das extensões |
 
 **Como devolver a planilha:** a coordenação preenche as colunas `semestre`, `carga_horaria` e `ementa` (e o bloco final) em `modelo-grade-coordenacao.csv`, que abre direto no Excel. Os valores então são copiados para `cursos.json`, e o validador confere se as 37 disciplinas continuam iguais.
 
