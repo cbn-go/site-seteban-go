@@ -48,7 +48,7 @@
                 <ul class="mt-3 space-y-2 text-small">
                     <li><a href="/o-seminario/historia" class="link-action">Nossa história completa →</a></li>
                     <li><a href="/o-seminario/declaracao-de-fe" class="link-action">Declaração de Fé (8 artigos) →</a></li>
-                    <li><a href="/o-seminario/diretoria" class="link-action">Diretoria, extensões e CONAD →</a></li>
+                    <li><a href="/o-seminario/diretoria" class="link-action">Diretoria e CONAD →</a></li>
                     <li><a href="/o-seminario/unidades" class="link-action">Unidades, endereços e horários →</a></li>
                 </ul>
             </div>
@@ -91,7 +91,6 @@
         </div>
         <ol class="timeline">
             <li class="timeline-item"><p class="timeline-date">Agosto de 1982</p><p class="timeline-title">Fundação do SETEBAN em Goiânia</p></li>
-            <li class="timeline-item"><p class="timeline-date">2 de março de 1997</p><p class="timeline-title">Abertura da extensão em Anápolis</p></li>
             <li class="timeline-item"><p class="timeline-date">2011</p><p class="timeline-title">Criação do CONAD e governança acadêmica</p></li>
             <li class="timeline-item"><p class="timeline-date">2026</p><p class="timeline-title">Nova grade do Bacharel Livre (36 disciplinas + Projeto Final)</p></li>
         </ol>
@@ -149,7 +148,7 @@
         </div>
         <p class="mt-6 text-small text-neutral-600">
             O seminário é administrado pelo CONAD, eleito pela CBN-GO.
-            <a href="/o-seminario/diretoria" class="font-semibold">Ver diretoria completa, extensões e CONAD →</a>
+            <a href="/o-seminario/diretoria" class="font-semibold">Ver diretoria completa e CONAD →</a>
         </p>
     </div>
 </section>
@@ -194,7 +193,7 @@
         <h2 class="text-white">Venha estudar teologia conosco</h2>
         <div class="flex flex-wrap gap-3">
             <a href="/cursos" class="btn-primary btn-lg">Ver cursos</a>
-            <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
+            <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-outline-inverse btn-lg">
                 Falar com a secretaria<span class="sr-only"> (abre em nova aba)</span>
             </a>
         </div>

@@ -108,7 +108,7 @@ final class CachedDatabaseContentSourceTest extends TestCase
     {
         $source = $this->source(fn (): PDO => throw new PDOException('Connection refused'));
 
-        self::assertCount(5, $source->units(), 'Os 5 registros de content/dados/unidades.json');
+        self::assertCount(3, $source->units(), 'Os 3 registros de content/dados/unidades.json');
         self::assertSame('bacharel-livre-em-teologia', $source->courses()[0]['slug']);
         self::assertNull($source->contact());
         self::assertFalse($source->isFromPanel());
@@ -121,7 +121,7 @@ final class CachedDatabaseContentSourceTest extends TestCase
         $pdo->exec('UPDATE seteban_unidades SET ativa = 0');
         $source = $this->source(fn (): PDO => $pdo);
 
-        self::assertCount(5, $source->units());
+        self::assertCount(3, $source->units());
         self::assertFileDoesNotExist($this->cacheFile);
     }
 

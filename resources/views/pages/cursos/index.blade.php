@@ -17,7 +17,7 @@
         @include('partials.breadcrumb', ['items' => [['label' => 'Início', 'href' => '/'], ['label' => 'Cursos']]])
         <h1 class="mt-3 text-white">Cursos de Teologia</h1>
         <p class="mt-3 max-w-prose text-body-lg text-primary-200">
-            Teologia ao seu alcance: formação bíblica sólida, com aulas presenciais à noite ou aos fins de semana em Goiânia, Anápolis e Rio Verde.
+            Teologia ao seu alcance: formação bíblica sólida, com aulas presenciais à noite ou aos fins de semana em Goiânia.
         </p>
     </div>
 </section>
@@ -92,7 +92,7 @@
                 <p class="mt-2 text-small text-neutral-600">
                     A secretaria acadêmica responde pelo WhatsApp: valores, documentos, carga horária e qual unidade fica mais perto de você.
                 </p>
-                <a href="https://wa.me/{{ $whatsappE164 }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-4 w-full">
+                <a href="{{ \Seteban\View\WhatsApp::url($whatsappE164) }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-4 w-full">
                     Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
                 </a>
                 <p class="mt-4 text-small">
