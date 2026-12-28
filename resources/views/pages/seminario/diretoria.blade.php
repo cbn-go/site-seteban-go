@@ -14,7 +14,7 @@
         ]])
         <h1 class="mt-3 text-white">Diretoria e liderança</h1>
         <p class="mt-3 max-w-prose text-body-lg text-primary-200">
-            Diretor da sede, coordenação pedagógica e o CONAD — Conselho de Administração dos Seminários Teológicos Batistas de Goiás.
+            Diretor, coordenação pedagógica e o CONAD — Conselho de Administração dos Seminários Teológicos Batistas de Goiás.
         </p>
     </div>
 </section>
@@ -32,7 +32,7 @@
                 <span class="avatar h-16 w-16 shrink-0 text-h4" aria-hidden="true">LA</span>
                 <div class="min-w-0 space-y-2">
                     <h3 class="text-h4">Pr. Lucas Meireles de Assis</h3>
-                    <p class="text-small font-semibold text-accent-600">Diretor da sede · Mandato 20/06/2026 a 20/06/2028 (Ata nº 23 do CONAD)</p>
+                    <p class="text-small font-semibold text-accent-600">Diretor · Mandato 20/06/2026 a 20/06/2028 (Ata nº 23 do CONAD)</p>
                     <p class="text-small text-neutral-600">
                         Pastor da Igreja Batista do Deus Triúno (IBDT), em Goiânia, e diretor do SETEBAN-GO, onde também leciona. Une formação teológica e experiência em gestão e liderança à formação de líderes fundamentados nas Escrituras para as igrejas batistas nacionais.
                     </p>

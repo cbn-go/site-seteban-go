@@ -133,7 +133,7 @@
                 <span class="avatar h-14 w-14 shrink-0 text-body" aria-hidden="true">LA</span>
                 <div class="min-w-0">
                     <h3 class="text-h4">Pr. Lucas Meireles de Assis</h3>
-                    <p class="text-small font-semibold text-accent-600">Diretor da sede · 2026–2028</p>
+                    <p class="text-small font-semibold text-accent-600">Diretor · 2026–2028</p>
                     <p class="mt-2 text-small text-neutral-600">Pastor da Igreja Batista do Deus Triúno (IBDT) em Goiânia e professor do seminário.</p>
                 </div>
             </article>

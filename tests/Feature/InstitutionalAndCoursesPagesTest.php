@@ -60,6 +60,8 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringContainsString('STBG', $html);
         self::assertStringContainsString('Fidelidade às Escrituras', $html);
         self::assertStringContainsString('Pr. Lucas Meireles de Assis', $html);
+        self::assertStringContainsString('Diretor · 2026–2028', $html);
+        self::assertStringNotContainsString('Diretor da sede', $html);
         self::assertStringContainsString('Pr. Delano de Jesus Silva Santos', $html);
         self::assertStringContainsString('Extensão Renovo — Goiânia', $html);
         self::assertStringContainsString('href="/o-seminario/historia"', $html);
@@ -108,6 +110,8 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
 
         self::assertSame(200, $response->statusCode);
         self::assertStringContainsString('Pr. Lucas Meireles de Assis', $html);
+        self::assertStringContainsString('Diretor · Mandato 20/06/2026 a 20/06/2028', $html);
+        self::assertStringNotContainsString('Diretor da sede', $html);
         self::assertStringContainsString('Pr. Delano de Jesus Silva Santos', $html);
         self::assertStringNotContainsString('Pr. Jesus Aparecido dos Santos Silva', $html);
         self::assertStringNotContainsString('Pr. Antônio Ulisses Azeredo', $html);
@@ -132,6 +136,7 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringNotContainsString('Rio Verde', $html);
         self::assertStringContainsString('19h30–20h50', $html);
         self::assertStringContainsString('/matriculas?unidade=sede#inscricao', $html);
+        self::assertStringContainsString('src="/img/fotos/sede-fachada-iv-igreja-batista.jpg"', $html);
         self::assertStringContainsString('Teologia Básica · 12 matérias em 2 anos', $html);
         self::assertStringNotContainsString('/matriculas?unidade=renovo#inscricao', $html);
         self::assertStringNotContainsString('/matriculas?unidade=filadelfia#inscricao', $html);

@@ -130,7 +130,7 @@ final class DatabaseContentReader
                 ? ['slug' => $categorySlug, 'nome' => (string) ($row['categoria_nome'] ?? $categorySlug)]
                 : null,
             'capa' => $coverPath !== null ? [
-                'src' => rtrim($this->mediaBaseUrl, '/') . '/' . ltrim($coverPath, '/'),
+                'src' => $this->publicMediaUrl($coverPath),
                 'alt' => (string) ($row['capa_alt'] ?? ''),
                 'largura' => $row['capa_largura'] !== null ? (int) $row['capa_largura'] : null,
                 'altura' => $row['capa_altura'] !== null ? (int) $row['capa_altura'] : null,
@@ -197,7 +197,7 @@ final class DatabaseContentReader
         $photoPath = $this->nullable($row['foto_caminho'] ?? null);
         if ($photoPath !== null) {
             $photo = [
-                'src' => rtrim($this->mediaBaseUrl, '/') . '/' . ltrim($photoPath, '/'),
+                'src' => $this->publicMediaUrl($photoPath),
                 'alt' => (string) ($row['foto_alt'] ?? ''),
                 'largura' => $row['foto_largura'] !== null ? (int) $row['foto_largura'] : null,
                 'altura' => $row['foto_altura'] !== null ? (int) $row['foto_altura'] : null,
@@ -423,5 +423,19 @@ final class DatabaseContentReader
         $value = trim((string) $value);
 
         return $value === '' ? null : $value;
+    }
+
+    /**
+     * Caminhos do disco do painel (`unidades/sede.webp`) ganham a URL da mídia.
+     * Caminhos do próprio site (`/img/fotos/...`) e URLs absolutas ficam como estão,
+     * a mesma regra de `SetebanUnidade::fotoUrl()` no painel.
+     */
+    private function publicMediaUrl(string $path): string
+    {
+        if (str_starts_with($path, '/') || str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        return rtrim($this->mediaBaseUrl, '/') . '/' . ltrim($path, '/');
     }
 }

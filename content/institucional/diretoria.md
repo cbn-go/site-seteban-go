@@ -1,7 +1,7 @@
 ---
 title: Diretoria e liderança
 slug: /o-seminario/diretoria
-meta_description: "Diretoria do SETEBAN-GO: diretor da sede, coordenação pedagógica e o CONAD, conselho que administra os seminários batistas nacionais em Goiás."
+meta_description: "Diretoria do SETEBAN-GO: diretor, coordenação pedagógica e o CONAD, conselho que administra os seminários batistas nacionais em Goiás."
 status: rascunho — aguardando revisão da diretoria
 updated: 2026-12-11
 sources: [levantamento §2.2, §4.1, §4.2, §5.1, §5.4]

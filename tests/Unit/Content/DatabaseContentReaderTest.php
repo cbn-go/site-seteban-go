@@ -53,6 +53,18 @@ final class DatabaseContentReaderTest extends TestCase
         self::assertNull($anapolis['foto']);
     }
 
+    public function testKeepsSiteAbsoluteAndRemotePhotoUrlsWithoutPrefixingPanelMedia(): void
+    {
+        $pdo = PanelContentDatabase::create();
+        $pdo->exec("UPDATE seteban_unidades SET foto_caminho = '/img/fotos/sede-fachada-iv-igreja-batista.jpg' WHERE slug = 'sede'");
+        $sitePhoto = (new DatabaseContentReader($pdo, 'https://painel.exemplo.org/storage/seteban', new DateTimeImmutable('2026-12-10')))->snapshot();
+        self::assertSame('/img/fotos/sede-fachada-iv-igreja-batista.jpg', $sitePhoto['unidades'][0]['foto']['src']);
+
+        $pdo->exec("UPDATE seteban_unidades SET foto_caminho = 'https://cdn.exemplo.org/sede.jpg' WHERE slug = 'sede'");
+        $remotePhoto = (new DatabaseContentReader($pdo, 'https://painel.exemplo.org/storage/seteban', new DateTimeImmutable('2026-12-10')))->snapshot();
+        self::assertSame('https://cdn.exemplo.org/sede.jpg', $remotePhoto['unidades'][0]['foto']['src']);
+    }
+
     public function testMapsActiveCoursesWithOrderedSubjectsAndActiveUnitsOnly(): void
     {
         $courses = $this->snapshot['cursos'];
