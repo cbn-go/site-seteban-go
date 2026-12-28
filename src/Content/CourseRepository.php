@@ -46,7 +46,7 @@ final class CourseRepository
 
         return array_values(array_filter(
             $this->all(),
-            static fn (array $course): bool => mb_strtolower((string) ($course['modalidade'] ?? '')) === $normalized
+            static fn (array $course): bool => CourseOffer::offersModality($course, (string) $modality)
         ));
     }
 
@@ -57,11 +57,12 @@ final class CourseRepository
         $result = [];
 
         foreach ($this->all() as $course) {
-            $mod = trim((string) ($course['modalidade'] ?? ''));
-            $key = mb_strtolower($mod);
-            if ($mod !== '' && !isset($seen[$key])) {
-                $seen[$key] = true;
-                $result[] = $mod;
+            foreach (CourseOffer::modalities($course) as $mod) {
+                $key = mb_strtolower($mod);
+                if ($mod !== '' && !isset($seen[$key])) {
+                    $seen[$key] = true;
+                    $result[] = $mod;
+                }
             }
         }
 

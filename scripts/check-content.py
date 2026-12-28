@@ -100,13 +100,23 @@ for u in unidades:
 
 for c in cursos:
     onde = f'cursos.json[{c.get("slug")}]'
-    for k in ['slug', 'nome', 'modalidade', 'objetivo', 'disciplinas', 'unidades', 'status', 'fontes']:
+    sem_pagina = c.get('pagina') is False
+    obrigatorios = ['slug', 'nome', 'modalidade', 'objetivo', 'unidades', 'status', 'fontes']
+    if not sem_pagina:
+        obrigatorios.append('disciplinas')
+    for k in obrigatorios:
         if not c.get(k):
             erro(onde, f'campo obrigatório vazio: {k}')
     for s in c.get('unidades', []):
         if s not in slugs_unid:
             erro(onde, f'unidade inexistente: {s}')
     disc = c.get('disciplinas', [])
+    if sem_pagina:
+        if not isinstance(disc, list):
+            erro(onde, 'disciplinas deve ser uma lista')
+        if not c.get('total_disciplinas'):
+            erro(onde, 'campo obrigatório vazio: total_disciplinas')
+        continue
     if [d.get('ordem') for d in disc] != list(range(1, len(disc) + 1)):
         erro(onde, 'ordem das disciplinas não é sequencial a partir de 1')
     n_disc = sum(1 for d in disc if d.get('tipo') == 'disciplina')

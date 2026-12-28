@@ -6,6 +6,7 @@ namespace Seteban\Controllers;
 
 use Seteban\Config\Config;
 use Seteban\Content\Blog\BlogRepository;
+use Seteban\Content\CourseOffer;
 use Seteban\Content\CourseRepository;
 use Seteban\Content\SeoRepository;
 use Seteban\Http\Request;
@@ -36,6 +37,9 @@ final class SystemController
             $entries[$route] = null;
         }
         foreach ($this->courses->all() as $course) {
+            if (!CourseOffer::hasPage($course)) {
+                continue;
+            }
             $entries['/cursos/' . $course['slug']] ??= null;
         }
         $posts = $this->blog->visible();

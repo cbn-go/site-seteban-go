@@ -19,7 +19,7 @@ final class CourseRepositoryTest extends TestCase
     public function testLoadsAllCoursesAndFindsBySlug(): void
     {
         $all = $this->repo->all();
-        self::assertCount(1, $all);
+        self::assertCount(2, $all);
 
         $course = $this->repo->bySlug('bacharel-livre-em-teologia');
         self::assertNotNull($course);
@@ -28,18 +28,25 @@ final class CourseRepositoryTest extends TestCase
         self::assertCount(37, $course['disciplinas']);
         self::assertSame(['sede'], $course['unidades']);
 
+        $basica = $this->repo->bySlug('teologia-basica');
+        self::assertNotNull($basica);
+        self::assertSame('Teologia Básica', $basica['nome']);
+        self::assertFalse($basica['pagina']);
+        self::assertSame(['renovo', 'filadelfia'], $basica['unidades']);
+
         self::assertNull($this->repo->bySlug('curso-inexistente'));
     }
 
     public function testListsModalitiesAndFiltersCaseInsensitively(): void
     {
-        self::assertSame(['Presencial'], $this->repo->modalities());
-        self::assertCount(1, $this->repo->filterByModality(null));
-        self::assertCount(1, $this->repo->filterByModality(''));
-        self::assertCount(1, $this->repo->filterByModality('todas'));
-        self::assertCount(1, $this->repo->filterByModality('presencial'));
-        self::assertCount(1, $this->repo->filterByModality('Presencial'));
-        self::assertCount(0, $this->repo->filterByModality('ead'));
+        self::assertSame(['Presencial', 'EAD'], $this->repo->modalities());
+        self::assertCount(2, $this->repo->filterByModality(null));
+        self::assertCount(2, $this->repo->filterByModality(''));
+        self::assertCount(2, $this->repo->filterByModality('todas'));
+        self::assertCount(2, $this->repo->filterByModality('presencial'));
+        self::assertCount(2, $this->repo->filterByModality('Presencial'));
+        self::assertCount(1, $this->repo->filterByModality('ead'));
+        self::assertSame('bacharel-livre-em-teologia', $this->repo->filterByModality('ead')[0]['slug']);
     }
 
     public function testGroupsCurriculumProvisionallyWhenSemestersAreNull(): void

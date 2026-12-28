@@ -353,6 +353,29 @@
         "publico": "docs/sitemap-jornada-personas.md §2 (personas)",
         "modalidade": "docs/sitemap-jornada-personas.md §1 (premissas)"
       }
+    },
+    {
+      "slug": "teologia-basica",
+      "nome": "Teologia Básica",
+      "modalidade": "Presencial",
+      "pagina": false,
+      "objetivo": "Teologia Básica nas extensões Renovo e Filadélfia: 12 matérias em 2 anos.",
+      "publico": [],
+      "total_disciplinas": 12,
+      "inclui_projeto_final": false,
+      "disciplinas": [],
+      "duracao": "2 anos",
+      "carga_horaria_total": null,
+      "investimento": null,
+      "requisitos_admissao": null,
+      "unidades": [
+        "renovo",
+        "filadelfia"
+      ],
+      "status": "parcial — grade ainda não publicada",
+      "fontes": {
+        "oferta": "decisão institucional: Teologia Básica nas extensões, 12 matérias em 2 anos"
+      }
     }
   ]
 }

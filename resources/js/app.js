@@ -213,12 +213,77 @@
     });
   }
 
+  function setupEnrollmentOffer() {
+    const form = document.querySelector('[data-enrollment-form]');
+    const course = document.getElementById('curso');
+    const modality = document.getElementById('modalidade');
+    const unit = document.getElementById('unidade');
+    const unitField = document.getElementById('unidade-campo');
+    const dataEl = document.getElementById('enrollment-offer');
+    if (!form || !course || !modality || !unit || !unitField || !dataEl) return;
+
+    let offer;
+    try {
+      offer = JSON.parse(dataEl.textContent || '{}');
+    } catch (error) {
+      return;
+    }
+
+    const fill = (select, options, selected, placeholder) => {
+      select.replaceChildren();
+      if (placeholder) {
+        const empty = document.createElement('option');
+        empty.value = '';
+        empty.textContent = placeholder;
+        select.appendChild(empty);
+      }
+      options.forEach((item) => {
+        const option = document.createElement('option');
+        option.value = item.value;
+        option.textContent = item.label;
+        option.selected = item.value === selected;
+        select.appendChild(option);
+      });
+    };
+
+    const sync = (keepSelection) => {
+      const courseOffer = (offer.courses && offer.courses[course.value]) || { modalities: ['Presencial'], units: [] };
+      const modalities = (courseOffer.modalities || ['Presencial']).map((name) => ({ value: name, label: name }));
+      const selectedModality = keepSelection && modalities.some((item) => item.value === modality.value)
+        ? modality.value
+        : (modalities[0] ? modalities[0].value : 'Presencial');
+      fill(modality, modalities, selectedModality, null);
+
+      const isEad = selectedModality.toLowerCase() === 'ead';
+      unitField.hidden = isEad;
+      if (isEad) {
+        unit.value = '';
+        unit.required = false;
+        return;
+      }
+
+      unit.required = true;
+      const units = (courseOffer.units || []).map((slug) => {
+        const info = (offer.units && offer.units[slug]) || { nome: slug, horario: '' };
+        const label = info.horario ? `${info.nome} (${info.horario})` : info.nome;
+        return { value: slug, label };
+      });
+      const selectedUnit = keepSelection && units.some((item) => item.value === unit.value) ? unit.value : '';
+      fill(unit, units, selectedUnit, 'Selecione a unidade…');
+    };
+
+    course.addEventListener('change', () => sync(false));
+    modality.addEventListener('change', () => sync(true));
+    sync(true);
+  }
+
   function init() {
     setupMobileMenu();
     setupCarousels();
     setupPhoneMasks();
     setupFormStatusFocus();
     setupCopyLink();
+    setupEnrollmentOffer();
   }
 
   if (document.readyState === 'loading') {

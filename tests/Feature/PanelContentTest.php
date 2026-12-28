@@ -130,6 +130,11 @@ final class PanelContentTest extends TestCase
 
         $data['_token'] = (new CsrfToken($session))->token();
         $data['unidade'] = 'anapolis';
+        $rejectedAnapolis = $app->handle(new Request('POST', '/matriculas', [], $data));
+        self::assertSame(422, $rejectedAnapolis->statusCode, 'Bacharel presencial só é oferecido na Sede');
+
+        $data['_token'] = (new CsrfToken($session))->token();
+        $data['unidade'] = 'sede';
         $accepted = $app->handle(new Request('POST', '/matriculas', [], $data));
         self::assertSame(303, $accepted->statusCode);
         self::assertSame('inscricoes@painel.org', $this->sent[0]->toEmail);

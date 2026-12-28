@@ -75,7 +75,7 @@
                 </div>
                 @endif
 
-                <form class="mt-6 grid gap-5" action="/matriculas#inscricao" method="post" novalidate>
+                <form class="mt-6 grid gap-5" action="/matriculas#inscricao" method="post" novalidate data-enrollment-form>
                     <input type="hidden" name="_token" value="{{ $csrfToken }}">
 
                     <!-- Campo anti-spam (Honeypot) invisível para usuários reais -->
@@ -216,7 +216,11 @@
                                     required
                                     aria-invalid="{{ !empty($errors['modalidade']) ? 'true' : 'false' }}"
                                     @if(!empty($errors['modalidade'])) aria-describedby="modalidade-erro" @endif>
-                                <option value="Presencial" selected>Presencial</option>
+                                @foreach($enrollmentModalities ?? ['Presencial'] as $modalityOption)
+                                <option value="{{ $modalityOption }}" @if(($old['modalidade'] ?? 'Presencial') === $modalityOption) selected @endif>
+                                    {{ $modalityOption }}
+                                </option>
+                                @endforeach
                             </select>
                             @if(!empty($errors['modalidade']))
                             <p class="form-error" id="modalidade-erro">{{ $errors['modalidade'] }}</p>
@@ -224,12 +228,12 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div id="unidade-campo" @if(empty($unitRequired)) hidden @endif>
                         <label class="form-label" for="unidade">Polo / unidade de interesse *</label>
                         <select class="form-input @if(!empty($errors['unidade'])) form-input-error @endif"
                                 id="unidade"
                                 name="unidade"
-                                required
+                                @if(!empty($unitRequired)) required @endif
                                 aria-invalid="{{ !empty($errors['unidade']) ? 'true' : 'false' }}"
                                 @if(!empty($errors['unidade'])) aria-describedby="unidade-erro" @endif>
                             <option value="">Selecione a unidade…</option>
@@ -346,7 +350,7 @@
         <div class="feature scroll-mt-24" id="investimento">
             <h2 class="text-h3">Investimento</h2>
             <div class="mt-2 text-body text-primary-900">
-                @include('partials.investimento', ['investmentCourse' => $courses[0] ?? null, 'investmentUnits' => $enrollmentUnits ?? []])
+                @include('partials.investimento', ['investmentCourse' => $investmentCourse ?? ($courses[0] ?? null), 'investmentUnits' => $investmentUnits ?? []])
             </div>
             <p class="mt-4 text-small text-neutral-600">
                 Condições especiais para obreiros e membros de igrejas parceiras são informadas diretamente pela secretaria acadêmica.
@@ -357,4 +361,8 @@
         </div>
     </div>
 </section>
+@php
+    $enrollmentOfferJson = json_encode($enrollmentOffer ?? ['courses' => [], 'units' => []], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+@endphp
+<script type="application/json" id="enrollment-offer">{!! $enrollmentOfferJson !!}</script>
 @endsection

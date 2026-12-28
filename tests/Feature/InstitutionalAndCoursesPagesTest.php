@@ -150,6 +150,10 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringContainsString('36 disciplinas + Projeto Final', $all->body);
         self::assertStringContainsString('href="/cursos/bacharel-livre-em-teologia"', $all->body);
         self::assertStringContainsString('Teologia Básica', $all->body);
+        self::assertStringContainsString('12 matérias em 2 anos', $all->body);
+        self::assertStringContainsString('href="/matriculas?curso=teologia-basica#inscricao"', $all->body);
+        self::assertStringContainsString('href="/o-seminario/unidades"', $all->body);
+        self::assertStringNotContainsString('href="/cursos/teologia-basica"', $all->body);
         self::assertStringNotContainsString('Semipresencial', $all->body);
         self::assertStringContainsString('>EAD<', $all->body);
         self::assertStringContainsString('href="/cursos?modalidade=ead"', $all->body);
@@ -157,12 +161,14 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         $presencial = $this->app->handle(new Request('GET', '/cursos', ['modalidade' => 'presencial']));
         self::assertSame(200, $presencial->statusCode);
         self::assertStringContainsString('Bacharel Livre em Teologia', $presencial->body);
+        self::assertStringContainsString('href="/matriculas?curso=teologia-basica#inscricao"', $presencial->body);
 
-        $empty = $this->app->handle(new Request('GET', '/cursos', ['modalidade' => 'ead']));
-        self::assertSame(200, $empty->statusCode);
-        self::assertStringContainsString('class="alert-info"', $empty->body);
-        self::assertStringContainsString('Ver todos os cursos', $empty->body);
-        self::assertStringContainsString('Teologia Básica: 12 matérias em 2 anos', $empty->body);
+        $ead = $this->app->handle(new Request('GET', '/cursos', ['modalidade' => 'ead']));
+        self::assertSame(200, $ead->statusCode);
+        self::assertStringContainsString('Bacharel Livre em Teologia', $ead->body);
+        self::assertStringContainsString('href="/matriculas?curso=bacharel-livre-em-teologia#inscricao"', $ead->body);
+        self::assertStringNotContainsString('href="/matriculas?curso=teologia-basica#inscricao"', $ead->body);
+        self::assertStringNotContainsString('class="alert-info"', $ead->body);
     }
 
     public function testCourseDetailRendersAccessibleScheduleTableAll37ItemsAndReturns404ForUnknownSlug(): void
@@ -198,5 +204,8 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         // Slug inexistente retorna 404
         $missing = $this->app->handle(new Request('GET', '/cursos/curso-inexistente'));
         self::assertSame(404, $missing->statusCode);
+
+        $basica = $this->app->handle(new Request('GET', '/cursos/teologia-basica'));
+        self::assertSame(404, $basica->statusCode);
     }
 }

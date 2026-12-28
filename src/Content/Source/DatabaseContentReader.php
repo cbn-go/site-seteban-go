@@ -264,6 +264,7 @@ final class DatabaseContentReader
                 'nome' => (string) $row['nome'],
                 'tipo' => $this->nullable($row['tipo'] ?? null),
                 'modalidade' => (string) ($row['modalidade'] ?? 'Presencial'),
+                'pagina' => (string) $row['slug'] !== 'teologia-basica',
                 'objetivo' => $this->nullable($row['objetivo'] ?? null),
                 'publico' => $this->decodeList($row['publico'] ?? null),
                 'total_disciplinas' => count(array_filter(

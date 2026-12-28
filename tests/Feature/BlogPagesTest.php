@@ -211,6 +211,7 @@ final class BlogPagesTest extends TestCase
         self::assertArrayHasKey('https://seteban.cbngo.org.br/', $urls);
         self::assertArrayHasKey('https://seteban.cbngo.org.br/contato', $urls);
         self::assertArrayHasKey('https://seteban.cbngo.org.br/cursos/bacharel-livre-em-teologia', $urls);
+        self::assertArrayNotHasKey('https://seteban.cbngo.org.br/cursos/teologia-basica', $urls);
         self::assertArrayHasKey('https://seteban.cbngo.org.br/blog/categoria/eventos', $urls);
         self::assertStringStartsWith('2026-11-21T08:30:00', $urls['https://seteban.cbngo.org.br/blog/aula-inaugural-2027']);
         self::assertArrayNotHasKey('https://seteban.cbngo.org.br/blog/rascunho-secreto', $urls);

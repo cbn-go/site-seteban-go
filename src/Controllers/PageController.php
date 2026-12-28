@@ -6,6 +6,7 @@ namespace Seteban\Controllers;
 
 use Seteban\Config\Config;
 use Seteban\Content\Blog\BlogRepository;
+use Seteban\Content\CourseOffer;
 use Seteban\Content\CourseRepository;
 use Seteban\Content\MarkdownDocumentRepository;
 use Seteban\Content\SeoRepository;
@@ -116,7 +117,7 @@ final class PageController
     {
         $slug = (string) ($request->param('slug') ?? '');
         $course = $this->courses->bySlug($slug);
-        if ($course === null) {
+        if ($course === null || !CourseOffer::hasPage($course)) {
             return $this->notFound($request);
         }
 

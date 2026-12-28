@@ -31,7 +31,9 @@ final class WhatsAppLinkBuilder
         if ($modalidade !== '') {
             $lines[] = 'Modalidade: ' . $modalidade;
         }
-        $lines[] = 'Unidade: ' . $unitName;
+        if ($unitName !== '') {
+            $lines[] = 'Unidade: ' . $unitName;
+        }
         if ($cidadeUf !== '') {
             $lines[] = 'Cidade/UF: ' . $cidadeUf;
         }

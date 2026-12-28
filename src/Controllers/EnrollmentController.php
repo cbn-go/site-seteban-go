@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Seteban\Controllers;
 
 use Seteban\Config\Config;
+use Seteban\Content\CourseOffer;
 use Seteban\Content\CourseRepository;
 use Seteban\Content\SeoRepository;
 use Seteban\Content\UnitRepository;
@@ -62,14 +63,19 @@ final class EnrollmentController
             $selectedCourse = 'bacharel-livre-em-teologia';
         }
 
+        $selectedCourseData = $this->courses->bySlug($selectedCourse);
+        $selectedModality = 'Presencial';
         $selectedUnit = (string) $request->query('unidade', '');
-        if ($selectedUnit !== '' && !$this->courseOffersUnit($selectedCourse, $selectedUnit)) {
+        if (
+            $selectedUnit !== ''
+            && ($selectedCourseData === null || !CourseOffer::allowsUnit($selectedCourseData, $selectedModality, $selectedUnit))
+        ) {
             $selectedUnit = '';
         }
 
         $old = [
             'curso' => $selectedCourse,
-            'modalidade' => 'Presencial',
+            'modalidade' => $selectedModality,
             'unidade' => $selectedUnit,
         ];
 
@@ -122,7 +128,17 @@ final class EnrollmentController
             );
         }
 
-        if (!$this->courseOffersUnit($result->data['curso'], $result->data['unidade'])) {
+        $course = $this->courses->bySlug($result->data['curso']);
+        if ($course === null || !CourseOffer::offersModality($course, $result->data['modalidade'])) {
+            return $this->renderPage(
+                status: 422,
+                old: $result->data,
+                errors: ['modalidade' => 'Selecione uma modalidade oferecida neste curso.'],
+                confirmation: null,
+            );
+        }
+
+        if (!CourseOffer::allowsUnit($course, $result->data['modalidade'], $result->data['unidade'])) {
             return $this->renderPage(
                 status: 422,
                 old: $result->data,
@@ -131,10 +147,9 @@ final class EnrollmentController
             );
         }
 
-        $course = $this->courses->bySlug($result->data['curso']);
-        $unit = $this->units->bySlug($result->data['unidade']);
+        $unit = $result->data['unidade'] !== '' ? $this->units->bySlug($result->data['unidade']) : null;
         $courseName = (string) ($course['nome'] ?? $result->data['curso']);
-        $unitName = (string) ($unit['nome'] ?? $result->data['unidade']);
+        $unitName = $unit !== null ? (string) ($unit['nome'] ?? $result->data['unidade']) : 'EAD';
 
         $site = $this->seo->siteConfig();
         $secretariaPhone = (string) ($site['contato']['whatsapp_e164'] ?? '+5562981631570');
@@ -211,11 +226,48 @@ final class EnrollmentController
 
         $courseSlug = (string) ($old['curso'] ?? 'bacharel-livre-em-teologia');
         $course = $this->courses->bySlug($courseSlug) ?? ($this->courses->all()[0] ?? null);
-        $allowedUnits = is_array($course['unidades'] ?? null) ? $course['unidades'] : [];
+        $enrollmentModalities = is_array($course) ? CourseOffer::modalities($course) : ['Presencial'];
+        $selectedModality = (string) ($old['modalidade'] ?? 'Presencial');
+        if ($selectedModality === '' || !in_array($selectedModality, $enrollmentModalities, true)) {
+            $selectedModality = $enrollmentModalities[0] ?? 'Presencial';
+            $old['modalidade'] = $selectedModality;
+        }
+        $unitRequired = CourseOffer::requiresUnit($selectedModality);
+        $allowedUnits = $unitRequired && is_array($course) ? CourseOffer::unitSlugs($course) : [];
         $enrollmentUnits = array_values(array_filter(
             $allUnits,
             static fn (array $unit): bool => in_array((string) ($unit['slug'] ?? ''), $allowedUnits, true),
         ));
+
+        $bacharel = $this->courses->bySlug(CourseOffer::BACHAREL) ?? ($this->courses->all()[0] ?? null);
+        $investmentSlugs = is_array($bacharel) ? CourseOffer::unitSlugs($bacharel) : ['sede'];
+        $investmentUnits = array_values(array_filter(
+            $allUnits,
+            static fn (array $unit): bool => in_array((string) ($unit['slug'] ?? ''), $investmentSlugs, true),
+        ));
+
+        $offerCourses = [];
+        foreach ($this->courses->all() as $offerCourse) {
+            $slug = (string) ($offerCourse['slug'] ?? '');
+            if ($slug === '') {
+                continue;
+            }
+            $offerCourses[$slug] = [
+                'modalities' => CourseOffer::modalities($offerCourse),
+                'units' => CourseOffer::unitSlugs($offerCourse),
+            ];
+        }
+        $offerUnits = [];
+        foreach ($allUnits as $unit) {
+            $slug = (string) ($unit['slug'] ?? '');
+            if ($slug === '') {
+                continue;
+            }
+            $offerUnits[$slug] = [
+                'nome' => (string) ($unit['nome'] ?? $slug),
+                'horario' => (string) ($unit['horario_formatado'] ?? ''),
+            ];
+        }
 
         $html = $this->view->render('pages.matriculas', [
             'meta' => array_merge(['robots' => 'index, follow'], $meta),
@@ -229,6 +281,14 @@ final class EnrollmentController
             'courses' => $this->courses->all(),
             'units' => $allUnits,
             'enrollmentUnits' => $enrollmentUnits,
+            'enrollmentModalities' => $enrollmentModalities,
+            'unitRequired' => $unitRequired,
+            'investmentCourse' => $bacharel,
+            'investmentUnits' => $investmentUnits,
+            'enrollmentOffer' => [
+                'courses' => $offerCourses,
+                'units' => $offerUnits,
+            ],
             'csrfToken' => $this->csrf->token(),
             'old' => $old,
             'errors' => $errors,
@@ -256,15 +316,4 @@ final class EnrollmentController
         return $old;
     }
 
-    private function courseOffersUnit(string $courseSlug, string $unitSlug): bool
-    {
-        $course = $this->courses->bySlug($courseSlug);
-        if ($course === null || $this->units->bySlug($unitSlug) === null) {
-            return false;
-        }
-
-        $units = $course['unidades'] ?? [];
-
-        return is_array($units) && in_array($unitSlug, $units, true);
-    }
 }

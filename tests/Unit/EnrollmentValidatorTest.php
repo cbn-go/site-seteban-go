@@ -95,4 +95,24 @@ final class EnrollmentValidatorTest extends TestCase
         self::assertFalse($result->valid);
         self::assertArrayHasKey('modalidade', $result->errors);
     }
+
+    public function testAcceptsEadWithoutUnit(): void
+    {
+        $result = $this->validator->validate([
+            'nome' => 'João da Silva',
+            'email' => 'joao@igreja.org.br',
+            'whatsapp' => '(62) 98163-1570',
+            'cidade_uf' => 'Goiânia/GO',
+            'igreja' => 'IBN Central',
+            'curso' => 'bacharel-livre-em-teologia',
+            'modalidade' => 'EAD',
+            'unidade' => 'sede',
+            'lgpd' => '1',
+            'website' => '',
+        ]);
+
+        self::assertTrue($result->valid);
+        self::assertSame('', $result->data['unidade']);
+        self::assertSame('EAD', $result->data['modalidade']);
+    }
 }

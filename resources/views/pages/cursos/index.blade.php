@@ -56,12 +56,21 @@
             <div class="space-y-6 lg:col-span-2">
                 @if(!empty($courses))
                     @foreach($courses as $course)
+                    @php
+                        $courseHasPage = \Seteban\Content\CourseOffer::hasPage($course);
+                        $courseModalities = \Seteban\Content\CourseOffer::modalities($course);
+                        $courseUnitSlugs = \Seteban\Content\CourseOffer::unitSlugs($course);
+                        $courseSubjectCount = \Seteban\Content\CourseOffer::catalogSubjectCount($course);
+                    @endphp
                     <article class="card-curso">
                         <div class="card-curso-badges">
-                            <span class="badge-presencial">{{ $course['modalidade'] }}</span>
+                            @foreach($courseModalities as $modalityLabel)
+                            <span class="badge-presencial">{{ $modalityLabel }}</span>
+                            @endforeach
                             <span class="badge-aberta">Inscrições abertas</span>
                         </div>
                         <h2 class="card-curso-title md:text-h2">{{ $course['nome'] }}</h2>
+                        @if($courseHasPage)
                         <p class="card-curso-meta">
                             {{ $course['total_disciplinas'] }} disciplinas + Projeto Final ·
                             @if(!empty($course['duracao']))
@@ -70,20 +79,29 @@
                                 Duração <span class="tag-confirmar">a confirmar</span>
                             @endif
                         </p>
+                        @else
+                        <p class="card-curso-meta">
+                            {{ $courseSubjectCount }} matérias em {{ !empty($course['duracao']) ? $course['duracao'] : '2 anos' }}
+                        </p>
+                        @endif
                         <p class="text-body text-neutral-600">{{ $course['objetivo'] }}</p>
                         <ul class="grid gap-2 text-small sm:grid-cols-2">
                             @foreach($units as $unit)
-                                @if(in_array($unit['slug'], $course['unidades'] ?? [], true))
+                                @if(in_array($unit['slug'], $courseUnitSlugs, true))
                                 <li>✓ {{ $unit['nome'] }}: {{ $unit['horario_formatado'] ?: 'horário a confirmar' }}</li>
                                 @endif
                             @endforeach
                             <li>✓ Alinhado à Declaração de Fé da CBN</li>
-                            @if($extensionNames !== [])
+                            @if($courseHasPage && $extensionNames !== [])
                             <li>✓ Extensões {{ $extensionList }}: Teologia Básica, 12 matérias em 2 anos</li>
                             @endif
                         </ul>
                         <div class="card-curso-actions">
+                            @if($courseHasPage)
                             <a href="/cursos/{{ $course['slug'] }}" class="btn-secondary">Ver grade e horários</a>
+                            @else
+                            <a href="/o-seminario/unidades" class="btn-secondary">Ver unidades</a>
+                            @endif
                             <a href="/matriculas?curso={{ $course['slug'] }}#inscricao" class="btn-primary">Inscrever-se</a>
                         </div>
                     </article>

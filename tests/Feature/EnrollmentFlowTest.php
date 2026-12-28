@@ -55,9 +55,28 @@ final class EnrollmentFlowTest extends TestCase
         self::assertStringContainsString('name="unidade"', $html);
         self::assertStringContainsString('name="lgpd"', $html);
         self::assertMatchesRegularExpression('/<option[^>]*value="sede"[^>]*selected/', $html);
+        self::assertStringContainsString('value="bacharel-livre-em-teologia"', $html);
+        self::assertStringContainsString('value="teologia-basica"', $html);
+        self::assertStringContainsString('value="EAD"', $html);
         self::assertStringNotContainsString('value="renovo"', $html);
         self::assertStringNotContainsString('value="filadelfia"', $html);
         self::assertCount(0, $repo->stored);
+    }
+
+    public function testGetMatriculasForTeologiaBasicaOffersOnlyExtensionsAndPresencial(): void
+    {
+        $session = new ArraySessionStore();
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
+
+        $html = $app->handle(new Request('GET', '/matriculas', ['curso' => 'teologia-basica', 'unidade' => 'renovo']))->body;
+
+        self::assertStringContainsString('value="renovo"', $html);
+        self::assertStringContainsString('value="filadelfia"', $html);
+        self::assertStringNotContainsString('value="sede"', $html);
+        self::assertStringNotContainsString('value="EAD"', $html);
+        self::assertMatchesRegularExpression('/<option[^>]*value="renovo"[^>]*selected/', $html);
+        self::assertStringContainsString('R$ 120,00', $html);
     }
 
     public function testGetMatriculasDoesNotPreselectExtensionForBacharel(): void
@@ -296,6 +315,99 @@ final class EnrollmentFlowTest extends TestCase
         $base['unidade'] = 'filadelfia';
         $filadelfia = $app->handle(new Request('POST', '/matriculas', [], $base));
         self::assertSame(422, $filadelfia->statusCode);
+        self::assertCount(0, $sent);
+        self::assertCount(0, $repo->stored);
+    }
+
+    public function testValidBacharelEadStoresEmptyUnitAndRedirects(): void
+    {
+        $session = new ArraySessionStore();
+        $token = (new CsrfToken($session))->token();
+        $sent = [];
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
+
+        $response = $app->handle(new Request('POST', '/matriculas', [], [
+            '_token' => $token,
+            'website' => '',
+            'nome' => 'Ana Souza',
+            'email' => 'ana@igreja.org.br',
+            'whatsapp' => '(62) 98163-1570',
+            'cidade_uf' => 'Goiânia/GO',
+            'igreja' => 'IV IB Goiânia',
+            'curso' => 'bacharel-livre-em-teologia',
+            'modalidade' => 'EAD',
+            'unidade' => '',
+            'lgpd' => '1',
+        ]));
+
+        self::assertSame(303, $response->statusCode);
+        self::assertCount(1, $repo->stored);
+        self::assertSame('', $repo->stored[0]['unidade']);
+        self::assertSame('EAD', $repo->stored[0]['modalidade']);
+        self::assertCount(2, $sent);
+        self::assertStringContainsString('EAD', $sent[0]->htmlBody);
+    }
+
+    public function testValidTeologiaBasicaAtExtensionsRedirects(): void
+    {
+        foreach (['renovo', 'filadelfia'] as $unidade) {
+            $session = new ArraySessionStore();
+            $token = (new CsrfToken($session))->token();
+            $sent = [];
+            $repo = new RecordingEnrollmentRepository();
+            $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
+
+            $response = $app->handle(new Request('POST', '/matriculas', [], [
+                '_token' => $token,
+                'website' => '',
+                'nome' => 'Bruno Lima',
+                'email' => 'bruno@igreja.org.br',
+                'whatsapp' => '(62) 98163-1570',
+                'cidade_uf' => 'Goiânia/GO',
+                'igreja' => 'IBN',
+                'curso' => 'teologia-basica',
+                'modalidade' => 'Presencial',
+                'unidade' => $unidade,
+                'lgpd' => '1',
+            ]));
+
+            self::assertSame(303, $response->statusCode, $unidade);
+            self::assertSame($unidade, $repo->stored[0]['unidade']);
+            self::assertSame('teologia-basica', $repo->stored[0]['curso']);
+        }
+    }
+
+    public function testPostRejectsInvalidCourseModalityAndUnitCombinations(): void
+    {
+        $session = new ArraySessionStore();
+        $sent = [];
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
+
+        $cases = [
+            ['curso' => 'bacharel-livre-em-teologia', 'modalidade' => 'Presencial', 'unidade' => 'renovo'],
+            ['curso' => 'teologia-basica', 'modalidade' => 'Presencial', 'unidade' => 'sede'],
+            ['curso' => 'teologia-basica', 'modalidade' => 'EAD', 'unidade' => ''],
+        ];
+
+        foreach ($cases as $case) {
+            $response = $app->handle(new Request('POST', '/matriculas', [], [
+                '_token' => (new CsrfToken($session))->token(),
+                'website' => '',
+                'nome' => 'Carla Dias',
+                'email' => 'carla@igreja.org.br',
+                'whatsapp' => '(62) 98163-1570',
+                'cidade_uf' => 'Goiânia/GO',
+                'igreja' => 'IBN',
+                'curso' => $case['curso'],
+                'modalidade' => $case['modalidade'],
+                'unidade' => $case['unidade'],
+                'lgpd' => '1',
+            ]));
+            self::assertSame(422, $response->statusCode, $case['curso'] . ' ' . $case['modalidade'] . ' ' . $case['unidade']);
+        }
+
         self::assertCount(0, $sent);
         self::assertCount(0, $repo->stored);
     }
