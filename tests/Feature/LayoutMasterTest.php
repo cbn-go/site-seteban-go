@@ -114,6 +114,30 @@ final class LayoutMasterTest extends TestCase
         self::assertSame(0, substr_count($html, 'aria-current="page"'));
     }
 
+    public function testAssetVersionUsesPublicHtmlWhenHostingerDocumentRootExists(): void
+    {
+        $publicHtmlAssets = $this->projectRoot . '/public_html/assets';
+        mkdir($publicHtmlAssets, 0755, true);
+        $js = $publicHtmlAssets . '/app.js';
+        $css = $publicHtmlAssets . '/app.css';
+        copy($this->projectRoot . '/public/assets/app.js', $js);
+        copy($this->projectRoot . '/public/assets/app.css', $css);
+        touch($js, 1700000001);
+        touch($css, 1700000002);
+
+        try {
+            $app = Application::boot($this->projectRoot);
+            $html = $app->handle(new Request('GET', '/'))->body;
+            self::assertStringContainsString('/assets/app.js?v=1700000001', $html);
+            self::assertStringContainsString('/assets/app.css?v=1700000002', $html);
+        } finally {
+            @unlink($js);
+            @unlink($css);
+            @rmdir($publicHtmlAssets);
+            @rmdir($this->projectRoot . '/public_html');
+        }
+    }
+
     public function testLightweightMobileMenuScriptExistsAndIsDependencyFree(): void
     {
         $jsPath = $this->projectRoot . '/public/assets/app.js';

@@ -75,7 +75,7 @@ final class Application
             $this->path('resources/views'),
             $this->path('storage/cache/views'),
             $debug,
-            $this->path('public'),
+            $this->assetRoot(),
         );
         $content ??= $this->createContentSource();
         $this->seo = new SeoRepository($this->basePath, $content);
@@ -339,5 +339,19 @@ final class Application
     private function path(string $relative): string
     {
         return rtrim($this->basePath, '/\\') . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $relative);
+    }
+
+    /**
+     * No repositório os arquivos públicos ficam em public/.
+     * Na Hostinger o deploy copia public/ para public_html/ e não envia public/.
+     */
+    private function assetRoot(): string
+    {
+        $publicHtml = $this->path('public_html');
+        if (is_dir($publicHtml . DIRECTORY_SEPARATOR . 'assets')) {
+            return $publicHtml;
+        }
+
+        return $this->path('public');
     }
 }
