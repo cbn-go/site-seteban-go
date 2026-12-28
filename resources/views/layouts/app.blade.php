@@ -63,8 +63,8 @@
 
     <link rel="preload" href="/fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="icon" type="image/svg+xml" href="/brand/simbolo.svg">
-    <link rel="stylesheet" href="/assets/app.css">
-    <script src="/assets/app.js" defer></script>
+    <link rel="stylesheet" href="{{ $assetCssUrl ?? '/assets/app.css' }}">
+    <script src="{{ $assetJsUrl ?? '/assets/app.js' }}" defer></script>
     @yield('head')
 </head>
 <body class="flex min-h-screen flex-col bg-white text-primary-900">

@@ -40,8 +40,8 @@ final class LayoutMasterTest extends TestCase
         self::assertStringContainsString('class="skip-link"', $html);
         self::assertStringContainsString('<main id="conteudo"', $html);
         self::assertStringContainsString('/fonts/montserrat-latin-variable.woff2', $html);
-        self::assertStringContainsString('/assets/app.css', $html);
-        self::assertStringContainsString('/assets/app.js', $html);
+        self::assertStringContainsString('/assets/app.css?v=' . filemtime($this->projectRoot . '/public/assets/app.css'), $html);
+        self::assertStringContainsString('/assets/app.js?v=' . filemtime($this->projectRoot . '/public/assets/app.js'), $html);
         self::assertStringContainsString('defer', $html);
 
         // Barra institucional + Header responsivo

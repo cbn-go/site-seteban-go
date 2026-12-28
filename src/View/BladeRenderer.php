@@ -15,6 +15,7 @@ final class BladeRenderer implements ViewRendererInterface
         string $viewsPath,
         string $cachePath,
         bool $debug = false,
+        private readonly ?string $publicPath = null,
     ) {
         if (!is_dir($viewsPath)) {
             throw new RuntimeException("Diretório de views não encontrado: {$viewsPath}");
@@ -46,6 +47,19 @@ final class BladeRenderer implements ViewRendererInterface
     /** @param array<string, mixed> $data */
     public function render(string $view, array $data = []): string
     {
+        if ($this->publicPath !== null) {
+            $data['assetCssUrl'] ??= $this->assetUrl('app.css');
+            $data['assetJsUrl'] ??= $this->assetUrl('app.js');
+        }
+
         return $this->blade->run($view, $data);
+    }
+
+    private function assetUrl(string $file): string
+    {
+        $path = rtrim((string) $this->publicPath, '/\\') . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . $file;
+        $version = is_file($path) ? (string) filemtime($path) : '0';
+
+        return '/assets/' . $file . '?v=' . $version;
     }
 }

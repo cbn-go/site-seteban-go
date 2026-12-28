@@ -75,6 +75,7 @@ final class Application
             $this->path('resources/views'),
             $this->path('storage/cache/views'),
             $debug,
+            $this->path('public'),
         );
         $content ??= $this->createContentSource();
         $this->seo = new SeoRepository($this->basePath, $content);
