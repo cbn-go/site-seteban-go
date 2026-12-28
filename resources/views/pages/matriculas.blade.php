@@ -346,9 +346,11 @@
         </div>
         <div class="feature scroll-mt-24" id="investimento">
             <h2 class="text-h3">Investimento</h2>
-            <p class="mt-2"><span class="tag-confirmar">valores a confirmar com a secretaria</span></p>
+            <div class="mt-2 text-body text-primary-900">
+                @include('partials.investimento', ['investmentCourse' => $courses[0] ?? null, 'investmentUnits' => $units])
+            </div>
             <p class="mt-4 text-small text-neutral-600">
-                Os valores de matrícula, mensalidade e condições especiais para obreiros e membros de igrejas parceiras são informados diretamente pela secretaria acadêmica.
+                Condições especiais para obreiros e membros de igrejas parceiras são informadas diretamente pela secretaria acadêmica.
             </p>
             <p class="mt-4 text-small text-neutral-600">
                 Chave PIX para taxas e inscrições: CNPJ <strong class="text-primary-900">{{ $cnpj }}</strong>

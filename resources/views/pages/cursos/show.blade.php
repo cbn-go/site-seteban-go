@@ -58,46 +58,9 @@
         </div>
         <div>
             <dt class="text-small font-medium text-neutral-600">Investimento</dt>
-            @php
-                $investment = is_array($course['investimento'] ?? null) ? $course['investimento'] : null;
-                $generalPrices = $investment['geral'] ?? [];
-                $unitPrices = $investment['por_unidade'] ?? [];
-                $unitNames = [];
-                foreach ($courseUnits as $courseUnit) {
-                    $unitNames[$courseUnit['slug']] = $courseUnit['nome'];
-                }
-            @endphp
-            @if($investment !== null && ($generalPrices !== [] || $unitPrices !== []))
             <dd class="mt-1 text-body text-primary-900">
-                @if($generalPrices !== [])
-                <ul class="space-y-1">
-                    @foreach($generalPrices as $price)
-                    <li>
-                        <span class="font-semibold">{{ $price['descricao'] }}:</span> {{ $price['valor'] }}@if(!empty($price['parcelas'])) em {{ $price['parcelas'] }}x @endif
-                        @if(!empty($price['observacao']))<span class="block text-small text-neutral-600">{{ $price['observacao'] }}</span>@endif
-                    </li>
-                    @endforeach
-                </ul>
-                @endif
-                @if($unitPrices !== [])
-                <details class="mt-2 text-small">
-                    <summary class="cursor-pointer font-semibold text-primary-800">Valores diferentes por unidade</summary>
-                    @foreach($unitPrices as $unitSlug => $prices)
-                    <p class="mt-2 font-semibold">{{ $unitNames[$unitSlug] ?? $unitSlug }}</p>
-                    <ul class="space-y-1">
-                        @foreach($prices as $price)
-                        <li>{{ $price['descricao'] }}: {{ $price['valor'] }}@if(!empty($price['parcelas'])) em {{ $price['parcelas'] }}x @endif @if(!empty($price['observacao']))<span class="text-neutral-600">({{ $price['observacao'] }})</span>@endif</li>
-                        @endforeach
-                    </ul>
-                    @endforeach
-                </details>
-                @endif
+                @include('partials.investimento', ['investmentCourse' => $course, 'investmentUnits' => $courseUnits])
             </dd>
-            @else
-            <dd class="mt-1 text-h4 text-primary-900">
-                <span class="tag-confirmar">Consulte a secretaria</span>
-            </dd>
-            @endif
         </div>
     </dl>
 </section>

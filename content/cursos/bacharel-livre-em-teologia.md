@@ -30,7 +30,7 @@ Preparar líderes e obreiros fundamentados nas Escrituras e sólidos na doutrina
 | Unidades | Sede, Renovo e Filadélfia, em Goiânia |
 | Duração | A confirmar com a coordenação |
 | Carga horária | A confirmar com a coordenação |
-| Investimento | A confirmar com a secretaria |
+| Investimento | Sede: taxa de matrícula R$ 120,00; mensalidade R$ 80,00 por matéria avulsa ou R$ 400,00 no período completo (6 matérias). Extensões: consulte a secretaria |
 
 ## Disciplinas
 

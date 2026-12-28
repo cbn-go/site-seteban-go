@@ -1,6 +1,6 @@
 {
   "$schema_doc": "content/cursos/README.md",
-  "atualizado": "2026-12-07",
+  "atualizado": "2026-12-28",
   "cursos": [
     {
       "slug": "bacharel-livre-em-teologia",
@@ -314,14 +314,41 @@
       ],
       "duracao": null,
       "carga_horaria_total": null,
-      "investimento": null,
+      "investimento": {
+        "geral": [],
+        "por_unidade": {
+          "sede": [
+            {
+              "descricao": "Taxa de matrícula",
+              "valor_centavos": 12000,
+              "valor": "R$ 120,00",
+              "parcelas": null,
+              "observacao": null
+            },
+            {
+              "descricao": "Mensalidade por matéria avulsa",
+              "valor_centavos": 8000,
+              "valor": "R$ 80,00",
+              "parcelas": null,
+              "observacao": null
+            },
+            {
+              "descricao": "Mensalidade do período completo",
+              "valor_centavos": 40000,
+              "valor": "R$ 400,00",
+              "parcelas": null,
+              "observacao": "6 matérias do semestre"
+            }
+          ]
+        }
+      },
       "requisitos_admissao": null,
       "unidades": [
         "sede",
         "renovo",
         "filadelfia"
       ],
-      "status": "parcial — semestres, carga horária, duração, ementas, investimento e requisitos a confirmar",
+      "status": "parcial — semestres, carga horária, duração, ementas e requisitos a confirmar",
       "fontes": {
         "disciplinas": "docs/levantamento-institucional-seteban-go.md §4.2",
         "objetivo": "docs/levantamento-institucional-seteban-go.md §1 (missão)",

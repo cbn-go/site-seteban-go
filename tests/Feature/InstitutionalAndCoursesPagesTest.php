@@ -36,6 +36,12 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringNotContainsString('Anápolis', $html);
         self::assertStringNotContainsString('Rio Verde', $html);
         self::assertStringContainsString('class="faq-item"', $html);
+        self::assertStringContainsString('R$ 120,00', $html);
+        self::assertStringContainsString('R$ 80,00', $html);
+        self::assertStringContainsString('R$ 400,00', $html);
+        self::assertStringContainsString('6 matérias do semestre', $html);
+        self::assertStringContainsString('Consulte a secretaria', $html);
+        self::assertStringNotContainsString('valores a confirmar', $html);
         self::assertStringNotContainsString('unsplash.com', $html);
         self::assertStringNotContainsString('Nome Sobrenome', $html);
         self::assertStringNotContainsString('Estrutura da aplicação (Issue #14)', $html);
@@ -166,6 +172,11 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringContainsString('Teologia Prática dos Batistas Nacionais', $html);
         self::assertStringContainsString('Teologia Sistemática IX – Escatologia', $html);
         self::assertStringContainsString('Projeto Final', $html);
+        self::assertStringContainsString('R$ 120,00', $html);
+        self::assertStringContainsString('R$ 80,00', $html);
+        self::assertStringContainsString('R$ 400,00', $html);
+        self::assertStringContainsString('6 matérias do semestre', $html);
+        self::assertStringContainsString('Consulte a secretaria', $html);
 
         // Slug inexistente retorna 404
         $missing = $this->app->handle(new Request('GET', '/cursos/curso-inexistente'));

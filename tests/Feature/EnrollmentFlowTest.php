@@ -37,6 +37,11 @@ final class EnrollmentFlowTest extends TestCase
 
         self::assertSame(200, $response->statusCode);
         self::assertSame(1, substr_count($html, '<h1'));
+        self::assertStringContainsString('R$ 120,00', $html);
+        self::assertStringContainsString('R$ 80,00', $html);
+        self::assertStringContainsString('R$ 400,00', $html);
+        self::assertStringContainsString('Consulte a secretaria', $html);
+        self::assertStringNotContainsString('valores a confirmar com a secretaria', $html);
         self::assertStringContainsString('name="_token"', $html);
         self::assertStringContainsString('name="website"', $html);
         self::assertStringContainsString('name="nome"', $html);

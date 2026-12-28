@@ -48,6 +48,29 @@ final class PanelContentTest extends TestCase
         self::assertStringNotContainsString('R$ ', $html);
     }
 
+    public function testSedeOnlyPricesAreVisibleAndExtensionsAskToConsult(): void
+    {
+        $app = $this->app(mutate: static function (\PDO $pdo): void {
+            $pdo->exec('DELETE FROM seteban_valores');
+            $price = $pdo->prepare('INSERT INTO seteban_valores (id, curso_id, unidade_id, descricao, valor_centavos, parcelas, observacao, vigencia_inicio, vigencia_fim, ordem) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            $price->execute([10, 1, 1, 'Taxa de matrícula', 12000, null, null, '2026-01-01', null, 1]);
+            $price->execute([11, 1, 1, 'Mensalidade por matéria avulsa', 8000, null, null, '2026-01-01', null, 2]);
+            $price->execute([12, 1, 1, 'Mensalidade do período completo', 40000, null, '6 matérias do semestre', '2026-01-01', null, 3]);
+        });
+
+        foreach (['/cursos/bacharel-livre-em-teologia', '/matriculas', '/'] as $path) {
+            $html = $app->handle(new Request('GET', $path))->body;
+            self::assertStringContainsString('R$ 120,00', $html, $path);
+            self::assertStringContainsString('R$ 80,00', $html, $path);
+            self::assertStringContainsString('R$ 400,00', $html, $path);
+            self::assertStringContainsString('6 matérias do semestre', $html, $path);
+            self::assertStringContainsString('Sede — Goiânia', $html, $path);
+            self::assertStringContainsString('Extensão Anápolis', $html, $path);
+            self::assertStringContainsString('Consulte a secretaria', $html, $path);
+            self::assertStringNotContainsString('Valores diferentes por unidade', $html, $path);
+        }
+    }
+
     public function testHeaderFooterAndJsonLdUsePanelContact(): void
     {
         $html = $this->app()->handle(new Request('GET', '/'))->body;
@@ -133,11 +156,14 @@ final class PanelContentTest extends TestCase
         self::assertSame('contato@painel.org', $this->sent[0]->toEmail);
     }
 
-    private function app(bool $hidePrices = false, ?ArraySessionStore $session = null): Application
+    private function app(bool $hidePrices = false, ?ArraySessionStore $session = null, ?callable $mutate = null): Application
     {
         $pdo = PanelContentDatabase::create();
         if ($hidePrices) {
             $pdo->exec('UPDATE seteban_cursos SET exibir_valores_site = 0');
+        }
+        if ($mutate !== null) {
+            $mutate($pdo);
         }
         $snapshot = (new DatabaseContentReader($pdo, 'https://painel.exemplo.org/storage/seteban', new DateTimeImmutable('2026-12-10')))->snapshot();
 

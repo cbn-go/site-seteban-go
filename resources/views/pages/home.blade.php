@@ -292,7 +292,10 @@
             </details>
             <details class="faq-item">
                 <summary>Quanto custa e como funciona o pagamento?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-                <p class="faq-answer">A secretaria informa os valores vigentes de matrícula e mensalidade no atendimento. Taxas e inscrições são pagas por PIX (CNPJ {{ $cnpj }}). <span class="tag-confirmar">valores a confirmar</span></p>
+                <div class="faq-answer">
+                    @include('partials.investimento', ['investmentCourse' => $featuredCourse, 'investmentUnits' => $units])
+                    <p class="mt-2">Taxas e inscrições são pagas por PIX (CNPJ {{ $cnpj }}).</p>
+                </div>
             </details>
             <details class="faq-item">
                 <summary>Como faço minha pré-inscrição?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
