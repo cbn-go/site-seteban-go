@@ -16,6 +16,9 @@ CONTENT_MEDIA_URL=https://painel.cbngo.org.br/storage/seteban
 DB_DATABASE=u579305537_cbngo
 DB_READ_USERNAME=u579305537_seteban_leitura
 DB_READ_PASSWORD=<senha>
+# Azure Database for MySQL: host remoto + TLS
+# DB_HOST=mysql-cbngo-prd-wus2.mysql.database.azure.com
+# DB_SSL_CA=/etc/pki/tls/certs/ca-bundle.crt
 ```
 
 - `DB_READ_HOST`, `DB_READ_PORT` e `DB_READ_DATABASE` herdam `DB_HOST`, `DB_PORT` e `DB_DATABASE` quando ficam vazios.

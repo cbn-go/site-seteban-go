@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Seteban\Repositories;
 
-use PDO;
 use PDOException;
+use Seteban\Database\MysqlPdo;
 use Throwable;
 
 /**
@@ -17,7 +17,7 @@ final class LazyPdoEnrollmentRepository implements EnrollmentRepositoryInterface
     private ?PdoEnrollmentRepository $inner = null;
 
     /**
-     * @param array{host: string, port: int, database: string, username: string, password: string} $connection
+     * @param array{host: string, port: int, database: string, username: string, password: string, ssl_ca?: string} $connection
      */
     public function __construct(
         private readonly array $connection,
@@ -35,19 +35,8 @@ final class LazyPdoEnrollmentRepository implements EnrollmentRepositoryInterface
             return $this->inner;
         }
 
-        $dsn = sprintf(
-            'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-            $this->connection['host'],
-            $this->connection['port'],
-            $this->connection['database'],
-        );
-
         try {
-            $pdo = new PDO($dsn, $this->connection['username'], $this->connection['password'], [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES => false,
-            ]);
+            $pdo = MysqlPdo::connect($this->connection);
         } catch (PDOException $e) {
             throw new EnrollmentStoreException(
                 'Não foi possível conectar ao banco para gravar a pré-inscrição (código ' . ($e->getCode() ?: 'n/d') . ').',

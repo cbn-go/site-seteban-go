@@ -26,6 +26,7 @@ return [
     'database' => $env('DB_DATABASE', ''),
     'username' => $env('DB_USERNAME', ''),
     'password' => $env('DB_PASSWORD', ''),
+    'ssl_ca' => $env('DB_SSL_CA', $env('MYSQL_ATTR_SSL_CA', '')),
     'enrollment_store_enabled' => $envBool('ENROLLMENT_STORE_ENABLED', false),
 
     // Conteúdo editado no painel da CBN-GO (#35): `files` (JSON do repositório) ou `database`.
@@ -42,5 +43,6 @@ return [
         'database' => $env('DB_READ_DATABASE', $env('DB_DATABASE', '')),
         'username' => $env('DB_READ_USERNAME', ''),
         'password' => $env('DB_READ_PASSWORD', ''),
+        'ssl_ca' => $env('DB_READ_SSL_CA', $env('DB_SSL_CA', $env('MYSQL_ATTR_SSL_CA', ''))),
     ],
 ];
