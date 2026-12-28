@@ -7,9 +7,22 @@
     $filterOptions = [
         ['slug' => '', 'label' => 'Todas'],
         ['slug' => 'presencial', 'label' => 'Presencial'],
-        ['slug' => 'semipresencial', 'label' => 'Semipresencial'],
         ['slug' => 'ead', 'label' => 'EAD'],
     ];
+    $extensionNames = array_values(array_map(
+        static fn (array $unit): string => trim((string) preg_replace(['/^\s*Extens(ão|ao)\s+/iu', '/\s*[—–-].*$/u'], '', (string) ($unit['nome'] ?? ''))),
+        array_filter($units ?? [], static fn (array $unit): bool => ($unit['tipo'] ?? '') !== 'sede'),
+    ));
+    $extensionList = \Seteban\Content\ContentFormat::joinList($extensionNames);
+    $catalogIntro = 'Teologia ao seu alcance: Bacharel Livre na sede, à noite';
+    if ($extensionNames !== []) {
+        $catalogIntro .= ', e Teologia Básica nas extensões ' . $extensionList;
+    }
+    $catalogIntro .= '.';
+    $emptyCatalogNote = 'No momento, o SETEBAN-GO oferece o Bacharel Livre em Teologia na modalidade Presencial na sede, em Goiânia.';
+    if ($extensionNames !== []) {
+        $emptyCatalogNote .= ' Nas extensões ' . $extensionList . ', o curso é Teologia Básica: 12 matérias em 2 anos.';
+    }
 @endphp
 
 <section class="bg-primary-900 py-12 text-white md:py-16">
@@ -17,7 +30,7 @@
         @include('partials.breadcrumb', ['items' => [['label' => 'Início', 'href' => '/'], ['label' => 'Cursos']]])
         <h1 class="mt-3 text-white">Cursos de Teologia</h1>
         <p class="mt-3 max-w-prose text-body-lg text-primary-200">
-            Teologia ao seu alcance: formação bíblica sólida, com aulas presenciais à noite ou aos fins de semana em Goiânia.
+            {{ $catalogIntro }}
         </p>
     </div>
 </section>
@@ -65,6 +78,9 @@
                                 @endif
                             @endforeach
                             <li>✓ Alinhado à Declaração de Fé da CBN</li>
+                            @if($extensionNames !== [])
+                            <li>✓ Extensões {{ $extensionList }}: Teologia Básica, 12 matérias em 2 anos</li>
+                            @endif
                         </ul>
                         <div class="card-curso-actions">
                             <a href="/cursos/{{ $course['slug'] }}" class="btn-secondary">Ver grade e horários</a>
@@ -77,7 +93,7 @@
                         <div>
                             <p class="alert-title">Nenhuma turma encontrada nesta modalidade</p>
                             <p class="mt-1 text-small">
-                                No momento, o SETEBAN-GO oferece o <strong>Bacharel Livre em Teologia</strong> na modalidade <strong>Presencial</strong> em {{ \Seteban\Content\ContentFormat::countWord(count($units)) }} {{ count($units) === 1 ? 'unidade' : 'unidades' }} em Goiás.
+                                {{ $emptyCatalogNote }}
                             </p>
                             <p class="mt-4">
                                 <a href="/cursos" class="btn-secondary btn-sm">Ver todos os cursos</a>

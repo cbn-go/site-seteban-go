@@ -169,6 +169,13 @@
                     <p class="mt-2 text-small text-neutral-600">
                         {{ $unit['endereco'] }}, {{ $unit['bairro'] }} · {{ $unit['cidade'] }}/{{ $unit['uf'] }} · CEP {{ $unit['cep'] }}
                     </p>
+                    <p class="mt-2 text-small font-semibold text-primary-800">
+                        @if(($unit['tipo'] ?? '') === 'sede')
+                            Bacharel Livre em Teologia
+                        @else
+                            Teologia Básica · 12 matérias em 2 anos
+                        @endif
+                    </p>
                     @if(!empty($unit['horario_formatado']))
                     <p class="mt-2 text-small font-medium text-primary-800">{{ $unit['horario_formatado'] }}</p>
                     @else
@@ -176,7 +183,11 @@
                     @endif
                 </div>
                 <div class="mt-4">
+                    @if(($unit['tipo'] ?? '') === 'sede')
                     <a href="/matriculas?unidade={{ $unit['slug'] }}#inscricao" class="btn-outline btn-sm">Inscreva-se neste polo</a>
+                    @else
+                    <a href="/o-seminario/unidades#unidade-{{ $unit['slug'] }}" class="btn-outline btn-sm">Ver contato da extensão</a>
+                    @endif
                 </div>
             </li>
             @endforeach

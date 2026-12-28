@@ -57,14 +57,14 @@ final class EnrollmentController
             ];
         }
 
-        $selectedUnit = (string) $request->query('unidade', '');
-        if ($selectedUnit !== '' && $this->units->bySlug($selectedUnit) === null) {
-            $selectedUnit = '';
-        }
-
         $selectedCourse = (string) $request->query('curso', 'bacharel-livre-em-teologia');
         if ($this->courses->bySlug($selectedCourse) === null) {
             $selectedCourse = 'bacharel-livre-em-teologia';
+        }
+
+        $selectedUnit = (string) $request->query('unidade', '');
+        if ($selectedUnit !== '' && !$this->courseOffersUnit($selectedCourse, $selectedUnit)) {
+            $selectedUnit = '';
         }
 
         $old = [
@@ -118,6 +118,15 @@ final class EnrollmentController
                 status: 422,
                 old: $result->data,
                 errors: $result->errors,
+                confirmation: null,
+            );
+        }
+
+        if (!$this->courseOffersUnit($result->data['curso'], $result->data['unidade'])) {
+            return $this->renderPage(
+                status: 422,
+                old: $result->data,
+                errors: ['unidade' => 'Selecione uma unidade em que este curso é oferecido.'],
                 confirmation: null,
             );
         }
@@ -200,6 +209,14 @@ final class EnrollmentController
             $allUnits[] = $u;
         }
 
+        $courseSlug = (string) ($old['curso'] ?? 'bacharel-livre-em-teologia');
+        $course = $this->courses->bySlug($courseSlug) ?? ($this->courses->all()[0] ?? null);
+        $allowedUnits = is_array($course['unidades'] ?? null) ? $course['unidades'] : [];
+        $enrollmentUnits = array_values(array_filter(
+            $allUnits,
+            static fn (array $unit): bool => in_array((string) ($unit['slug'] ?? ''), $allowedUnits, true),
+        ));
+
         $html = $this->view->render('pages.matriculas', [
             'meta' => array_merge(['robots' => 'index, follow'], $meta),
             'jsonLdBlocks' => $this->seo->encodedJsonLdForRoute($route),
@@ -211,6 +228,7 @@ final class EnrollmentController
             'currentPath' => $route,
             'courses' => $this->courses->all(),
             'units' => $allUnits,
+            'enrollmentUnits' => $enrollmentUnits,
             'csrfToken' => $this->csrf->token(),
             'old' => $old,
             'errors' => $errors,
@@ -236,5 +254,17 @@ final class EnrollmentController
         $old['observacoes'] = EnrollmentValidator::cleanMultiLine($post['observacoes'] ?? '');
 
         return $old;
+    }
+
+    private function courseOffersUnit(string $courseSlug, string $unitSlug): bool
+    {
+        $course = $this->courses->bySlug($courseSlug);
+        if ($course === null || $this->units->bySlug($unitSlug) === null) {
+            return false;
+        }
+
+        $units = $course['unidades'] ?? [];
+
+        return is_array($units) && in_array($unitSlug, $units, true);
     }
 }

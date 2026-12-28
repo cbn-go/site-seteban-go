@@ -7,7 +7,7 @@ namespace Seteban\Forms;
 final class EnrollmentValidator
 {
     /** @var list<string> */
-    private const ALLOWED_MODALITIES = ['Presencial', 'Semipresencial'];
+    private const ALLOWED_MODALITIES = ['Presencial'];
 
     /**
      * @param list<string> $validCourseSlugs
@@ -74,7 +74,7 @@ final class EnrollmentValidator
         }
 
         if ($modalidade === '' || !in_array($modalidade, self::ALLOWED_MODALITIES, true)) {
-            $errors['modalidade'] = 'Selecione uma modalidade válida (Presencial ou Semipresencial).';
+            $errors['modalidade'] = 'Selecione a modalidade Presencial.';
         }
 
         if ($unidade === '' || !in_array($unidade, $this->validUnitSlugs, true)) {

@@ -21,7 +21,7 @@
                 <span class="carousel-tag">Inscrições abertas · {{ $admissionsTerm }}</span>
                 <h2 class="carousel-title">{{ $site['slogan'] ?? 'Teologia ao seu alcance' }}</h2>
                 <p class="mx-auto mt-5 max-w-2xl text-body-lg text-primary-100">
-                    Bacharel Livre em Teologia com aulas presenciais à noite ou aos fins de semana em Goiânia.
+                    Bacharel Livre em Teologia na sede, com aulas presenciais à noite em Goiânia.
                 </p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <a href="/matriculas#inscricao" class="btn-primary btn-lg">Quero me inscrever</a>
@@ -145,7 +145,16 @@
                     <span class="badge-aberta">Inscrições abertas</span>
                 </div>
                 <h3 class="card-curso-title">{{ $featuredCourse['nome'] }}</h3>
-                <p class="card-curso-meta">{{ $featuredCourse['total_disciplinas'] }} disciplinas + Projeto Final · {{ count($featuredCourse['unidades'] ?? []) }} unidades em Goiás</p>
+                <p class="card-curso-meta">{{ $featuredCourse['total_disciplinas'] }} disciplinas + Projeto Final · Sede — Goiânia</p>
+                @php
+                    $extensionNames = array_values(array_map(
+                        static fn (array $unit): string => trim((string) preg_replace(['/^\s*Extens(ão|ao)\s+/iu', '/\s*[—–-].*$/u'], '', (string) ($unit['nome'] ?? ''))),
+                        array_filter($units ?? [], static fn (array $unit): bool => ($unit['tipo'] ?? '') !== 'sede'),
+                    ));
+                @endphp
+                @if($extensionNames !== [])
+                <p class="mt-2 text-small text-neutral-600">Nas extensões {{ \Seteban\Content\ContentFormat::joinList($extensionNames) }}, o SETEBAN-GO oferece Teologia Básica: 12 matérias em 2 anos.</p>
+                @endif
                 <p class="text-small text-neutral-600">{{ $featuredCourse['objetivo'] }}</p>
                 <div class="card-curso-actions">
                     <a href="/cursos/{{ $featuredCourse['slug'] }}" class="btn-secondary btn-sm">Ver grade e horários</a>
@@ -293,7 +302,11 @@
             <details class="faq-item">
                 <summary>Quanto custa e como funciona o pagamento?<span class="faq-icon"><svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span></summary>
                 <div class="faq-answer">
-                    @include('partials.investimento', ['investmentCourse' => $featuredCourse, 'investmentUnits' => $units])
+                    @php
+                        $featuredUnitSlugs = $featuredCourse['unidades'] ?? [];
+                        $featuredUnits = array_values(array_filter($units ?? [], static fn (array $unit): bool => in_array((string) ($unit['slug'] ?? ''), $featuredUnitSlugs, true)));
+                    @endphp
+                    @include('partials.investimento', ['investmentCourse' => $featuredCourse, 'investmentUnits' => $featuredUnits])
                     <p class="mt-2">Taxas e inscrições são pagas por PIX (CNPJ {{ $cnpj }}).</p>
                 </div>
             </details>

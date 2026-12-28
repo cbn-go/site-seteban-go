@@ -19,11 +19,7 @@ Nosso lema está em 2 Timóteo 2.2:
 
 ## Teologia ao seu alcance
 
-Hoje o SETEBAN-GO oferece o **Bacharel Livre em Teologia**, com 36 disciplinas e Projeto Final, em três unidades em Goiânia:
-
-- **Sede — Goiânia**, nas dependências da IV Igreja Batista;
-- **Extensão Renovo — Goiânia**;
-- **Extensão Filadélfia — Goiânia**.
+Hoje o SETEBAN-GO oferece o **Bacharel Livre em Teologia**, com 36 disciplinas e Projeto Final, na **Sede — Goiânia**, nas dependências da IV Igreja Batista. Nas extensões **Renovo** e **Filadélfia**, em Goiânia, o curso é **Teologia Básica**: 12 matérias em 2 anos.
 
 As aulas acontecem à noite durante a semana, na sede, ou às sextas e sábados, nas extensões de Goiânia, para que o aluno possa estudar sem deixar o trabalho, a família e a igreja local.
 

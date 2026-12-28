@@ -40,7 +40,9 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringContainsString('R$ 80,00', $html);
         self::assertStringContainsString('R$ 400,00', $html);
         self::assertStringContainsString('6 matérias do semestre', $html);
-        self::assertStringContainsString('Consulte a secretaria', $html);
+        self::assertStringContainsString('Teologia Básica', $html);
+        self::assertStringContainsString('12 matérias em 2 anos', $html);
+        self::assertStringNotContainsString('Semipresencial', $html);
         self::assertStringNotContainsString('valores a confirmar', $html);
         self::assertStringNotContainsString('unsplash.com', $html);
         self::assertStringNotContainsString('Nome Sobrenome', $html);
@@ -130,6 +132,9 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringNotContainsString('Rio Verde', $html);
         self::assertStringContainsString('19h30–20h50', $html);
         self::assertStringContainsString('/matriculas?unidade=sede#inscricao', $html);
+        self::assertStringContainsString('Teologia Básica · 12 matérias em 2 anos', $html);
+        self::assertStringNotContainsString('/matriculas?unidade=renovo#inscricao', $html);
+        self::assertStringNotContainsString('/matriculas?unidade=filadelfia#inscricao', $html);
     }
 
     public function testCoursesCatalogSupportsModalityFilterAndFriendlyEmptyState(): void
@@ -139,6 +144,10 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringContainsString('Bacharel Livre em Teologia', $all->body);
         self::assertStringContainsString('36 disciplinas + Projeto Final', $all->body);
         self::assertStringContainsString('href="/cursos/bacharel-livre-em-teologia"', $all->body);
+        self::assertStringContainsString('Teologia Básica', $all->body);
+        self::assertStringNotContainsString('Semipresencial', $all->body);
+        self::assertStringContainsString('>EAD<', $all->body);
+        self::assertStringContainsString('href="/cursos?modalidade=ead"', $all->body);
 
         $presencial = $this->app->handle(new Request('GET', '/cursos', ['modalidade' => 'presencial']));
         self::assertSame(200, $presencial->statusCode);
@@ -148,6 +157,7 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertSame(200, $empty->statusCode);
         self::assertStringContainsString('class="alert-info"', $empty->body);
         self::assertStringContainsString('Ver todos os cursos', $empty->body);
+        self::assertStringContainsString('Teologia Básica: 12 matérias em 2 anos', $empty->body);
     }
 
     public function testCourseDetailRendersAccessibleScheduleTableAll37ItemsAndReturns404ForUnknownSlug(): void
@@ -176,7 +186,9 @@ final class InstitutionalAndCoursesPagesTest extends TestCase
         self::assertStringContainsString('R$ 80,00', $html);
         self::assertStringContainsString('R$ 400,00', $html);
         self::assertStringContainsString('6 matérias do semestre', $html);
-        self::assertStringContainsString('Consulte a secretaria', $html);
+        self::assertStringContainsString('Sede — Goiânia', $html);
+        self::assertStringNotContainsString('Bacharel Livre em Teologia — Extensão Renovo', $html);
+        self::assertStringNotContainsString('Bacharel Livre em Teologia — Extensão Filadélfia', $html);
 
         // Slug inexistente retorna 404
         $missing = $this->app->handle(new Request('GET', '/cursos/curso-inexistente'));

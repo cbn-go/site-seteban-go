@@ -216,8 +216,7 @@
                                     required
                                     aria-invalid="{{ !empty($errors['modalidade']) ? 'true' : 'false' }}"
                                     @if(!empty($errors['modalidade'])) aria-describedby="modalidade-erro" @endif>
-                                <option value="Presencial" @if(($old['modalidade'] ?? 'Presencial') === 'Presencial') selected @endif>Presencial</option>
-                                <option value="Semipresencial" @if(($old['modalidade'] ?? '') === 'Semipresencial') selected @endif>Semipresencial</option>
+                                <option value="Presencial" selected>Presencial</option>
                             </select>
                             @if(!empty($errors['modalidade']))
                             <p class="form-error" id="modalidade-erro">{{ $errors['modalidade'] }}</p>
@@ -234,7 +233,7 @@
                                 aria-invalid="{{ !empty($errors['unidade']) ? 'true' : 'false' }}"
                                 @if(!empty($errors['unidade'])) aria-describedby="unidade-erro" @endif>
                             <option value="">Selecione a unidade…</option>
-                            @foreach($units ?? [] as $unit)
+                            @foreach($enrollmentUnits ?? [] as $unit)
                             <option value="{{ $unit['slug'] }}" @if(($old['unidade'] ?? '') === $unit['slug']) selected @endif>
                                 {{ $unit['nome'] }}@if(!empty($unit['horario_formatado'])) ({{ $unit['horario_formatado'] }})@endif
                             </option>
@@ -347,7 +346,7 @@
         <div class="feature scroll-mt-24" id="investimento">
             <h2 class="text-h3">Investimento</h2>
             <div class="mt-2 text-body text-primary-900">
-                @include('partials.investimento', ['investmentCourse' => $courses[0] ?? null, 'investmentUnits' => $units])
+                @include('partials.investimento', ['investmentCourse' => $courses[0] ?? null, 'investmentUnits' => $enrollmentUnits ?? []])
             </div>
             <p class="mt-4 text-small text-neutral-600">
                 Condições especiais para obreiros e membros de igrejas parceiras são informadas diretamente pela secretaria acadêmica.

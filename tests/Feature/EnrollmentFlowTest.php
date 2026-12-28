@@ -32,7 +32,7 @@ final class EnrollmentFlowTest extends TestCase
         $repo = new RecordingEnrollmentRepository();
         $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
 
-        $response = $app->handle(new Request('GET', '/matriculas', ['unidade' => 'renovo', 'curso' => 'bacharel-livre-em-teologia']));
+        $response = $app->handle(new Request('GET', '/matriculas', ['unidade' => 'sede', 'curso' => 'bacharel-livre-em-teologia']));
         $html = $response->body;
 
         self::assertSame(200, $response->statusCode);
@@ -40,7 +40,7 @@ final class EnrollmentFlowTest extends TestCase
         self::assertStringContainsString('R$ 120,00', $html);
         self::assertStringContainsString('R$ 80,00', $html);
         self::assertStringContainsString('R$ 400,00', $html);
-        self::assertStringContainsString('Consulte a secretaria', $html);
+        self::assertStringNotContainsString('Semipresencial', $html);
         self::assertStringNotContainsString('valores a confirmar com a secretaria', $html);
         self::assertStringContainsString('name="_token"', $html);
         self::assertStringContainsString('name="website"', $html);
@@ -54,8 +54,22 @@ final class EnrollmentFlowTest extends TestCase
         self::assertStringContainsString('name="modalidade"', $html);
         self::assertStringContainsString('name="unidade"', $html);
         self::assertStringContainsString('name="lgpd"', $html);
-        self::assertMatchesRegularExpression('/<option[^>]*value="renovo"[^>]*selected/', $html);
+        self::assertMatchesRegularExpression('/<option[^>]*value="sede"[^>]*selected/', $html);
+        self::assertStringNotContainsString('value="renovo"', $html);
+        self::assertStringNotContainsString('value="filadelfia"', $html);
         self::assertCount(0, $repo->stored);
+    }
+
+    public function testGetMatriculasDoesNotPreselectExtensionForBacharel(): void
+    {
+        $session = new ArraySessionStore();
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
+
+        $html = $app->handle(new Request('GET', '/matriculas', ['unidade' => 'renovo', 'curso' => 'bacharel-livre-em-teologia']))->body;
+
+        self::assertDoesNotMatchRegularExpression('/<option[^>]*value="renovo"[^>]*selected/', $html);
+        self::assertStringNotContainsString('value="renovo"', $html);
     }
 
     public function testPostWithoutValidCsrfReturns403AndDoesNotSendMailOrStore(): void
@@ -141,12 +155,12 @@ final class EnrollmentFlowTest extends TestCase
             'email' => 'lucas@igreja.org.br',
             'whatsapp' => '(62) 98163-1570',
             'cidade_uf' => 'Goiânia/GO',
-            'igreja' => 'IBN Renovo',
+            'igreja' => 'IV IB Goiânia',
             'pastor' => 'Pr. João',
             'curso' => 'bacharel-livre-em-teologia',
             'modalidade' => 'Presencial',
-            'unidade' => 'renovo',
-            'observacoes' => 'Aulas aos sábados',
+            'unidade' => 'sede',
+            'observacoes' => 'Aulas à noite',
             'lgpd' => '1',
         ]));
 
@@ -156,7 +170,7 @@ final class EnrollmentFlowTest extends TestCase
         self::assertSame('Lucas Ferreira', $repo->stored[0]['nome']);
         self::assertSame('lucas@igreja.org.br', $repo->stored[0]['email']);
         self::assertSame('62981631570', $repo->stored[0]['whatsapp_digits']);
-        self::assertSame('renovo', $repo->stored[0]['unidade']);
+        self::assertSame('sede', $repo->stored[0]['unidade']);
         self::assertCount(2, $sent);
         self::assertSame('secretaria@setebango.com.br', $sent[0]->toEmail);
         self::assertSame('lucas@igreja.org.br', $sent[1]->toEmail);
@@ -187,12 +201,12 @@ final class EnrollmentFlowTest extends TestCase
             'email' => 'lucas@igreja.org.br',
             'whatsapp' => '(62) 98163-1570',
             'cidade_uf' => 'Goiânia/GO',
-            'igreja' => 'IBN Renovo',
+            'igreja' => 'IV IB Goiânia',
             'pastor' => 'Pr. João',
             'curso' => 'bacharel-livre-em-teologia',
             'modalidade' => 'Presencial',
-            'unidade' => 'renovo',
-            'observacoes' => 'Aulas aos sábados',
+            'unidade' => 'sede',
+            'observacoes' => 'Aulas à noite',
             'lgpd' => '1',
         ]));
 
@@ -230,11 +244,11 @@ final class EnrollmentFlowTest extends TestCase
             'email' => 'rebeca@igreja.org.br',
             'whatsapp' => '(62) 99123-4567',
             'cidade_uf' => 'Goiânia/GO',
-            'igreja' => 'IBN Filadélfia',
+            'igreja' => 'IV IB Goiânia',
             'pastor' => '',
             'curso' => 'bacharel-livre-em-teologia',
             'modalidade' => 'Presencial',
-            'unidade' => 'filadelfia',
+            'unidade' => 'sede',
             'lgpd' => '1',
         ]));
 
@@ -243,6 +257,47 @@ final class EnrollmentFlowTest extends TestCase
         self::assertStringContainsString('class="alert-danger"', $response->body);
         self::assertStringContainsString('value="Rebeca Lima"', $response->body);
         self::assertStringContainsString('https://wa.me/5562981631570?text=', $response->body);
+    }
+
+    public function testPostRejectsSemipresencialAndExtensionUnitsForBacharel(): void
+    {
+        $session = new ArraySessionStore();
+        $token = (new CsrfToken($session))->token();
+        $sent = [];
+        $repo = new RecordingEnrollmentRepository();
+        $app = $this->makeApp($session, $this->makeRecordingMailer($sent), $repo);
+
+        $base = [
+            '_token' => $token,
+            'website' => '',
+            'nome' => 'Lucas Ferreira',
+            'email' => 'lucas@igreja.org.br',
+            'whatsapp' => '(62) 98163-1570',
+            'cidade_uf' => 'Goiânia/GO',
+            'igreja' => 'IBN Renovo',
+            'pastor' => '',
+            'curso' => 'bacharel-livre-em-teologia',
+            'modalidade' => 'Semipresencial',
+            'unidade' => 'sede',
+            'lgpd' => '1',
+        ];
+
+        $semi = $app->handle(new Request('POST', '/matriculas', [], $base));
+        self::assertSame(422, $semi->statusCode);
+        self::assertCount(0, $repo->stored);
+
+        $base['_token'] = (new CsrfToken($session))->token();
+        $base['modalidade'] = 'Presencial';
+        $base['unidade'] = 'renovo';
+        $renovo = $app->handle(new Request('POST', '/matriculas', [], $base));
+        self::assertSame(422, $renovo->statusCode);
+
+        $base['_token'] = (new CsrfToken($session))->token();
+        $base['unidade'] = 'filadelfia';
+        $filadelfia = $app->handle(new Request('POST', '/matriculas', [], $base));
+        self::assertSame(422, $filadelfia->statusCode);
+        self::assertCount(0, $sent);
+        self::assertCount(0, $repo->stored);
     }
 
     private function makeApp(

@@ -344,9 +344,7 @@
       },
       "requisitos_admissao": null,
       "unidades": [
-        "sede",
-        "renovo",
-        "filadelfia"
+        "sede"
       ],
       "status": "parcial — semestres, carga horária, duração, ementas e requisitos a confirmar",
       "fontes": {

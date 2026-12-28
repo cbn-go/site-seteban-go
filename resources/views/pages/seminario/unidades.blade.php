@@ -42,6 +42,13 @@
                     </div>
 
                     <h2 class="text-h3">{{ $unit['nome'] }}</h2>
+                    <p class="text-small font-semibold text-primary-800">
+                        @if(($unit['tipo'] ?? '') === 'sede')
+                            Bacharel Livre em Teologia
+                        @else
+                            Teologia Básica · 12 matérias em 2 anos
+                        @endif
+                    </p>
 
                     @if(!empty($unit['igreja']))
                     <p class="text-small font-semibold text-primary-700">{{ $unit['igreja'] }}</p>
@@ -110,8 +117,16 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3 border-t border-neutral-200 pt-4">
+                    @if(($unit['tipo'] ?? '') === 'sede')
                     <a href="/matriculas?unidade={{ $unit['slug'] }}#inscricao" class="btn-primary btn-sm">Pré-inscrição nesta unidade</a>
                     <a href="/cursos/bacharel-livre-em-teologia" class="btn-outline btn-sm">Ver curso</a>
+                    @elseif($unitWaDigits)
+                    <a href="{{ \Seteban\View\WhatsApp::url($unitWaDigits, 'Olá! Vim pelo site do SETEBAN-GO e gostaria de informações sobre Teologia Básica na unidade ' . $unit['nome'] . '.') }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+                        Falar com a extensão<span class="sr-only"> (abre em nova aba)</span>
+                    </a>
+                    @else
+                    <a href="/contato" class="btn-primary btn-sm">Falar com a secretaria</a>
+                    @endif
                 </div>
             </article>
             @endforeach

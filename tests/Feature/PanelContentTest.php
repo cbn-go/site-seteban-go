@@ -56,6 +56,7 @@ final class PanelContentTest extends TestCase
             $price->execute([10, 1, 1, 'Taxa de matrícula', 12000, null, null, '2026-01-01', null, 1]);
             $price->execute([11, 1, 1, 'Mensalidade por matéria avulsa', 8000, null, null, '2026-01-01', null, 2]);
             $price->execute([12, 1, 1, 'Mensalidade do período completo', 40000, null, '6 matérias do semestre', '2026-01-01', null, 3]);
+            $pdo->exec('DELETE FROM seteban_curso_unidade WHERE unidade_id <> 1');
         });
 
         foreach (['/cursos/bacharel-livre-em-teologia', '/matriculas', '/'] as $path) {
@@ -65,8 +66,6 @@ final class PanelContentTest extends TestCase
             self::assertStringContainsString('R$ 400,00', $html, $path);
             self::assertStringContainsString('6 matérias do semestre', $html, $path);
             self::assertStringContainsString('Sede — Goiânia', $html, $path);
-            self::assertStringContainsString('Extensão Anápolis', $html, $path);
-            self::assertStringContainsString('Consulte a secretaria', $html, $path);
             self::assertStringNotContainsString('Valores diferentes por unidade', $html, $path);
         }
     }

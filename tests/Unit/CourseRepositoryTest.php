@@ -26,6 +26,7 @@ final class CourseRepositoryTest extends TestCase
         self::assertSame('Bacharel Livre em Teologia', $course['nome']);
         self::assertSame(36, $course['total_disciplinas']);
         self::assertCount(37, $course['disciplinas']);
+        self::assertSame(['sede'], $course['unidades']);
 
         self::assertNull($this->repo->bySlug('curso-inexistente'));
     }

@@ -1,7 +1,7 @@
 ---
 title: Bacharel Livre em Teologia
 slug: /cursos/bacharel-livre-em-teologia
-meta_description: "Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais à noite ou aos fins de semana em Goiânia."
+meta_description: "Bacharel Livre em Teologia do SETEBAN-GO: 36 disciplinas e Projeto Final, com aulas presenciais à noite na sede em Goiânia."
 status: parcial — semestres, carga horária, duração e requisitos a confirmar com a coordenação
 updated: 2026-12-11
 sources: [content/dados/cursos.json, content/dados/unidades.json, levantamento §1, §4.2, §5, sitemap §2]
@@ -27,10 +27,10 @@ Preparar líderes e obreiros fundamentados nas Escrituras e sólidos na doutrina
 | --- | --- |
 | Disciplinas | 36 + Projeto Final |
 | Modalidade | Presencial |
-| Unidades | Sede, Renovo e Filadélfia, em Goiânia |
+| Unidades | Sede — Goiânia |
 | Duração | A confirmar com a coordenação |
 | Carga horária | A confirmar com a coordenação |
-| Investimento | Sede: taxa de matrícula R$ 120,00; mensalidade R$ 80,00 por matéria avulsa ou R$ 400,00 no período completo (6 matérias). Extensões: consulte a secretaria |
+| Investimento | Taxa de matrícula R$ 120,00; mensalidade R$ 80,00 por matéria avulsa ou R$ 400,00 no período completo (6 matérias) |
 
 ## Disciplinas
 
@@ -79,10 +79,8 @@ A distribuição das disciplinas por semestre será publicada pela coordenação
 | Unidade | Dias | Horário |
 | --- | --- | --- |
 | Sede — Goiânia (IV Igreja Batista) | Segunda, terça e quinta | 19h30 às 20h50 e 21h às 22h20 |
-| Extensão Renovo — Goiânia | Sexta e sábado | Sexta 19h30 às 21h45 · Sábado 14h às 20h |
-| Extensão Filadélfia — Goiânia | Sexta e sábado | Sexta 19h30 às 21h45 · Sábado 14h às 20h |
 
-Endereços e contatos de cada unidade estão na página [Unidades](/o-seminario/unidades).
+As extensões Renovo e Filadélfia oferecem Teologia Básica (12 matérias em 2 anos), não o Bacharel Livre. Endereços e horários estão na página [Unidades](/o-seminario/unidades).
 
 ## Como ingressar
 
